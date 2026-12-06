@@ -21355,7 +21355,7 @@ window.renderOpsModulo=function(mod){const result=renderOriginal?.apply(this,arg
 const $=id=>document.getElementById(id), esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const norm=v=>String(v??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
 let nodes=[],events=[],periods=[],telegramBots=[],refreshTimer=null,editingBotId=null,catalogFocusTrapModal=null;
-const NETWATCH_SECRET='32938cf87c50b6382366372e480433308b1984a6d818d21949017f5e7a127f0d';
+const NETWATCH_SECRET='9cd505bc14dfc32234cba5c2304a36d80bac4fd1d27bd73117ce0cc4d7f9a6e8';
 const ALERT_STORAGE_KEY='electricidad_alerta_duracion_horas';
 let alertThresholdHours=(()=>{try{const v=Number(localStorage.getItem(ALERT_STORAGE_KEY));return Number.isFinite(v)&&v>0?Math.min(v,720):5;}catch(_){return 5;}})();
 const nowIso=()=>new Date().toISOString();
@@ -21452,7 +21452,14 @@ closeModal();msg('Valor agregado a la lista desplegable.');
 
 function modal(content){const root=$('elec-modal-root');if(!root)return;root.innerHTML='<div class="elec-modal-backdrop" role="presentation"><div class="elec-modal" role="dialog" aria-modal="true">'+content+'</div></div>';root.querySelector('.elec-modal-backdrop')?.addEventListener('click',e=>{if(e.target.classList.contains('elec-modal-backdrop'))closeModal();});}
 function closeModal(){const root=$('elec-modal-root');if(root){root.innerHTML='';root.style.zIndex='';}if(catalogFocusTrapModal&&catalogFocusTrapModal._focustrap){catalogFocusTrapModal._focustrap.activate();catalogFocusTrapModal=null;}}
-function scriptFor(n){const secret=NETWATCH_SECRET;const q=v=>String(v??'').replace(/\\/g,'\\\\').replace(/"/g,'\\"');const payload=status=>'{\\"secret\\":\\"'+q(secret)+'\\",\\"ip\\":\\"'+q(n.ip_monitoreada)+'\\",\\"bot_id\\":\\"'+q(n.id_bot_telegram||'')+'\\",\\"host\\":\\"'+q(n.ip_monitoreada)+'\\",\\"estado\\":\\"'+status+'\\",\\"router\\":\\"'+q(n.router_origen||'MikroTik')+'\\",\\"nombre_nodo\\":\\"'+q(n.nombre_nodo||'')+'\\",\\"municipio\\":\\"'+q(n.municipio||'')+'\\",\\"ubicacion\\":\\"'+q(n.ubicacion||'')+'\\",\\"tipo_equipo\\":\\"'+q(n.tipo_equipo||'Nodo de red')+'\\"}';const apiHost='paslwsarwcqgrzvantjb.supabase.co';const block=status=>':local payload "'+payload(status)+'"; :do { :local apiIP [:resolve domain-name="'+apiHost+'" server=1.1.1.1 type=ipv4]; /tool fetch address=$apiIP host="'+apiHost+'" mode=https src-path="/functions/v1/netwatch-electricidad" http-method=post http-header-field="Content-Type: application/json" http-data=$payload output=none } on-error={ :log warning "LC Netwatch '+status.toUpperCase()+': fallo de envio; verificar DNS y conectividad" }';return '/tool netwatch add host="'+q(n.ip_monitoreada)+'" type=simple comment="Electricidad - '+q(n.nombre_nodo||'Nodo')+'" down-script={'+block('down')+'} up-script={'+block('up')+'}';}
+function scriptFor(n){
+ const q=v=>String(v??'').replace(/\\/g,'\\\\').replace(/"/g,'\\"');
+ const apiUrl='https://paslwsarwcqgrzvantjb.supabase.co/functions/v1/netwatch-electricidad';
+ const payload=status=>'{\\"secret\\":\\"'+q(NETWATCH_SECRET)+'\\",\\"ip\\":\\"'+q(n.ip_monitoreada)+'\\",\\"bot_id\\":\\"'+q(n.id_bot_telegram||'')+'\\",\\"host\\":\\"'+q(n.ip_monitoreada)+'\\",\\"estado\\":\\"'+status+'\\",\\"router\\":\\"'+q(n.router_origen||'MikroTik')+'\\",\\"nombre_nodo\\":\\"'+q(n.nombre_nodo||'')+'\\",\\"municipio\\":\\"'+q(n.municipio||'')+'\\",\\"ubicacion\\":\\"'+q(n.ubicacion||'')+'\\",\\"tipo_equipo\\":\\"'+q(n.tipo_equipo||'Nodo de red')+'\\"}';
+ const block=status=>':local payload "'+payload(status)+'"; :local enviado false; :while ($enviado = false) do={ :local pingA 0; :local pingB 0; :do { :set pingA [/ping address=1.1.1.1 count=2 interval=1s] } on-error={ :set pingA 0 }; :do { :set pingB [/ping address=8.8.8.8 count=2 interval=1s] } on-error={ :set pingB 0 }; :if (($pingA > 0) || ($pingB > 0)) do={ :do { /tool fetch url="'+apiUrl+'" http-method=post http-header-field="Content-Type: application/json" http-data=$payload output=none; :set enviado true; :log warning "LC Netwatch '+status.toUpperCase()+': notificacion enviada" } on-error={ :log warning "LC Netwatch '+status.toUpperCase()+': Internet disponible, HTTPS fallo; se reintentara en 10 segundos"; :delay 10s } } else={ :delay 10s } };';
+ const identity='host="'+q(n.ip_monitoreada)+'" and comment="Electricidad - '+q(n.nombre_nodo||'Nodo')+'"';
+ return ':if ([:len [/tool netwatch find where '+identity+']] > 0) do={ /tool netwatch remove [find where '+identity+'] }; /tool netwatch add host="'+q(n.ip_monitoreada)+'" type=simple comment="Electricidad - '+q(n.nombre_nodo||'Nodo')+'" down-script={'+block('down')+'} up-script={'+block('up')+'}';
+}
 function removeScriptFor(n){const q=v=>String(v??'').replace(/\\/g,'\\\\').replace(/"/g,'\\"');return '/tool netwatch remove [find where host="'+q(n.ip_monitoreada)+'" and comment="Electricidad - '+q(n.nombre_nodo||'Nodo')+'"]';}
 const nodeIdAt=i=>nodes[Number(i)]?.id_nodo_electricidad;window.elecViewScriptIndex=i=>window.elecViewScript(nodeIdAt(i));window.elecCopyScriptIndex=i=>window.elecCopyScript(nodeIdAt(i));window.elecNodeHistoryIndex=i=>window.elecNodeHistory(nodeIdAt(i));window.elecEditNodeIndex=i=>window.elecEditNode(nodeIdAt(i));window.elecDeleteNodeIndex=i=>window.elecDeleteNode(nodeIdAt(i));
 function cleanupNodeFormModal(){const form=$('elec-node-form'),home=$('elec-node-form-home'),root=$('elec-node-modal-root');if(form&&home)home.appendChild(form);if(home){home.hidden=true;home.style.display='none';home.classList.remove('electricity-panel','mb-3');}if(root)root.innerHTML='';}
@@ -21610,7 +21617,7 @@ window.elecPreviewMessages=function(overrides){
  const up=String(overrides&&Object.prototype.hasOwnProperty.call(overrides,'up')?overrides.up:($('elec-message-up')?.value||'')).trim();
  const down=String(overrides&&Object.prototype.hasOwnProperty.call(overrides,'down')?overrides.down:($('elec-message-down')?.value||'')).trim();
  const renderCustom=value=>value.replace(/\{NODO\}/gi,name).replace(/\{FECHA\}/gi,fecha).replace(/\{HORA\}/gi,hora);
- const renderDefault=status=>(status==='UP'?'ELECTRICIDAD RESTABLECIDA EN ':'SIN ELECTRICIDAD EN ')+name+', EL DIA, '+fecha+', A LAS '+hora;
+ const renderDefault=status=>(status==='UP'?'ELECTRICIDAD RESTABLECIDA EN ':'ELECTRICIDAD INTERRUMPIDA EN ')+name+' EL DIA '+fecha+' A LAS '+hora;
  const card=(status,custom)=>{
   const isCustom=!!custom;
   const text=isCustom?renderCustom(custom):renderDefault(status);
