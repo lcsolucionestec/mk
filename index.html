@@ -539,6 +539,7 @@ header{z-index:50}
 <section class="cta-wrap"><div class="container"><div class="cta-panel reveal"><div class="cta-copy"><div class="section-kicker">El siguiente paso comienza aquí</div><h2>¿Tienes una idea para tu negocio o una necesidad personal? Puedo ayudarte a hacerla realidad.</h2><p>Cuéntame qué quieres conectar, mejorar, organizar o simplificar. Diseñaré contigo una solución práctica, pensada para tus objetivos y tu día a día.</p></div><a class="btn btn-primary btn-blue-action" href="https://wa.me/584245134562?text=Hola%2C%20LC%20Soluciones%20Tecnol%C3%B3gicas.%20Quiero%20consultar%20sobre%20sus%20servicios." rel="noopener" target="_blank">Contactar por WhatsApp ↗</a></div></div></section>
 <section class="section" id="contacto"><div class="container contact-grid"><div class="contact-copy reveal"><div class="section-kicker">Hablemos</div><h2>Cuéntame qué necesitas.</h2><p>Cuéntame si necesitas conectividad, soporte, una página web, una tienda digital o una plataforma para tu restaurante o evento.</p><div class="contact-detail"><span class="contact-icon">⌁</span><div><strong>LC Soluciones Tecnológicas</strong><small>Tecnología * Automatización * Soluciones</small></div></div><div class="contact-detail"><span class="contact-icon">◉</span><div><strong>Contacto directo</strong><small><a href="https://wa.me/584245134562" rel="noopener" target="_blank">Conversar por WhatsApp ↗</a></small></div></div></div>
 <div class="contact-card reveal"><div class="form-head"><strong>Cuéntame sobre tu proyecto</strong><p>Los campos se utilizan para construir una consulta y abrir WhatsApp con el mensaje preparado.</p></div><form class="contact-form" id="contactForm"><div class="field"><label for="name">Nombre</label><input autocomplete="name" id="name" name="name" placeholder="Tu nombre" required=""/></div><div class="field"><label for="company">Empresa <span style="color:var(--muted);font-weight:500">(opcional)</span></label><input autocomplete="organization" id="company" name="company" placeholder="Nombre de la empresa"/></div><div class="field"><label for="interest">Servicio de interés</label><select id="interest" name="interest" required=""><option value="">Selecciona una opción</option><option>Arquitectura de redes</option><option>Fibra óptica y conectividad</option><option>Soporte técnico</option><option>Monitoreo y continuidad</option><option>Portal de gestión digital</option><option>Jornadas laborales y marcaciones</option><option>Solución personalizada</option></select></div><div class="field"><label for="reply">¿Cómo contactarte?</label><input id="reply" name="reply" placeholder="Teléfono o correo (opcional)"/></div><div class="field full"><label for="details">Cuéntame brevemente qué necesitas</label><textarea id="details" name="details" placeholder="Describe tu proyecto, situación o consulta..." required=""></textarea></div><div class="field full"><button class="btn btn-primary btn-blue-action" type="submit">Preparar mensaje en WhatsApp ↗</button><p class="form-note" id="formNote">No se guardan datos en esta página. Antes de enviar, podrás revisar el mensaje en WhatsApp.</p></div></form></div></div></section>
+
 </main>
 
 <section aria-label="Publicidad y aliados" id="lc-publicidad">
@@ -995,4 +996,101 @@ html[data-theme="dark"] .foot-brand .lc-brand-image{transform:scale(1.35);transf
 }
 </style>
 
-</body></html>
+
+<div class="lc-xmas-welcome" id="lc-xmas-welcome" role="dialog" aria-modal="true" aria-labelledby="lc-xmas-title" aria-describedby="lc-xmas-message">
+  <div class="lc-xmas-snow" aria-hidden="true"></div>
+  <div class="lc-xmas-dialog">
+    <button class="lc-xmas-close" id="lc-xmas-close" type="button" aria-label="Cerrar bienvenida">×</button>
+    <div class="lc-xmas-topline"><span>✦</span> UNA NAVIDAD PARA AGRADECER <span>✦</span></div>
+    <div class="lc-xmas-scene" aria-hidden="true">
+      <span class="lc-xmas-star star-one">✦</span><span class="lc-xmas-star star-two">✧</span>
+      <div class="lc-xmas-tree"><i class="tree-star">★</i><i class="tree-layer layer-one"></i><i class="tree-layer layer-two"></i><i class="tree-layer layer-three"></i><i class="tree-trunk"></i><i class="tree-ball ball-one"></i><i class="tree-ball ball-two"></i><i class="tree-ball ball-three"></i></div>
+      <span class="lc-xmas-gift gift-one">🎁</span><span class="lc-xmas-gift gift-two">🎁</span>
+    </div>
+    <div class="lc-xmas-brand">LC SOLUCIONES <span>TECNOLÓGICAS</span></div>
+    <h2 id="lc-xmas-title">¡La magia de la Navidad nos reúne!</h2>
+    <p class="lc-xmas-intro">Que esta época ilumine cada hogar y nos recuerde que los mejores logros se construyen con fe, esfuerzo, amor y personas especiales a nuestro lado.</p>
+    <div class="lc-xmas-quote-mark">“</div>
+    <p class="lc-xmas-message" id="lc-xmas-message" aria-live="polite"></p>
+    <div class="lc-xmas-quote-footer">UN NUEVO MENSAJE, UN NUEVO MOTIVO PARA SONREÍR</div>
+    <button class="lc-xmas-enter" id="lc-xmas-enter" type="button">Entrar y celebrar <span>✧</span></button>
+    <div class="lc-xmas-greeting">Con cariño, <strong>LC Soluciones Tecnológicas</strong></div>
+  </div>
+</div>
+
+<style id="lc-christmas-styles">
+/* Ambientación navideña LC */
+.lc-xmas-welcome{position:fixed;inset:0;z-index:99999;display:grid;place-items:center;padding:20px;background:radial-gradient(ellipse at 50% 15%,rgba(27,93,69,.78),transparent 54%),linear-gradient(145deg,rgba(3,17,23,.97),rgba(7,35,34,.98) 55%,rgba(31,15,22,.98));overflow-y:auto;opacity:0;visibility:hidden;transition:opacity .45s ease,visibility .45s ease}
+.lc-xmas-welcome.is-visible{opacity:1;visibility:visible}
+.lc-xmas-welcome:before,.lc-xmas-welcome:after{content:"";position:fixed;width:340px;height:340px;border:1px solid rgba(239,203,125,.2);border-radius:50%;pointer-events:none}
+.lc-xmas-welcome:before{left:-190px;top:-170px;box-shadow:0 0 0 28px rgba(239,203,125,.035),0 0 0 62px rgba(239,203,125,.025)}
+.lc-xmas-welcome:after{right:-190px;bottom:-190px;box-shadow:0 0 0 28px rgba(239,203,125,.035),0 0 0 62px rgba(239,203,125,.025)}
+.lc-xmas-snow{position:fixed;inset:0;pointer-events:none;opacity:.55;background-image:radial-gradient(2px 2px at 20px 30px,#fff,transparent 70%),radial-gradient(2px 2px at 90px 80px,#fff,transparent 70%),radial-gradient(1.5px 1.5px at 150px 140px,#fff,transparent 70%),radial-gradient(2px 2px at 220px 40px,#fff,transparent 70%);background-size:260px 190px;animation:lcSnowDrift 13s linear infinite}
+.lc-xmas-dialog{position:relative;z-index:1;width:min(620px,100%);margin:auto;padding:30px 48px 27px;text-align:center;color:#f8f6ec;border:1px solid rgba(239,203,125,.45);border-radius:30px;background:linear-gradient(155deg,rgba(14,57,48,.97),rgba(7,34,36,.98) 62%,rgba(43,24,31,.98));box-shadow:0 30px 100px rgba(0,0,0,.55),inset 0 0 50px rgba(241,197,112,.055)}
+.lc-xmas-dialog:before{content:"";position:absolute;inset:9px;border:1px solid rgba(239,203,125,.16);border-radius:23px;pointer-events:none}
+.lc-xmas-close{position:absolute;z-index:2;right:19px;top:15px;width:34px;height:34px;border-radius:50%;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.08);color:#fff;font-size:23px;line-height:1;cursor:pointer}
+.lc-xmas-topline{font-size:10px;letter-spacing:.24em;font-weight:900;color:#f2cf8c}
+.lc-xmas-topline span{padding:0 8px;color:#fff1c7}
+.lc-xmas-scene{height:158px;position:relative;display:flex;justify-content:center;align-items:flex-end;margin:7px auto 2px}
+.lc-xmas-tree{position:relative;width:128px;height:150px}
+.tree-layer{position:absolute;left:50%;transform:translateX(-50%);width:0;height:0;border-left:61px solid transparent;border-right:61px solid transparent;border-bottom:76px solid #18704e;filter:drop-shadow(0 5px 5px rgba(0,0,0,.2))}
+.layer-one{top:27px;border-left-width:42px;border-right-width:42px;border-bottom-width:54px;border-bottom-color:#23875a}
+.layer-two{top:55px;border-left-width:53px;border-right-width:53px;border-bottom-width:65px;border-bottom-color:#176c4a}
+.layer-three{top:87px;border-left-width:64px;border-right-width:64px;border-bottom-width:68px;border-bottom-color:#10563e}
+.tree-trunk{position:absolute;bottom:0;left:55px;width:18px;height:25px;background:#91603d;border-radius:2px}
+.tree-star{position:absolute;top:0;left:52px;color:#f6d47f;font-size:24px;text-shadow:0 0 17px #f6d47f;z-index:2}
+.tree-ball{position:absolute;z-index:3;width:10px;height:10px;border-radius:50%;background:#e9bd66;box-shadow:0 0 10px rgba(255,213,124,.8)}
+.ball-one{top:66px;left:34px}.ball-two{top:91px;right:26px;background:#d96b5b}.ball-three{top:117px;left:57px;background:#f0d98d}
+.lc-xmas-star{position:absolute;color:#f5d48b;text-shadow:0 0 14px rgba(245,212,139,.8);font-size:24px}
+.star-one{left:24%;top:28px}.star-two{right:23%;top:53px}
+.lc-xmas-gift{position:absolute;bottom:4px;font-size:33px;filter:drop-shadow(0 5px 6px rgba(0,0,0,.3))}
+.gift-one{left:22%}.gift-two{right:20%;font-size:27px}
+.lc-xmas-brand{font-size:11px;font-weight:950;letter-spacing:.18em;color:#fff}
+.lc-xmas-brand span{display:block;color:#e8c77f;font-size:9px;letter-spacing:.28em;margin-top:4px}
+.lc-xmas-dialog h2{font-family:Georgia,serif;font-size:clamp(27px,5vw,39px);line-height:1.12;color:#f5d995;margin:15px 0 10px;font-weight:600}
+.lc-xmas-intro{max-width:475px;margin:0 auto;color:#d6e5dc;font-size:13px;line-height:1.65}
+.lc-xmas-quote-mark{height:27px;margin-top:12px;color:#e8c77f;font:48px/1 Georgia,serif}
+.lc-xmas-message{min-height:52px;display:grid;place-items:center;margin:0 auto 8px;max-width:475px;color:#fff;font:italic 18px/1.5 Georgia,serif}
+.lc-xmas-quote-footer{font-size:8px;letter-spacing:.18em;color:#e5c987;font-weight:850}
+.lc-xmas-enter{display:inline-flex;align-items:center;gap:13px;margin-top:19px;padding:13px 25px;border:1px solid #f1d28f;border-radius:99px;background:linear-gradient(120deg,#e6bd70,#f3d99c);color:#24382e;font-size:12px;font-weight:950;letter-spacing:.04em;cursor:pointer;box-shadow:0 8px 24px rgba(226,185,103,.2);transition:transform .2s,box-shadow .2s}
+.lc-xmas-enter:hover{transform:translateY(-2px);box-shadow:0 12px 30px rgba(226,185,103,.32)}
+.lc-xmas-greeting{margin-top:15px;color:#b8cfc2;font-size:10px}.lc-xmas-greeting strong{color:#f0d18c}
+
+@keyframes lcSnowDrift{from{background-position:0 -190px,40px -80px,120px 0,200px -120px}to{background-position:0 0,40px 110px,120px 190px,200px 70px}}
+@media(max-width:600px){.lc-xmas-welcome{padding:12px}.lc-xmas-dialog{padding:25px 20px 22px;border-radius:23px}.lc-xmas-scene{height:143px;transform:scale(.92);transform-origin:center bottom}.lc-xmas-intro{font-size:12px}.lc-xmas-message{font-size:16px;min-height:58px}.lc-xmas-dialog h2{font-size:29px}.lc-xmas-topline{font-size:8px;letter-spacing:.16em}}
+@media(prefers-reduced-motion:reduce){.lc-xmas-snow{animation:none}.lc-xmas-welcome,.lc-xmas-enter{transition:none}}
+</style>
+
+<script id="lc-christmas-script">
+(()=>{
+ 'use strict';
+ const overlay=document.getElementById('lc-xmas-welcome');
+ if(!overlay)return;
+ const messages=["Que la paz encuentre un lugar en tu hogar y que la alegría se quede mucho después de Navidad.", "El mejor regalo no siempre viene envuelto: a veces llega en forma de familia, salud y momentos compartidos.", "Que nunca falten motivos para agradecer, fuerzas para avanzar y personas con quienes compartir el camino.", "Esta Navidad, que cada luz encendida te recuerde que siempre hay esperanza para comenzar de nuevo.", "Los sueños crecen cuando se acompañan de fe, constancia y amor. ¡Felices fiestas!", "Que la unión familiar sea el regalo más grande y la gratitud, la luz que nos guíe.", "Cada pequeño logro merece celebrarse. Que esta Navidad nos encuentre orgullosos del camino recorrido.", "Que el nuevo año traiga oportunidades, sabiduría para aprovecharlas y valentía para perseguir los sueños.", "La magia de la Navidad vive en los gestos sinceros, los abrazos y el tiempo que regalamos a quienes amamos.", "Que la serenidad ilumine tus decisiones y que la esperanza abra caminos donde antes veías dificultades.", "Navidad es recordar que lo verdaderamente importante no se compra: se comparte, se cuida y se agradece.", "Que en cada hogar haya una mesa con amor, un corazón con esperanza y una razón para sonreír.", "Detrás de cada meta alcanzada hay esfuerzo y personas que creen en nosotros. Hoy celebremos también a esas personas.", "Que la bondad sea nuestra tradición favorita y que la alegría se multiplique al compartirla.", "Los mejores proyectos se construyen con paciencia; las mejores vidas, con amor y buenos recuerdos.", "Que esta temporada renueve tus fuerzas y te inspire a convertir nuevas ideas en grandes realidades.", "Una Navidad especial comienza cuando hacemos espacio para agradecer a quienes caminan a nuestro lado.", "Que la luz de estas fiestas acompañe tus pasos, fortalezca tus sueños y bendiga a tu familia.", "Hoy celebramos lo vivido, agradecemos lo aprendido y recibimos con ilusión todo lo bueno que está por venir.", "Que el espíritu navideño nos recuerde que unidos somos más fuertes y que siempre vale la pena seguir adelante."];
+ const message=document.getElementById('lc-xmas-message');
+ const closeButton=document.getElementById('lc-xmas-close');
+ const enterButton=document.getElementById('lc-xmas-enter');
+ let previous=-1;
+ try{previous=Number(sessionStorage.getItem('lcXmasLastMessage')??-1);}catch(e){}
+ let index=Math.floor(Math.random()*messages.length);
+ if(messages.length>1&&index===previous)index=(index+1+Math.floor(Math.random()*(messages.length-1)))%messages.length;
+ message.textContent=messages[index];
+ try{sessionStorage.setItem('lcXmasLastMessage',String(index));}catch(e){}
+ const close=()=>{
+   overlay.classList.remove('is-visible');
+   document.body.classList.remove('lc-xmas-lock');
+   window.setTimeout(()=>{overlay.hidden=true;},450);
+ };
+ const open=()=>{
+   overlay.hidden=false;
+   document.body.classList.add('lc-xmas-lock');
+   requestAnimationFrame(()=>overlay.classList.add('is-visible'));
+ };
+ closeButton.addEventListener('click',close);
+ enterButton.addEventListener('click',close);
+ overlay.addEventListener('click',e=>{if(e.target===overlay)close();});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!overlay.hidden)close();});
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',open,{once:true});else open();
+})();
+</script>
+<style>body.lc-xmas-lock{overflow:hidden}</style></body></html>
