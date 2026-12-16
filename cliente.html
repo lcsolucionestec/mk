@@ -6798,12 +6798,20 @@ html[data-bs-theme="dark"] .dashboard-welcome-note .text-primary, body.dark-mode
         <button class="mi-icon-action mi-register-action" type="button" onclick="miOpenForm()" title="Registrar instalación" aria-label="Registrar instalación"><i class="fa-solid fa-plus"></i></button>
         <button class="mi-icon-action" type="button" onclick="document.getElementById('mi-search-tools').classList.toggle('d-none');if(!document.getElementById('mi-search-tools').classList.contains('d-none'))document.getElementById('mi-search').focus()" title="Buscar instalaciones" aria-label="Buscar instalaciones"><i class="fa-solid fa-magnifying-glass"></i></button>
         <button class="mi-icon-action" type="button" onclick="document.getElementById('mi-filter-tools').classList.toggle('d-none')" title="Aplicar filtros" aria-label="Aplicar filtros"><i class="fa-solid fa-filter"></i></button>
+        <button class="mi-icon-action mi-report-list-action" type="button" onclick="miChooseStatusReport()" title="Generar reportes de instalaciones" aria-label="Generar reportes de instalaciones"><i class="fa-solid fa-file-lines"></i></button>
       </div>
-      <div id="mi-company-wrap" class="mi-company-inline" style="display:none"><label class="small fw-bold mb-0" for="mi-company-select">Empresa:</label><select id="mi-company-select" class="form-select" onchange="miLoad()"><option value="">Todas las empresas</option></select></div>
-      <span class="mm-count-pill" id="mi-count">0 registros</span>
+      <div class="mi-status-counts" aria-live="polite" aria-label="Resumen de instalaciones">
+        <span class="mi-stat-pill mi-stat-total" id="mi-count"><i class="fa-solid fa-list-check"></i><b>0</b><small>REGISTROS</small></span>
+        <span class="mi-stat-pill mi-stat-pending" id="mi-count-pending"><i class="fa-regular fa-clock"></i><b>0</b><small>PENDIENTES</small></span>
+        <span class="mi-stat-pill mi-stat-paid" id="mi-count-paid"><i class="fa-solid fa-circle-check"></i><b>0</b><small>PAGADOS</small></span>
+      </div>
     </div>
     <div class="mi-search mi-search-tools d-none" id="mi-search-tools"><div class="mi-search-input-wrap"><i class="fa-solid fa-magnifying-glass"></i><input id="mi-search" class="form-control" type="search" placeholder="Buscar cualquier dato de la instalación…" oninput="miRender()"></div><button type="button" class="mi-tool-close" onclick="document.getElementById('mi-search').value='';miRender();document.getElementById('mi-search-tools').classList.add('d-none')" title="Cerrar búsqueda" aria-label="Cerrar búsqueda"><i class="fa-solid fa-xmark"></i></button></div>
-    <div class="mi-search mi-filter-tools d-none" id="mi-filter-tools"><select id="mi-delivery-filter" class="form-select" onchange="miRender()" aria-label="Filtrar por entrega a oficina"><option value="">Todas las entregas</option><option value="delivered">Entregado</option><option value="pending">No entregado</option><option value="confirmed">Confirmado</option><option value="confirming">Por confirmar</option></select><select id="mi-commission-filter" class="form-select" onchange="miRender()" aria-label="Filtrar por comisión"><option value="">Todas las comisiones</option><option value="paid">Pagado</option><option value="pending">Pendiente</option><option value="free">FREE</option></select><button type="button" class="mi-tool-close" onclick="document.getElementById('mi-delivery-filter').value='';document.getElementById('mi-commission-filter').value='';miRender()" title="Limpiar filtros" aria-label="Limpiar filtros"><i class="fa-solid fa-rotate-left"></i></button></div>
+    <div class="mi-search mi-filter-tools d-none" id="mi-filter-tools"><div id="mi-company-wrap" class="mi-company-inline" style="display:none"><label class="small fw-bold mb-0" for="mi-company-select">Empresa:</label><select id="mi-company-select" class="form-select" onchange="miLoad()"><option value="">Todas las empresas</option></select></div><select id="mi-delivery-filter" class="form-select" onchange="miRender()" aria-label="Filtrar por entrega a oficina"><option value="">Todas las entregas</option><option value="delivered">Entregado</option><option value="pending">No entregado</option><option value="confirmed">Confirmado</option><option value="confirming">Por confirmar</option></select><select id="mi-commission-filter" class="form-select" onchange="miRender()" aria-label="Filtrar por comisión"><option value="">Todas las comisiones</option><option value="paid">Pagado</option><option value="pending">Pendiente</option><option value="free">FREE</option></select>
+      <select id="mi-date-mode" class="form-select mi-date-mode" onchange="miDateModeChanged()" aria-label="Filtrar por fecha"><option value="today" selected>Fecha: Hoy</option><option value="range">Fecha: Desde / Hasta</option><option value="all">Fecha: Todas</option></select>
+      <input id="mi-date-from" class="form-control mi-date-input" type="date" aria-label="Fecha desde" onchange="miRender()" style="display:none">
+      <input id="mi-date-to" class="form-control mi-date-input" type="date" aria-label="Fecha hasta" onchange="miRender()" style="display:none">
+      <button type="button" class="mi-tool-close" onclick="miResetFilters()" title="Restablecer filtros" aria-label="Restablecer filtros"><i class="fa-solid fa-rotate-left"></i></button></div>
     <div class="mi-grid" id="mi-list"><div class="mi-empty"><i class="fa-solid fa-clipboard-list fa-2x mb-2"></i><div>Cargando historial de instalaciones…</div></div></div>
   </section>
 
@@ -6913,6 +6921,7 @@ html[data-bs-theme="dark"] .dashboard-welcome-note .text-primary, body.dark-mode
 
   <div class="modal fade mi-modal" id="mi-detail-modal" tabindex="-1" aria-hidden="true"><div class="modal-dialog modal-xl modal-dialog-centered modal-dialog-scrollable"><div class="modal-content"><div class="modal-header"><div><div class="small opacity-75 fw-bold">REGISTRO TÉCNICO</div><h5 class="modal-title">Ficha de instalación</h5></div><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body"><div id="mi-detail-content"></div></div><div class="modal-footer mi-detail-actions"><button type="button" class="mi-btn mi-form-cancel" data-bs-dismiss="modal"><i class="fa-solid fa-xmark"></i><span>Cerrar</span></button><button type="button" class="mi-btn mi-btn-primary mi-form-save" id="mi-detail-edit"><i class="fa-solid fa-pen"></i><span>Editar registro</span></button></div></div></div></div>
 
+  <div class="modal fade mi-modal" id="mi-status-report-choice" tabindex="-1" aria-hidden="true"><div class="modal-dialog modal-dialog-centered modal-sm"><div class="modal-content"><div class="modal-header"><div><div class="small opacity-75 fw-bold">REPORTES DE INSTALACIONES</div><h5 class="modal-title">¿Qué reporte deseas generar?</h5></div><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button></div><div class="modal-body d-grid gap-2 p-3"><button type="button" class="btn btn-outline-warning py-3 fw-bold" onclick="miGenerateStatusReport('pending')"><i class="fa-solid fa-clock me-2"></i>Clientes pendientes</button><button type="button" class="btn btn-outline-success py-3 fw-bold" onclick="miGenerateStatusReport('paid')"><i class="fa-solid fa-circle-check me-2"></i>Clientes pagados</button><small class="text-muted text-center">Se utilizarán la búsqueda y los filtros que estén activos.</small></div></div></div></div>
   <div class="modal fade mi-modal" id="mi-report-modal" tabindex="-1" aria-hidden="true"><div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable"><div class="modal-content"><div class="modal-header"><div><div class="small opacity-75 fw-bold">MENSAJE PARA TELEGRAM</div><h5 class="modal-title">Vista previa del reporte</h5></div><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body"><div id="mi-report-text" class="mi-report"></div></div><div class="modal-footer mi-report-actions"><button type="button" class="mi-btn mi-form-cancel" data-bs-dismiss="modal"><i class="fa-solid fa-xmark"></i><span>Cerrar</span></button><button type="button" class="mi-btn mi-form-save" onclick="miCopyReport()"><i class="fa-solid fa-copy"></i><span>Copiar reporte</span></button></div></div></div></div>
 </section>
 <script id="mi-modal-layer-fix">
@@ -21087,6 +21096,93 @@ body.vgt-label-print{margin:0!important;background:#fff!important}}</style><styl
 }
 </style>
 
+<style>
+
+/* Resumen fijo de estados en la barra de instalaciones */
+#sec-instalaciones_fibra .mi-status-counts{display:flex;align-items:center;justify-content:flex-end;gap:7px;flex-wrap:wrap;margin-left:auto}
+#sec-instalaciones_fibra .mi-stat-pill{display:inline-flex;align-items:center;gap:6px;min-height:32px;padding:5px 10px;border:1px solid var(--portal-border,#dce3eb);border-radius:10px;background:var(--portal-card,#fff);color:var(--portal-text,#334155);white-space:nowrap;font-size:12px;line-height:1}
+#sec-instalaciones_fibra .mi-stat-pill i{font-size:12px}
+#sec-instalaciones_fibra .mi-stat-pill b{font-size:14px;font-weight:800;font-variant-numeric:tabular-nums}
+#sec-instalaciones_fibra .mi-stat-pill small{font-size:9px;font-weight:800;letter-spacing:.045em;color:var(--portal-muted,#718096)}
+#sec-instalaciones_fibra .mi-stat-pending i{color:#d97706}
+#sec-instalaciones_fibra .mi-stat-paid i{color:#16a36a}
+html[data-bs-theme="dark"] #sec-instalaciones_fibra .mi-stat-pill,body.dark-mode #sec-instalaciones_fibra .mi-stat-pill{background:var(--portal-card,#172334);border-color:var(--portal-border,#334155);color:var(--portal-text,#e2e8f0)}
+@media(max-width:520px){#sec-instalaciones_fibra .mi-status-counts{width:100%;justify-content:space-between;margin-left:0;gap:5px}#sec-instalaciones_fibra .mi-stat-pill{flex:1;justify-content:center;padding:6px 5px;gap:4px}#sec-instalaciones_fibra .mi-stat-pill small{font-size:8px}}
+
+</style>
+
+<style id="mi-toolbar-sticky-final">
+/* Mantener la barra completa visible al recorrer la lista de instalaciones.
+   Se libera el overflow de los contenedores para que position:sticky no quede limitado. */
+#sec-instalaciones_fibra,
+#sec-instalaciones_fibra .mi-module-shell,
+#sec-instalaciones_fibra .mi-panel,
+#sec-instalaciones_fibra #mik-installations-panel{
+  overflow:visible!important;
+}
+#sec-instalaciones_fibra .mi-compact-toolbar{
+  position:sticky!important;
+  top:76px!important;
+  z-index:1200!important;
+  width:100%!important;
+  box-sizing:border-box!important;
+  background:var(--mm-panel,var(--bs-body-bg,#fff))!important;
+  box-shadow:0 6px 18px rgba(15,35,55,.18)!important;
+  border:1px solid var(--mm-border,rgba(100,120,140,.25))!important;
+  isolation:isolate!important;
+}
+@media(max-width:767px){
+  #sec-instalaciones_fibra .mi-compact-toolbar{top:58px!important}
+}
+</style>
+<style id="mi-fixed-toolbar-and-date-filter-final">
+/* Barra realmente fija al viewport, independiente del scroll y del contenedor de registros */
+#sec-instalaciones_fibra .mi-compact-toolbar.mi-viewport-fixed{
+ position:fixed!important;top:76px!important;z-index:2147482000!important;
+ margin:0!important;box-sizing:border-box!important;
+ background:var(--mm-panel,var(--bs-body-bg,#fff))!important;
+ border:1px solid var(--mm-border,rgba(100,120,140,.28))!important;
+ border-radius:12px!important;box-shadow:0 8px 24px rgba(15,35,55,.2)!important;
+}
+#sec-instalaciones_fibra .mi-toolbar-spacer{display:block;width:100%;height:0}
+#sec-instalaciones_fibra .mi-filter-tools .mi-date-input{max-width:160px;min-width:135px}
+#sec-instalaciones_fibra .mi-filter-tools .mi-date-mode{min-width:150px;max-width:190px}
+@media(max-width:767px){
+ #sec-instalaciones_fibra .mi-compact-toolbar.mi-viewport-fixed{top:58px!important;border-radius:0 0 10px 10px!important}
+ #sec-instalaciones_fibra .mi-filter-tools .mi-date-input{flex:1 1 130px;max-width:none}
+ #sec-instalaciones_fibra .mi-filter-tools .mi-date-mode{flex:1 1 100%;max-width:none}
+}
+</style>
+<script id="mi-viewport-fixed-toolbar-controller">
+(()=>{
+ const init=()=>{
+  const section=document.getElementById('sec-instalaciones_fibra');
+  const toolbar=section?.querySelector('.mi-compact-toolbar');
+  if(!section||!toolbar||toolbar.dataset.viewportFixedReady)return;
+  toolbar.dataset.viewportFixedReady='1';
+  const spacer=document.createElement('div');spacer.className='mi-toolbar-spacer';
+  toolbar.parentNode.insertBefore(spacer,toolbar);
+  const sync=()=>{
+   const active=!section.classList.contains('d-none')&&getComputedStyle(section).display!=='none';
+   if(!active){toolbar.classList.remove('mi-viewport-fixed');spacer.style.height='0px';return;}
+   const r=spacer.getBoundingClientRect();
+   const top=window.innerWidth<=767?58:76;
+   toolbar.classList.add('mi-viewport-fixed');
+   toolbar.style.left=Math.max(0,r.left)+'px';
+   toolbar.style.width=Math.min(r.width,window.innerWidth)+'px';
+   toolbar.style.top=top+'px';
+   spacer.style.height=toolbar.offsetHeight+'px';
+  };
+  window.addEventListener('scroll',sync,{passive:true});
+  window.addEventListener('resize',sync);
+  const observer=new MutationObserver(sync);
+  observer.observe(section,{attributes:true,attributeFilter:['class','style']});
+  sync();
+ };
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
+ setTimeout(init,800);setTimeout(init,2200);
+})();
+</script>
 </head><body>'+body+'<script>window.onload=()=>setTimeout(()=>window.print(),250);<\/script>\n</body></html>');w.document.close();};};   })(); </script>
 <style id="menu-y-formularios-visual-final-v4">#sidebar .menu-group-toggle, #sidebar .menu-group-items .nav-link, #sidebar .ops-menu-category-title{font-size:.72rem!important;}
 #sidebar .menu-group-toggle{font-weight:850;}
@@ -23937,10 +24033,15 @@ html[data-bs-theme="dark"] #sec-mikrotik_monitor .mm-btn-ghost,body.dark-mode #s
    const paymentState=String(r.estado_pago_cliente||'Pendiente').trim().toLowerCase(),commissionState=String(r.estado_comision||'Pendiente').trim().toLowerCase();
    const free=paymentState==='cortesia'||commissionState==='cortesia',officePaid=['paga por oficina','pagado por oficina'].includes(paymentState),rawDelivery=String(r.estado_entrega_oficina||'Pendiente por entregar').trim().toLowerCase(),delivery=free?'free':officePaid?(rawDelivery==='confirmado'?'confirmed':'confirming'):(rawDelivery==='entregado a oficina'?'delivered':'pending'),paid=!free&&commissionState==='pagado';
    const commission=free?'free':paid?'paid':'pending';
-   return textMatch&&(!deliveryFilter||delivery===deliveryFilter)&&(!commissionFilter||commission===commissionFilter);
+   return textMatch&&miDateMatches(r)&&(!deliveryFilter||delivery===deliveryFilter)&&(!commissionFilter||commission===commissionFilter);
   }).slice().sort((a,b)=>dateValue(b)-dateValue(a));
-  $('mi-count').textContent=found.length+' registro'+(found.length===1?'':'s');const host=$('mi-list');
-  if(!found.length){host.innerHTML='<div class="mi-empty"><i class="fa-solid fa-folder-open fa-2x mb-2"></i><div>'+(q||deliveryFilter||commissionFilter?'No hay instalaciones que coincidan con los filtros seleccionados.':'Todavía no hay instalaciones registradas.')+'</div></div>';return}
+  const paidCount=found.filter(r=>{const state=reportPaymentStatus(r);return state==='PAGADO'||state==='FREE / CORTESÍA'}).length;
+  const pendingCount=found.length-paidCount;
+  $('mi-count').innerHTML='<i class="fa-solid fa-list-check"></i><b>'+found.length+'</b><small>REGISTROS</small>';
+  $('mi-count-pending').innerHTML='<i class="fa-regular fa-clock"></i><b>'+pendingCount+'</b><small>PENDIENTES</small>';
+  $('mi-count-paid').innerHTML='<i class="fa-solid fa-circle-check"></i><b>'+paidCount+'</b><small>PAGADOS</small>';
+  const host=$('mi-list');
+  if(!found.length){host.innerHTML='<div class="mi-empty"><i class="fa-solid fa-folder-open fa-2x mb-2"></i><div>'+(q||deliveryFilter||commissionFilter||val('mi-date-mode')!=='all'?'No hay instalaciones que coincidan con los filtros seleccionados.':'Todavía no hay instalaciones registradas.')+'</div></div>';return}
   const groups=new Map();found.forEach(r=>{const raw=r.creado_en||r.fecha_registro||r.created_at||'',d=raw?new Date(raw):null,key=d&&!Number.isNaN(d.getTime())?d.toLocaleDateString('es-VE',{day:'2-digit',month:'long',year:'numeric'}):'Fecha no disponible';if(!groups.has(key))groups.set(key,[]);groups.get(key).push(r)});
   host.innerHTML=Array.from(groups.entries()).map(([date,items])=>`<div class="mi-date-group">${esc(date)}</div>`+items.map(r=>{
    const commissionState=String(r.estado_comision||'Pendiente').trim().toLowerCase(),paymentState=String(r.estado_pago_cliente||'Pendiente').trim().toLowerCase(),paymentFree=paymentState==='cortesia',commissionFree=commissionState==='cortesia',free=paymentFree||commissionFree,commissionPaid=!free&&commissionState==='pagado',commissionLabel=commissionFree?'Comisión de cortesía':commissionPaid?'Comisión pagada':'Comisión pendiente',paymentPaidTech=paymentState==='pagado al técnico',officePaid=['paga por oficina','pagado por oficina'].includes(paymentState),paymentLabel=paymentFree?'FREE · Instalación de cortesía':paymentPaidTech?'Pagado al técnico':officePaid?'Pagado por oficina': 'Pago pendiente',paymentIcon=paymentFree?'fa-gift':paymentPaidTech?'fa-user-check':officePaid?'fa-building-circle-check':'fa-clock',paymentClass=paymentFree?'is-free':paymentPaidTech?'is-paid-tech':officePaid?'is-office-paid':'is-pending',used=r.tipo_red==='inalambrico'?null:fiberUsed(r),officeStatus=String(r.estado_entrega_oficina||'Pendiente por entregar').trim().toLowerCase(),officeConfirmed=officeStatus==='confirmado',delivered=officeStatus==='entregado a oficina',officeDone=officePaid?officeConfirmed:delivered,officeLabel=officePaid?(officeConfirmed?'Pago confirmado por oficina':'Pago por confirmar'):(delivered?'Dinero entregado a oficina':'Pendiente de entregar a oficina');
@@ -24044,6 +24145,65 @@ html[data-bs-theme="dark"] #sec-mikrotik_monitor .mm-btn-ghost,body.dark-mode #s
    '','👷 TÉCNICOS PARTICIPANTES',tech);
   return lines.join('\n');
  }
+ function reportPaymentStatus(r){
+  const payment=String(r.estado_pago_cliente||'Pendiente').trim().toLowerCase();
+  const commission=String(r.estado_comision||'Pendiente').trim().toLowerCase();
+  const delivery=String(r.estado_entrega_oficina||'Pendiente por entregar').trim().toLowerCase();
+  const paymentFree=payment==='cortesia',commissionFree=commission==='cortesia';
+  const officePaid=['paga por oficina','pagado por oficina'].includes(payment);
+  const paymentPaid=paymentFree||['pagado al técnico','paga por oficina','pagado por oficina'].includes(payment);
+  const paymentPending=!paymentPaid;
+  const commissionPending=!commissionFree&&commission!=='pagado';
+  const officePending=!paymentFree&&paymentPaid&&(officePaid?delivery!=='confirmado':payment==='pagado al técnico'&&delivery!=='entregado a oficina');
+  const reasons=[];
+  if(paymentPending)reasons.push('PAGO PENDIENTE');
+  if(commissionPending)reasons.push('COMISIÓN PENDIENTE');
+  if(officePending)reasons.push(officePaid?'PAGO POR CONFIRMAR':'PENDIENTE POR ENTREGAR A OFICINA');
+  if(reasons.length)return reasons.join(' / ');
+  if(paymentFree||commissionFree)return 'FREE / CORTESÍA';
+  return 'PAGADO';
+ }
+ function miLocalDateISO(d=new Date()){const y=d.getFullYear(),m=String(d.getMonth()+1).padStart(2,'0'),day=String(d.getDate()).padStart(2,'0');return `${y}-${m}-${day}`;}
+ function miRecordDateISO(r){const raw=r.creado_en||r.fecha_registro||r.created_at||'';if(!raw)return '';const m=String(raw).match(/^(\\d{4}-\\d{2}-\\d{2})/);if(m)return m[1];const d=new Date(raw);return Number.isNaN(d.getTime())?'':miLocalDateISO(d);}
+ window.miDateModeChanged=()=>{const mode=val('mi-date-mode'),from=$('mi-date-from'),to=$('mi-date-to');if(from)from.style.display=mode==='range'?'':'none';if(to)to.style.display=mode==='range'?'':'none';if(mode==='range'&&!val('mi-date-from'))$('mi-date-from').value=miLocalDateISO();if(mode==='range'&&!val('mi-date-to'))$('mi-date-to').value=miLocalDateISO();render();};
+ window.miResetFilters=()=>{['mi-delivery-filter','mi-commission-filter'].forEach(id=>{if($(id))$(id).value=''});if($('mi-date-mode'))$('mi-date-mode').value='today';if($('mi-date-from'))$('mi-date-from').value='';if($('mi-date-to'))$('mi-date-to').value='';miDateModeChanged();};
+ function miDateMatches(r){const mode=val('mi-date-mode')||'today';if(mode==='all')return true;const date=miRecordDateISO(r);if(!date)return false;if(mode==='range'){const from=val('mi-date-from'),to=val('mi-date-to');return (!from||date>=from)&&(!to||date<=to);}return date===miLocalDateISO();}
+ function currentFilteredInstallations(){
+  const q=val('mi-search').toLowerCase(),deliveryFilter=val('mi-delivery-filter'),commissionFilter=val('mi-commission-filter');
+  return rows.filter(r=>{
+   const textMatch=!q||JSON.stringify(r).toLocaleLowerCase().includes(q);
+   const paymentState=String(r.estado_pago_cliente||'Pendiente').trim().toLowerCase(),commissionState=String(r.estado_comision||'Pendiente').trim().toLowerCase();
+   const free=paymentState==='cortesia'||commissionState==='cortesia',officePaid=['paga por oficina','pagado por oficina'].includes(paymentState),rawDelivery=String(r.estado_entrega_oficina||'Pendiente por entregar').trim().toLowerCase(),delivery=free?'free':officePaid?(rawDelivery==='confirmado'?'confirmed':'confirming'):(rawDelivery==='entregado a oficina'?'delivered':'pending'),paid=!free&&commissionState==='pagado',commission=free?'free':paid?'paid':'pending';
+   return textMatch&&miDateMatches(r)&&(!deliveryFilter||delivery===deliveryFilter)&&(!commissionFilter||commission===commissionFilter);
+  }).slice().sort((a,b)=>dateValue(b)-dateValue(a));
+ }
+ window.miChooseStatusReport=()=>{const choiceEl=$('mi-status-report-choice');if(choiceEl&&choiceEl.parentElement!==document.body)document.body.appendChild(choiceEl);const choice=modal('mi-status-report-choice');choice?.show()};
+ window.miGenerateStatusReport=kind=>{
+  const showReport=()=>{
+  const base=currentFilteredInstallations(),selected=base.filter(r=>{const state=reportPaymentStatus(r),pending=state!=='PAGADO'&&state!=='FREE / CORTESÍA';return kind==='pending'?pending:!pending;});
+  const label=kind==='pending'?'📋 REPORTE DE INSTALACIONES · PENDIENTES':'📋 REPORTE DE INSTALACIONES · PAGADOS';
+  const dateFmt=r=>{const raw=r.creado_en||r.fecha_registro||r.created_at||'',d=raw?new Date(raw):null;return d&&!Number.isNaN(d.getTime())?d.toLocaleDateString('es-VE',{day:'2-digit',month:'2-digit',year:'numeric'}):'NO REGISTRADA'};
+  const lines=[label,'━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━',''];
+  if(!selected.length)lines.push('ℹ️ No hay clientes que coincidan con los filtros y el tipo de reporte seleccionado.');
+  else selected.forEach((r,index)=>{
+   const meters=r.tipo_red==='inalambrico'?'NO APLICA':metersText(fiberUsed(r));
+   const rawState=reportPaymentStatus(r),state=(rawState==='PAGADO'||rawState==='FREE / CORTESÍA')?'PAGADO':'PENDIENTE';
+   const technicians=Array.isArray(r.tecnicos)&&r.tecnicos.length?r.tecnicos.map(x=>String(x).trim()).filter(Boolean).join(', '):'NO INDICADOS';
+   const installType=String(r.tipo_instalacion||'').trim();
+   const observation=String(r.observacion_pago||r.observacion||r.observaciones||'').trim();
+   lines.push(`📅 FECHA INSTALACIÓN: ${dateFmt(r)}`,`🛠️ TIPO DE INSTALACIÓN: ${installType||'NO INDICADO'}`,`👤 CLIENTE: ${r.nombre_cliente||'CLIENTE SIN NOMBRE'}`,`🪪 CÉDULA: ${r.cedula||'NO REGISTRADA'}`,`📞 TELÉFONO: ${r.telefono||'NO REGISTRADO'}`,`📏 METROS FIBRA USADOS: ${meters}`,`${state==='PAGADO'?'🟢':'🟠'} ESTADO ACTUAL: ${state}`,`👷 TÉCNICOS: ${technicians}`);
+   if(observation)lines.push(`📝 OBSERVACIÓN: ${observation}`);
+   if(index<selected.length-1)lines.push('','━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━','');
+  });
+  lines.push('','━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━',`📊 TOTAL DE CLIENTES: ${selected.length}`);
+  $('mi-report-text').textContent=lines.join('\n');
+  const modalTitle=$('mi-report-modal')?.querySelector('.modal-title');if(modalTitle)modalTitle.textContent=kind==='pending'?'Reporte de clientes pendientes':'Reporte de clientes pagados';
+  const kicker=$('mi-report-modal')?.querySelector('.modal-header .small');if(kicker)kicker.textContent='REPORTE DE INSTALACIONES';
+  reportModal=modal('mi-report-modal');reportModal?.show();
+  };
+  const choiceEl=$('mi-status-report-choice'),choice=modal('mi-status-report-choice');
+  if(choiceEl?.classList.contains('show')){choiceEl.addEventListener('hidden.bs.modal',showReport,{once:true});choice?.hide()}else showReport();
+ };
  window.miReport=id=>{const r=rows.find(x=>x.row_id===id);if(!r)return;$('mi-report-text').textContent=report(r);reportModal=modal('mi-report-modal');reportModal.show()};
  window.miCopyReport=async()=>{const t=$('mi-report-text').textContent;try{await navigator.clipboard.writeText(t)}catch(_){const x=document.createElement('textarea');x.value=t;document.body.appendChild(x);x.select();document.execCommand('copy');x.remove()}toast('Reporte copiado','El mensaje está listo para pegarlo en Telegram.')};
  $('mi-red')?.addEventListener('change',syncNetworkFields);window.miRender=render;window.miLoad=load;
@@ -24338,6 +24498,10 @@ window.redDisenoEditarNodo=function(id){const n=nodes.find(x=>x.row_id===id);if(
 #sec-instalaciones_fibra .mi-module-shell{padding-top:2px}
 #sec-instalaciones_fibra .mi-panel{padding-top:0!important;margin-top:0!important}
 #sec-instalaciones_fibra .mi-compact-toolbar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 10px;min-height:38px}
+/* Barra de acciones persistente durante el recorrido de instalaciones */
+#sec-instalaciones_fibra .mi-compact-toolbar{position:sticky;top:10px;z-index:1030;padding:7px 9px;margin:0 0 12px;min-height:50px;background:var(--mm-panel,#fff);border:1px solid var(--mm-border,rgba(100,120,140,.22));border-radius:12px;box-shadow:0 5px 16px rgba(15,35,55,.12);isolation:isolate}
+#sec-instalaciones_fibra .mi-compact-toolbar .mi-compact-actions{flex-shrink:0}
+@media(max-width:520px){#sec-instalaciones_fibra .mi-compact-toolbar{top:6px;padding:6px;gap:6px;border-radius:10px}}
 #sec-instalaciones_fibra .mi-compact-actions{display:flex;align-items:center;gap:7px}
 #sec-instalaciones_fibra .mi-icon-action{width:36px;height:36px;display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--mm-border);border-radius:10px;background:var(--mm-panel);color:var(--mm-ink);font-size:14px;box-shadow:0 2px 6px rgba(15,35,55,.05);transition:transform .16s ease,background .16s ease,border-color .16s ease}
 #sec-instalaciones_fibra .mi-icon-action:hover{transform:translateY(-1px);border-color:#1685bf;color:#1685bf}
@@ -24347,6 +24511,9 @@ window.redDisenoEditarNodo=function(id){const n=nodes.find(x=>x.row_id===id);if(
 #sec-instalaciones_fibra .mi-search-input-wrap>i{padding-left:4px;font-size:13px}
 #sec-instalaciones_fibra .mi-search-input-wrap input{min-width:0;min-height:34px;height:34px;padding:6px 9px;border-radius:8px;font-size:12px;box-shadow:none}
 #sec-instalaciones_fibra .mi-filter-tools select{width:auto;flex:1 1 180px;min-width:0;max-width:230px;min-height:34px;height:34px;padding-top:5px;padding-bottom:5px;border-radius:8px;font-size:11px}
+#sec-instalaciones_fibra .mi-filter-tools #mi-company-wrap{display:flex;align-items:center;gap:6px;flex:1 1 220px;min-width:180px}
+#sec-instalaciones_fibra .mi-filter-tools #mi-company-wrap select{max-width:260px;flex:1 1 auto}
+
 #sec-instalaciones_fibra .mi-tool-close{width:32px;height:32px;flex:0 0 32px;border:0;border-radius:8px;background:transparent;color:var(--mm-muted);display:inline-flex;align-items:center;justify-content:center}
 #sec-instalaciones_fibra .mi-tool-close:hover{background:rgba(120,140,160,.13);color:var(--mm-ink)}
 #sec-instalaciones_fibra .mi-company-inline{display:flex;align-items:center;gap:6px;margin:0!important;flex:0 1 auto;min-width:0;white-space:nowrap}
@@ -24993,3 +25160,13 @@ html[data-bs-theme="dark"] #mi-report-text{background:#10283b!important;color:#e
 </style>
 
 <style id="mi-statuses-under-client-v1">#sec-instalaciones_fibra .mi-list-name-line{display:flex;align-items:center;gap:7px;flex-wrap:wrap}#sec-instalaciones_fibra .mi-list-status-line{display:flex;align-items:center;gap:6px 8px;flex-wrap:wrap;margin-top:7px}#sec-instalaciones_fibra .mi-list-meta{margin-top:3px}#sec-instalaciones_fibra .mi-list-status-line .mi-payment-status,#sec-instalaciones_fibra .mi-list-status-line .mi-commission-status,#sec-instalaciones_fibra .mi-list-status-line .mi-office-status{margin:0}</style>
+<style id="mi-status-report-toolbar-v1">
+#sec-instalaciones_fibra .mi-report-list-action{color:#16834a;border-color:rgba(22,131,74,.25)}
+#sec-instalaciones_fibra .mi-report-list-action:hover{background:rgba(22,163,74,.10)}
+#mi-status-report-choice{display:none;overflow-y:auto}#mi-status-report-choice.show{display:flex!important;align-items:center!important;justify-content:center!important}#mi-status-report-choice .modal-dialog{width:calc(100% - 28px);max-width:390px;margin:auto!important;transform:none!important;display:flex;align-items:center;min-height:calc(100% - 1rem)}#mi-status-report-choice .modal-content{width:100%;border:0;border-radius:17px;overflow:hidden;box-shadow:0 18px 50px rgba(15,23,42,.18)}
+#mi-status-report-choice .modal-header{background:linear-gradient(120deg,#12324a,#176b91);color:#fff;border:0;padding:17px 19px}
+#mi-status-report-choice .modal-header .btn-close{filter:invert(1)}
+#mi-status-report-choice .modal-title{font-weight:850;font-size:16px}
+#mi-status-report-choice .modal-body .btn{border-radius:11px;font-size:12px}
+#mi-report-modal .mi-report{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.65;font-size:13px;padding:15px 16px;border-radius:12px;background:var(--bs-tertiary-bg,#f3f6fa);letter-spacing:.01em}#mi-report-modal .modal-dialog{margin:auto;min-height:calc(100% - 1rem);display:flex;align-items:center}#mi-report-modal .modal-content{width:100%}
+</style>
