@@ -12835,11 +12835,12 @@ async function togglePortalStatus() {
 }
 
     // SECCIÓN: TEMA AUTOMÁTICO SEGÚN EL DISPOSITIVO
-    const THEME_STORAGE_KEY = 'theme'; // Se conserva por compatibilidad, pero no se utiliza.
+    const THEME_STORAGE_KEY = 'theme';
 
     function aplicarTemaUI(theme) {
         const html = document.documentElement;
         const normalized = theme === 'dark' ? 'dark' : 'light';
+        try { localStorage.setItem(THEME_STORAGE_KEY, normalized); } catch (_) {}
         html.setAttribute('data-bs-theme', normalized);
         html.style.colorScheme = normalized;
         if (document.body) document.body.classList.toggle('dark-mode', normalized === 'dark');
@@ -12851,9 +12852,10 @@ async function togglePortalStatus() {
         return systemDark ? 'dark' : 'light';
     }
 
-    // El cambio manual queda deshabilitado: el tema siempre pertenece al dispositivo.
+    // Alternancia manual clara/oscura con preferencia persistente.
     function toggleTheme() {
-        aplicarTemaUI(obtenerTemaInicial());
+        const actual = document.documentElement.getAttribute('data-bs-theme') || 'light';
+        aplicarTemaUI(actual === 'dark' ? 'light' : 'dark');
     }
 
     function actualizarColoresCharts(isDarkMode) {
@@ -12881,13 +12883,9 @@ async function togglePortalStatus() {
 
     // Inicialización y seguimiento permanente del tema del dispositivo.
     (function inicializarTema() {
-        const media = window.matchMedia?.('(prefers-color-scheme: dark)');
-        const aplicar = () => aplicarTemaUI(media?.matches ? 'dark' : 'light');
-        aplicar();
-        if (media) {
-            media.addEventListener?.('change', aplicar);
-            media.addListener?.(aplicar);
-        }
+        let guardado = null;
+        try { guardado = localStorage.getItem(THEME_STORAGE_KEY); } catch (_) {}
+        aplicarTemaUI(guardado === 'dark' || guardado === 'light' ? guardado : obtenerTemaInicial());
     })();
 
     // SECCIÓN: CAMBIAR CONTRASEÑA
@@ -24642,28 +24640,26 @@ window.redDisenoEditarNodo=function(id){const n=nodes.find(x=>x.row_id===id);if(
 @media(max-width:520px){#sec-instalaciones_fibra .mi-compact-toolbar{flex-wrap:wrap;justify-content:flex-start}#sec-instalaciones_fibra .mi-company-inline{order:3;flex:1 1 100%}#sec-instalaciones_fibra .mi-company-inline select{flex:1;max-width:none}#sec-instalaciones_fibra #mi-count{margin-left:auto}}
 @media(max-width:520px){#sec-instalaciones_fibra .mi-icon-action{width:34px;height:34px}#sec-instalaciones_fibra .mi-filter-tools{align-items:stretch;flex-wrap:wrap}#sec-instalaciones_fibra .mi-filter-tools select{flex:1 1 100%;max-width:none}#sec-instalaciones_fibra .mi-filter-tools .mi-tool-close{margin-left:auto}}
 </style>
-<script id="lc-native-mobile-app-navigation-v1">
-(()=>{
- const standalone=window.matchMedia('(display-mode: standalone)').matches||window.matchMedia('(display-mode: fullscreen)').matches||window.navigator.standalone===true;
- if(!standalone)return;
- if(window.navigator.standalone===true)document.documentElement.classList.add('lc-ios-standalone');
- const mount=()=>{
-  if(document.querySelector('.lc-app-bottom-nav'))return;
-  const nav=document.createElement('nav');nav.className='lc-app-bottom-nav';nav.setAttribute('aria-label','Navegación principal de la aplicación');
-  nav.innerHTML='<button type="button" data-action="home" class="active"><i class="fa-solid fa-house"></i><span>INICIO</span></button><button type="button" data-action="modules"><i class="fa-solid fa-grid-2"></i><span>MÓDULOS</span></button><button type="button" data-action="alerts"><i class="fa-solid fa-bell"></i><span>ALERTAS</span></button><button type="button" data-action="profile"><i class="fa-solid fa-user-circle"></i><span>PERFIL</span></button>';
-  document.body.appendChild(nav);
-  nav.addEventListener('click',e=>{const b=e.target.closest('button[data-action]');if(!b)return;nav.querySelectorAll('button').forEach(x=>x.classList.toggle('active',x===b));const a=b.dataset.action;
-   if(a==='home'){if(typeof window.switchTab==='function')window.switchTab('dashboard');}
-   if(a==='modules'){const sb=document.getElementById('sidebar');if(sb&&!sb.classList.contains('active'))window.toggleSidebar?.();}
-   if(a==='alerts'){if(typeof window.switchTab==='function')window.switchTab('notificaciones');}
-   if(a==='profile'){const u=document.getElementById('userMenuToggle');if(u)u.click();else if(typeof window.switchTab==='function')window.switchTab('perfil');}
-  });
- };
- if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount,{once:true});else mount();
- document.addEventListener('click',e=>{if(e.target.closest('#sidebar .nav-link')){document.querySelectorAll('.lc-app-bottom-nav button').forEach(x=>x.classList.toggle('active',x.dataset.action==='modules'));}},true);
-})();
-</script>
 
+
+
+<style id="lc-app-theme-and-navigation-repair">
+html[data-bs-theme="light"] #lc-app-home{background:radial-gradient(ellipse at 90% 0%,rgba(37,99,235,.12),transparent 42%),linear-gradient(160deg,#f7faff,#edf3fb 65%,#e8f0fa)!important;color:#172b45!important}
+html[data-bs-theme="light"] #lc-app-home .lc-app-brand-name,html[data-bs-theme="light"] #lc-app-home .lc-app-welcome{color:#14243b!important}
+html[data-bs-theme="light"] #lc-app-home .lc-app-brand-sub,html[data-bs-theme="light"] #lc-app-home .lc-app-greeting,html[data-bs-theme="light"] #lc-app-home .lc-app-caption{color:#61748e!important}
+html[data-bs-theme="light"] #lc-app-home .lc-app-hero{background:linear-gradient(135deg,#1559b7,#2389e8)!important}
+html[data-bs-theme="light"] #lc-app-home .lc-app-module{background:#fff!important;border-color:#dce6f2!important;color:#18314e!important;box-shadow:0 7px 22px rgba(26,65,112,.07)}
+html[data-bs-theme="light"] #lc-app-home .lc-app-module-label{color:#203a59!important}
+html[data-bs-theme="light"] #lc-app-module-sheet{background:rgba(17,38,66,.35)!important}
+html[data-bs-theme="light"] #lc-app-module-sheet .lc-app-sheet-panel{background:#fff!important;color:#172b45!important;border-color:#dce6f2!important}
+html[data-bs-theme="light"] #lc-app-module-sheet .lc-app-sheet-list button{background:#f5f8fc!important;border-color:#dce6f2!important;color:#1d3553!important}
+html[data-bs-theme="light"] .lc-app-bottom{background:rgba(255,255,255,.96)!important;border-top:1px solid #dce5ef!important;box-shadow:0 -8px 25px rgba(30,64,110,.09)!important}
+html[data-bs-theme="light"] .lc-app-bottom button{color:#667a94!important}
+html[data-bs-theme="light"] .lc-app-bottom button.active{color:#1769cf!important}
+.lc-app-top-actions{display:flex;gap:7px;align-items:center}.lc-app-logout{color:#f87171!important}
+html[data-bs-theme="dark"] #lc-app-home .lc-app-top-actions .lc-app-avatar{background:#173451;color:#fff}
+html[data-bs-theme="light"] #lc-app-home .lc-app-top-actions .lc-app-avatar{background:#fff;border:1px solid #d9e4f0;color:#285078}
+</style>
 <script id="lc-premium-app-experience-v3-js">
 (function(){'use strict';
  const standalone=()=>((window.matchMedia&&window.matchMedia('(display-mode: standalone)').matches)||window.navigator.standalone===true);
@@ -24671,19 +24667,21 @@ window.redDisenoEditarNodo=function(id){const n=nodes.find(x=>x.row_id===id);if(
  const root=document.documentElement;root.classList.add('lc-native-app');
  const icons={'dashboard':'fa-gauge-high','instalaciones_fibra':'fa-tower-broadcast','instalaciones':'fa-screwdriver-wrench','clientes':'fa-users','empresas':'fa-building','usuarios':'fa-user-shield','mikrotik_monitor':'fa-wifi','electricidad':'fa-bolt','notificaciones':'fa-bell','agenda':'fa-calendar-days','tareas':'fa-list-check','inventarios':'fa-boxes-stacked','almacenes':'fa-warehouse','trabajoscampo':'fa-helmet-safety','soportetecnico':'fa-headset','facturacion':'fa-file-invoice-dollar','pagos':'fa-money-bill-transfer','contabilidad':'fa-calculator','vehiculos':'fa-truck-fast','tecnicos':'fa-user-gear','proyectos':'fa-diagram-project','servicios':'fa-network-wired','auditoria':'fa-clipboard-check','recordatorios':'fa-clock','gastos':'fa-receipt','bancos':'fa-building-columns'};
  const labelOf=a=>(a.querySelector('span')?.textContent||a.textContent||'Módulo').trim().replace(/\s+/g,' ');
- function modules(){return [...document.querySelectorAll('#sidebar .sidebar-main-nav a.nav-link')].filter(a=>{const h=a.getAttribute('href')||'';return h.startsWith('#')&&!a.closest('.d-none')&&getComputedStyle(a).display!=='none'&&!a.classList.contains('portal-billing-nav')}).map(a=>({id:(a.getAttribute('href')||'').slice(1),label:labelOf(a),icon:a.querySelector('i')?.className||'fa-solid fa-cube'})).filter(x=>x.id&&x.id!=='dashboard')}
+ function modules(){return [...document.querySelectorAll('#sidebar a.nav-link')].filter(a=>{const h=a.getAttribute('href')||'',id=h.startsWith('#')?h.slice(1):'';return !!id&&id!=='dashboard'&&!!document.getElementById('sec-'+id)&&!a.classList.contains('d-none')&&!a.closest('#sidebar .d-none')&&!a.classList.contains('portal-billing-nav')&&getComputedStyle(a).display!=='none'}).map(a=>({id:(a.getAttribute('href')||'').slice(1),label:labelOf(a),icon:a.querySelector('i')?.className||'fa-solid fa-cube'}))}
  function go(id){if(typeof window.switchTab==='function')window.switchTab(id);else document.querySelector('#sidebar a[href="#'+id+'"]')?.click();root.classList.remove('lc-app-home-active');document.getElementById('lc-app-module-sheet')?.classList.remove('open');setActive('modules')}
  function setActive(which){document.querySelectorAll('.lc-app-bottom button').forEach(b=>b.classList.toggle('active',b.dataset.page===which))}
  function getUser(){try{return typeof currentUser!=='undefined'?currentUser:window.currentUser}catch(e){return window.currentUser||null}}
  function userName(){try{const u=getUser()||{};return (u.nombre||u.usuario||u.username||'Bienvenido').toString().split(' ')[0]}catch(e){return 'Bienvenido'}}
  function renderHome(){const grid=document.getElementById('lc-app-home-grid');if(!grid)return;const all=modules();const picks=all.slice(0,6);grid.innerHTML='';picks.forEach(m=>{const b=document.createElement('button');b.className='lc-app-module';b.type='button';b.innerHTML='<span class="lc-app-module-icon"><i class="'+m.icon+'"></i></span><span class="lc-app-module-label"></span>';b.querySelector('.lc-app-module-label').textContent=m.label;b.addEventListener('click',()=>go(m.id));grid.appendChild(b)});const list=document.getElementById('lc-app-sheet-list');if(list){list.innerHTML='';all.forEach(m=>{const b=document.createElement('button');b.type='button';b.innerHTML='<i class="'+m.icon+'"></i><span></span>';b.querySelector('span').textContent=m.label;b.addEventListener('click',()=>go(m.id));list.appendChild(b)})}const name=document.getElementById('lc-app-user-name');if(name)name.textContent=userName()}
  function showHome(){renderHome();root.classList.add('lc-app-home-active');setActive('home')}
- function addShell(){if(document.getElementById('lc-app-home'))return;const home=document.createElement('section');home.id='lc-app-home';home.innerHTML='<div class="lc-app-top"><div class="lc-app-brand"><div class="lc-app-brand-mark">LC</div><div><div class="lc-app-brand-name">LC SOLUCIONES</div><div class="lc-app-brand-sub">TECNOLOGÍA · AUTOMATIZACIÓN</div></div></div><button class="lc-app-avatar" type="button" aria-label="Perfil" id="lc-app-profile"><i class="fa-regular fa-user"></i></button></div><div class="lc-app-greeting">PANEL DE CONTROL</div><h1 class="lc-app-welcome">Hola, <span id="lc-app-user-name">Bienvenido</span></h1><p class="lc-app-caption">Todo lo que necesitas para gestionar tu operación.</p><div class="lc-app-status"><i class="fa-solid fa-circle"></i> Plataforma lista para trabajar</div><div class="lc-app-hero"><div class="lc-app-hero-label">LC · WORKSPACE</div><div class="lc-app-hero-title">Tu operación, conectada.</div><p class="lc-app-hero-text">Accede rápidamente a tus herramientas, gestiona actividades y mantén todo bajo control.</p></div><div class="lc-app-section-head"><strong>Accesos rápidos</strong><span>Más utilizados</span></div><div class="lc-app-module-grid" id="lc-app-home-grid"></div>';
+ function addShell(){if(document.getElementById('lc-app-home'))return;const home=document.createElement('section');home.id='lc-app-home';home.innerHTML='<div class="lc-app-top"><div class="lc-app-brand"><div class="lc-app-brand-mark">LC</div><div><div class="lc-app-brand-name">LC SOLUCIONES</div><div class="lc-app-brand-sub">TECNOLOGÍA · AUTOMATIZACIÓN</div></div></div><div class="lc-app-top-actions"><button class="lc-app-avatar" type="button" aria-label="Cambiar tema" id="lc-app-theme"><i class="fa-solid fa-sun"></i></button><button class="lc-app-avatar" type="button" aria-label="Mi perfil" id="lc-app-profile"><i class="fa-regular fa-user"></i></button><button class="lc-app-avatar lc-app-logout" type="button" aria-label="Cerrar sesión" id="lc-app-logout"><i class="fa-solid fa-right-from-bracket"></i></button></div></div><div class="lc-app-greeting">PANEL DE CONTROL</div><h1 class="lc-app-welcome">Hola, <span id="lc-app-user-name">Bienvenido</span></h1><p class="lc-app-caption">Todo lo que necesitas para gestionar tu operación.</p><div class="lc-app-status"><i class="fa-solid fa-circle"></i> Plataforma lista para trabajar</div><div class="lc-app-hero"><div class="lc-app-hero-label">LC · WORKSPACE</div><div class="lc-app-hero-title">Tu operación, conectada.</div><p class="lc-app-hero-text">Accede rápidamente a tus herramientas, gestiona actividades y mantén todo bajo control.</p></div><div class="lc-app-section-head"><strong>Accesos rápidos</strong><span>Más utilizados</span></div><div class="lc-app-module-grid" id="lc-app-home-grid"></div>';
  document.body.appendChild(home);
  const nav=document.createElement('nav');nav.className='lc-app-bottom';nav.setAttribute('aria-label','Navegación de la aplicación');nav.innerHTML='<button type="button" data-page="home" class="active"><i class="fa-solid fa-house"></i><span>Inicio</span></button><button type="button" data-page="modules"><i class="fa-solid fa-grid-2"></i><span>Módulos</span></button><button type="button" data-page="alerts"><i class="fa-regular fa-bell"></i><span>Alertas</span></button><button type="button" data-page="profile"><i class="fa-regular fa-user"></i><span>Perfil</span></button>';document.body.appendChild(nav);
  const sheet=document.createElement('div');sheet.id='lc-app-module-sheet';sheet.innerHTML='<div class="lc-app-sheet-panel"><div class="lc-app-sheet-grabber"></div><div class="lc-app-sheet-title">Todos los módulos</div><div class="lc-app-sheet-list" id="lc-app-sheet-list"></div></div>';sheet.addEventListener('click',e=>{if(e.target===sheet)sheet.classList.remove('open')});document.body.appendChild(sheet);
- nav.addEventListener('click',e=>{const b=e.target.closest('button[data-page]');if(!b)return;const p=b.dataset.page;if(p==='home'){showHome()}else if(p==='modules'){renderHome();sheet.classList.add('open');setActive('modules')}else if(p==='alerts'){go('notificaciones');setActive('alerts')}else if(p==='profile'){const a=[...document.querySelectorAll('#sidebar a.nav-link')].find(x=>/perfil/i.test(labelOf(x)));if(a)go(a.getAttribute('href').slice(1));else{const btn=document.querySelector('[data-bs-target*="perfil"],#btn-mi-perfil,[onclick*="perfil"]');btn?.click();setActive('profile')}}});
- document.getElementById('lc-app-profile').addEventListener('click',()=>{const a=[...document.querySelectorAll('#sidebar a.nav-link')].find(x=>/perfil/i.test(labelOf(x)));if(a)go(a.getAttribute('href').slice(1));else document.querySelector('#sidebar [onclick*="Perfil"],#sidebar [onclick*="perfil"]')?.click()});
+ nav.addEventListener('click',e=>{const b=e.target.closest('button[data-page]');if(!b)return;const p=b.dataset.page;if(p==='home'){showHome()}else if(p==='modules'){renderHome();sheet.classList.add('open');setActive('modules')}else if(p==='alerts'){const alertModule=modules().find(m=>/notific|alert/i.test(m.label+' '+m.id));if(alertModule)go(alertModule.id);else{sheet.classList.add('open');setActive('modules')}}else if(p==='profile'){const a=[...document.querySelectorAll('#sidebar a.nav-link')].find(x=>/perfil/i.test(labelOf(x)));if(a)go(a.getAttribute('href').slice(1));else{const btn=document.querySelector('[data-bs-target*="perfil"],#btn-mi-perfil,[onclick*="perfil"]');btn?.click();setActive('profile')}}});
+ document.getElementById('lc-app-profile').addEventListener('click',()=>{const t=document.getElementById('userMenuToggle');if(t){t.click();setTimeout(()=>document.querySelector('#userMenuToggle')?.closest('.dropdown')?.querySelector('[onclick*="abrirModalPerfil"]')?.click(),80)}else document.querySelector('#modalPerfil')&&window.bootstrap?.Modal.getOrCreateInstance(document.getElementById('modalPerfil')).show()});
+ document.getElementById('lc-app-logout').addEventListener('click',()=>{const t=document.getElementById('userMenuToggle');if(t){t.click();setTimeout(()=>document.querySelector('#userMenuToggle')?.closest('.dropdown')?.querySelector('[data-bs-target="#modalConfirmLogout"]')?.click(),80)}else if(document.getElementById('modalConfirmLogout'))window.bootstrap?.Modal.getOrCreateInstance(document.getElementById('modalConfirmLogout')).show()});
+ document.getElementById('lc-app-theme').addEventListener('click',()=>{const current=document.documentElement.getAttribute('data-bs-theme')||'light';const next=current==='dark'?'light':'dark';try{localStorage.setItem('theme',next)}catch(_){}document.documentElement.setAttribute('data-bs-theme',next);document.documentElement.style.colorScheme=next;document.body.classList.toggle('dark-mode',next==='dark');const icon=document.querySelector('#lc-app-theme i');if(icon)icon.className=next==='dark'?'fa-solid fa-moon':'fa-solid fa-sun';});
  }
  function activeTab(){const sec=document.querySelector('#main-content .tab-content:not(.d-none)');return sec?.id?.replace('sec-','')||'dashboard'}
  function sync(){if(!document.getElementById('lc-app-home'))addShell();if(!getUser()){root.classList.remove('lc-app-home-active');return}if(activeTab()==='dashboard')showHome();else root.classList.remove('lc-app-home-active');renderHome()}
