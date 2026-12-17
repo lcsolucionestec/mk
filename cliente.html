@@ -4939,6 +4939,50 @@ html[data-bs-theme="dark"] #sec-instalaciones_fibra .mi-compact-toolbar input::p
 body.dark-mode #sec-instalaciones_fibra .mi-compact-toolbar input::placeholder{color:#91a4bb!important}
 </style>
 
+
+<style id="lc-native-mobile-app-experience-v1">
+@media (display-mode:standalone), (display-mode:fullscreen){
+ body.erp-authenticated{--lc-app-bg:#081426;--lc-app-surface:#101f34;--lc-app-line:rgba(148,163,184,.16);--lc-app-accent:#3985ff;}
+ body.erp-authenticated #main-content{padding: max(12px,env(safe-area-inset-top)) 13px calc(88px + env(safe-area-inset-bottom)) !important;background:var(--bg-main,#f4f7fb)!important;}
+ body.erp-authenticated #main-content>header{position:sticky!important;top:0!important;z-index:1040!important;margin:0 -13px 14px!important;padding:12px 14px!important;border:0!important;border-radius:0 0 18px 18px!important;box-shadow:0 5px 18px rgba(15,23,42,.08)!important;min-height:64px;}
+ body.erp-authenticated #main-content>header h4{font-size:1.02rem!important;font-weight:850!important;letter-spacing:-.025em;}
+ body.erp-authenticated #main-content>header small{font-size:.66rem!important;}
+ body.erp-authenticated #main-content>header .btn{min-width:40px;min-height:40px;}
+ body.erp-authenticated #sidebar{width:min(86vw,330px)!important;height:100dvh!important;max-height:100dvh!important;top:0!important;left:0!important;z-index:3000!important;margin-left:-105%!important;border:0!important;border-radius:0 22px 22px 0;box-shadow:18px 0 45px rgba(0,0,0,.25)!important;transition:margin .26s ease!important;padding-bottom:env(safe-area-inset-bottom);}
+ body.erp-authenticated #sidebar.active{margin-left:0!important;}
+ body.erp-authenticated .sidebar-backdrop{z-index:2990!important;background:rgba(2,8,23,.58)!important;backdrop-filter:blur(3px);}
+ body.erp-authenticated #sidebar .p-4{padding:18px!important;}
+ body.erp-authenticated #sidebar .sidebar-nav-wrapper{max-height:calc(100dvh - 210px)!important;overflow-y:auto!important;}
+ body.erp-authenticated #sidebar .nav-link{min-height:47px!important;border-radius:13px!important;margin:3px 10px!important;padding:10px 13px!important;font-size:.86rem!important;}
+ body.erp-authenticated #sidebar .menu-group-toggle{min-height:46px!important;border-radius:13px!important;}
+ body.erp-authenticated #sidebar .ops-menu-category-title{font-size:.62rem!important;letter-spacing:.09em!important;}
+ body.erp-authenticated .lc-app-bottom-nav{position:fixed;left:0;right:0;bottom:0;z-index:2500;display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding:8px 10px calc(8px + env(safe-area-inset-bottom));background:rgba(255,255,255,.94);border-top:1px solid rgba(148,163,184,.22);backdrop-filter:blur(18px);box-shadow:0 -8px 28px rgba(15,23,42,.09);}
+ body.erp-authenticated .lc-app-bottom-nav button{border:0;background:transparent;color:#718096;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:48px;font-size:.62rem;font-weight:750;border-radius:12px;}
+ body.erp-authenticated .lc-app-bottom-nav button i{font-size:1.12rem;}
+ body.erp-authenticated .lc-app-bottom-nav button.active{color:#2563eb;background:rgba(37,99,235,.09);}
+ body.erp-authenticated #sec-dashboard .kpi-card,body.erp-authenticated #sec-dashboard .dashboard-kpi-card{border-radius:17px!important;}
+ body.erp-authenticated .card,body.erp-authenticated .modal-content{border-radius:17px;}
+ body.erp-authenticated .btn{min-height:38px;border-radius:11px;}
+ body.erp-authenticated .form-control,body.erp-authenticated .form-select{min-height:43px;border-radius:11px;font-size:16px!important;}
+ body.erp-authenticated .modal-dialog{margin: max(10px,env(safe-area-inset-top)) 10px calc(10px + env(safe-area-inset-bottom))!important;}
+ body.erp-authenticated .modal-dialog-centered{min-height:calc(100dvh - 20px - env(safe-area-inset-top) - env(safe-area-inset-bottom));}
+ body.erp-authenticated .modal-content{max-height:calc(100dvh - 20px - env(safe-area-inset-top) - env(safe-area-inset-bottom));}
+ body.erp-authenticated .modal-body{overflow-y:auto;-webkit-overflow-scrolling:touch;}
+}
+@media (display-mode:standalone) and (max-width:767.98px), (display-mode:fullscreen) and (max-width:767.98px){
+ body.erp-authenticated #main-content>header .d-lg-none{display:none!important;}
+ body.erp-authenticated #main-content>header{padding-left:15px!important;padding-right:15px!important;}
+ body.erp-authenticated #main-content>header .d-flex.align-items-center.gap-3{gap:9px!important;}
+ body.erp-authenticated #main-content>header .d-flex.justify-content-between.align-items-center{gap:8px!important;}
+ body.erp-authenticated #main-content .table-responsive{border-radius:13px;}
+ body.erp-authenticated #main-content .table-responsive table{font-size:.72rem;}
+}
+html.lc-ios-standalone body.erp-authenticated .lc-app-bottom-nav{padding-bottom:calc(9px + env(safe-area-inset-bottom));}
+html[data-bs-theme="dark"] .lc-app-bottom-nav,body.dark-mode .lc-app-bottom-nav{background:rgba(10,20,36,.95)!important;border-color:rgba(148,163,184,.18)!important;box-shadow:0 -8px 28px rgba(0,0,0,.32)!important;}
+html[data-bs-theme="dark"] .lc-app-bottom-nav button,body.dark-mode .lc-app-bottom-nav button{color:#a8b6ca!important;}
+html[data-bs-theme="dark"] .lc-app-bottom-nav button.active,body.dark-mode .lc-app-bottom-nav button.active{color:#75aaff!important;background:rgba(59,130,246,.17)!important;}
+</style>
+
 </head>
 <!-- VERSION Servidor 2026.1.2 — V39.8 filtros OPERACIONES TÉCNICAS unificados -->
 <body>
@@ -12000,6 +12044,9 @@ document.addEventListener('DOMContentLoaded',()=>{const init=()=>{if(!$('sec-des
 #sec-calculapotencia .splitter-branch-label{display:flex;align-items:center;gap:2px}
 #sec-calculapotencia .splitter-branch-label .splitter-technical-icon{margin-right:3px}
 #sec-calculapotencia .splitter-field select{min-height:43px}
+
+
+
 </body></html>`;
         const w=window.open('','_blank','width=420,height=760'); if(!w){showToast('Ventana bloqueada','Permita ventanas emergentes para imprimir el comprobante.','warning');return;} w.document.open();w.document.write(html);w.document.close();
     }
@@ -21207,6 +21254,55 @@ html[data-bs-theme="dark"] #sec-instalaciones_fibra .mi-stat-pill,body.dark-mode
  setTimeout(init,800);setTimeout(init,2200);
 })();
 </script>
+
+<style id="lc-premium-app-experience-v3">
+/* LC PREMIUM MOBILE APP — solo se activa en modo PWA instalada */
+@media (max-width: 767.98px){
+ html.lc-native-app,html.lc-native-app body{height:100%;overflow:hidden;background:#071426!important;overscroll-behavior:none}
+ html.lc-native-app body{--lc-app-bg:#071426;--lc-app-card:#10243b;--lc-app-card2:#142d49;--lc-app-line:rgba(157,190,225,.14);--lc-app-text:#f3f7ff;--lc-app-muted:#91a7c2;--lc-app-blue:#38a5ff;--lc-app-cyan:#43e0df}
+ html.lc-native-app body.dark-mode{background:#071426!important}
+ html.lc-native-app #sidebar,html.lc-native-app .sidebar-backdrop,html.lc-native-app #sidebar-reopen{display:none!important}
+ html.lc-native-app #main-content{position:fixed!important;inset:0!important;width:100%!important;height:100dvh!important;min-height:0!important;overflow-y:auto!important;overflow-x:hidden!important;padding:0 0 calc(88px + env(safe-area-inset-bottom))!important;margin:0!important;background:linear-gradient(160deg,#0a1d34 0%,#071426 58%,#0a1b30 100%)!important;color:var(--lc-app-text)!important}
+ html.lc-native-app #main-content>header{display:none!important}
+ html.lc-native-app #main-content>.tab-content{padding:14px 15px 24px!important;background:transparent!important;min-height:100%!important}
+ html.lc-native-app #main-content .tab-content .card,html.lc-native-app #main-content .tab-content .modal-content{border-radius:18px!important}
+ html.lc-native-app #main-content .tab-content .table-responsive{border-radius:14px;max-width:100%;}
+ html.lc-native-app #main-content .tab-content .btn{min-height:40px;border-radius:12px}
+ html.lc-native-app #main-content .tab-content input,html.lc-native-app #main-content .tab-content select,html.lc-native-app #main-content .tab-content textarea{min-height:43px;border-radius:11px;font-size:16px!important}
+ #lc-app-home{display:none;position:fixed;z-index:1200;inset:0 0 calc(72px + env(safe-area-inset-bottom));overflow-y:auto;padding:calc(16px + env(safe-area-inset-top)) 18px 24px;background:radial-gradient(ellipse at 90% 0%,rgba(25,119,214,.25),transparent 42%),linear-gradient(160deg,#0a1d34,#071426 65%,#0b2038);color:#f3f7ff}
+ html.lc-native-app.lc-app-home-active #lc-app-home{display:block}
+ html.lc-native-app.lc-app-home-active #main-content>.tab-content{display:none!important}
+ .lc-app-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:24px}
+ .lc-app-brand{display:flex;align-items:center;gap:11px;min-width:0}
+ .lc-app-brand-mark{width:44px;height:44px;border-radius:15px;background:linear-gradient(145deg,#1f9bff,#1553b9);display:grid;place-items:center;box-shadow:0 8px 24px rgba(24,126,228,.32);font-weight:900;font-size:18px;letter-spacing:-2px;color:white;border:1px solid rgba(255,255,255,.2)}
+ .lc-app-brand-name{font-size:14px;font-weight:850;letter-spacing:.07em;line-height:1.2}.lc-app-brand-sub{font-size:10px;color:#8da9c8;letter-spacing:.15em;margin-top:3px}
+ .lc-app-avatar{width:42px;height:42px;border-radius:15px;border:1px solid rgba(255,255,255,.18);background:#173451;color:white;display:grid;place-items:center;font-size:17px}
+ .lc-app-greeting{font-size:12px;color:#8eabc9;font-weight:650;letter-spacing:.12em;text-transform:uppercase;margin-bottom:7px}
+ .lc-app-welcome{font-size:27px;font-weight:850;letter-spacing:-.8px;line-height:1.12;margin:0;color:#fff}.lc-app-welcome span{color:#49b7ff}
+ .lc-app-caption{font-size:13px;color:#91a8c2;margin:9px 0 20px}
+ .lc-app-status{display:flex;align-items:center;gap:8px;border:1px solid rgba(74,210,174,.2);background:rgba(24,157,125,.11);color:#8de7c8;border-radius:99px;padding:7px 11px;font-size:11px;font-weight:700;width:max-content;margin-bottom:20px}
+ .lc-app-status i{font-size:7px;color:#4ce0ac;filter:drop-shadow(0 0 5px #4ce0ac)}
+ .lc-app-hero{position:relative;overflow:hidden;border:1px solid rgba(112,177,237,.22);border-radius:23px;padding:18px 18px 17px;background:linear-gradient(120deg,#123e70 0%,#155c9d 52%,#167eb1 100%);box-shadow:0 15px 35px rgba(0,0,0,.22);margin-bottom:25px}
+ .lc-app-hero:after{content:"";position:absolute;width:180px;height:180px;border:1px solid rgba(255,255,255,.14);border-radius:50%;right:-55px;top:-75px;box-shadow:0 0 0 20px rgba(255,255,255,.035),0 0 0 42px rgba(255,255,255,.025)}
+ .lc-app-hero-label{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:#b9dcff;font-weight:800}.lc-app-hero-title{font-size:19px;font-weight:800;margin:7px 0 5px;position:relative;z-index:1}.lc-app-hero-text{font-size:12px;color:#d1e8ff;margin:0;max-width:245px;line-height:1.5;position:relative;z-index:1}
+ .lc-app-section-head{display:flex;align-items:center;justify-content:space-between;margin:0 1px 13px}.lc-app-section-head strong{font-size:15px;color:#f1f6ff}.lc-app-section-head span{font-size:11px;color:#7fa3c9}
+ .lc-app-module-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px}
+ .lc-app-module{border:1px solid var(--lc-app-line);background:linear-gradient(155deg,rgba(22,47,73,.96),rgba(13,34,56,.96));border-radius:18px;min-height:105px;padding:13px 8px 11px;color:#eaf4ff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;text-align:center;box-shadow:0 7px 18px rgba(0,0,0,.12);cursor:pointer;transition:transform .16s,border-color .16s}
+ .lc-app-module:active{transform:scale(.96);border-color:#36aaff}.lc-app-module-icon{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;font-size:18px;background:linear-gradient(145deg,rgba(50,157,255,.25),rgba(39,94,171,.18));border:1px solid rgba(82,173,255,.22);color:#68c2ff}.lc-app-module-label{font-size:10.5px;font-weight:750;line-height:1.25;max-width:100%;overflow-wrap:anywhere}
+ .lc-app-bottom{display:none}
+ html.lc-native-app .lc-app-bottom{display:flex;position:fixed;z-index:1300;bottom:0;left:0;right:0;min-height:68px;padding:7px 9px calc(7px + env(safe-area-inset-bottom));background:rgba(7,20,38,.94);backdrop-filter:blur(20px);border-top:1px solid rgba(151,190,226,.13);justify-content:space-around;align-items:center}
+ .lc-app-bottom button{border:0;background:transparent;color:#7894b3;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-width:62px;min-height:48px;font-size:9px;font-weight:700;letter-spacing:.02em}
+ .lc-app-bottom button i{font-size:19px}.lc-app-bottom button.active{color:#58baff}.lc-app-bottom button.active i{filter:drop-shadow(0 0 8px rgba(58,171,255,.55))}
+ #lc-app-module-sheet{display:none;position:fixed;z-index:1400;inset:0;background:rgba(2,10,20,.72);backdrop-filter:blur(7px);align-items:flex-end}
+ #lc-app-module-sheet.open{display:flex}.lc-app-sheet-panel{width:100%;max-height:82dvh;overflow:auto;background:#0d2138;border:1px solid rgba(132,177,220,.18);border-radius:25px 25px 0 0;padding:17px 17px calc(25px + env(safe-area-inset-bottom));color:#eff6ff}
+ .lc-app-sheet-grabber{height:4px;width:38px;background:#47627e;border-radius:9px;margin:0 auto 16px}.lc-app-sheet-title{font-size:18px;font-weight:850;margin-bottom:14px}
+ .lc-app-sheet-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.lc-app-sheet-list button{display:flex;align-items:center;gap:10px;text-align:left;padding:12px;border:1px solid rgba(145,183,220,.13);background:#132b45;border-radius:13px;color:#eaf4ff;font-size:12px;font-weight:650;min-height:52px}.lc-app-sheet-list i{color:#60baff;width:20px;text-align:center;font-size:16px}
+ html.lc-native-app #toast-container{z-index:300000!important}
+ html.lc-native-app .modal{z-index:250000!important}
+}
+@media (min-width:768px){#lc-app-home,#lc-app-module-sheet,.lc-app-bottom{display:none!important}}
+@media (max-width:380px){.lc-app-module-grid{gap:8px}.lc-app-module{min-height:96px;padding:10px 5px}.lc-app-module-label{font-size:9.5px}.lc-app-welcome{font-size:24px}}
+</style>
 </head><body>'+body+'<script>window.onload=()=>setTimeout(()=>window.print(),250);<\/script>\n</body></html>');w.document.close();};};   })(); </script>
 <style id="menu-y-formularios-visual-final-v4">#sidebar .menu-group-toggle, #sidebar .menu-group-items .nav-link, #sidebar .ops-menu-category-title{font-size:.72rem!important;}
 #sidebar .menu-group-toggle{font-weight:850;}
@@ -24546,6 +24642,58 @@ window.redDisenoEditarNodo=function(id){const n=nodes.find(x=>x.row_id===id);if(
 @media(max-width:520px){#sec-instalaciones_fibra .mi-compact-toolbar{flex-wrap:wrap;justify-content:flex-start}#sec-instalaciones_fibra .mi-company-inline{order:3;flex:1 1 100%}#sec-instalaciones_fibra .mi-company-inline select{flex:1;max-width:none}#sec-instalaciones_fibra #mi-count{margin-left:auto}}
 @media(max-width:520px){#sec-instalaciones_fibra .mi-icon-action{width:34px;height:34px}#sec-instalaciones_fibra .mi-filter-tools{align-items:stretch;flex-wrap:wrap}#sec-instalaciones_fibra .mi-filter-tools select{flex:1 1 100%;max-width:none}#sec-instalaciones_fibra .mi-filter-tools .mi-tool-close{margin-left:auto}}
 </style>
+<script id="lc-native-mobile-app-navigation-v1">
+(()=>{
+ const standalone=window.matchMedia('(display-mode: standalone)').matches||window.matchMedia('(display-mode: fullscreen)').matches||window.navigator.standalone===true;
+ if(!standalone)return;
+ if(window.navigator.standalone===true)document.documentElement.classList.add('lc-ios-standalone');
+ const mount=()=>{
+  if(document.querySelector('.lc-app-bottom-nav'))return;
+  const nav=document.createElement('nav');nav.className='lc-app-bottom-nav';nav.setAttribute('aria-label','Navegación principal de la aplicación');
+  nav.innerHTML='<button type="button" data-action="home" class="active"><i class="fa-solid fa-house"></i><span>INICIO</span></button><button type="button" data-action="modules"><i class="fa-solid fa-grid-2"></i><span>MÓDULOS</span></button><button type="button" data-action="alerts"><i class="fa-solid fa-bell"></i><span>ALERTAS</span></button><button type="button" data-action="profile"><i class="fa-solid fa-user-circle"></i><span>PERFIL</span></button>';
+  document.body.appendChild(nav);
+  nav.addEventListener('click',e=>{const b=e.target.closest('button[data-action]');if(!b)return;nav.querySelectorAll('button').forEach(x=>x.classList.toggle('active',x===b));const a=b.dataset.action;
+   if(a==='home'){if(typeof window.switchTab==='function')window.switchTab('dashboard');}
+   if(a==='modules'){const sb=document.getElementById('sidebar');if(sb&&!sb.classList.contains('active'))window.toggleSidebar?.();}
+   if(a==='alerts'){if(typeof window.switchTab==='function')window.switchTab('notificaciones');}
+   if(a==='profile'){const u=document.getElementById('userMenuToggle');if(u)u.click();else if(typeof window.switchTab==='function')window.switchTab('perfil');}
+  });
+ };
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount,{once:true});else mount();
+ document.addEventListener('click',e=>{if(e.target.closest('#sidebar .nav-link')){document.querySelectorAll('.lc-app-bottom-nav button').forEach(x=>x.classList.toggle('active',x.dataset.action==='modules'));}},true);
+})();
+</script>
+
+<script id="lc-premium-app-experience-v3-js">
+(function(){'use strict';
+ const standalone=()=>((window.matchMedia&&window.matchMedia('(display-mode: standalone)').matches)||window.navigator.standalone===true);
+ if(!standalone()||!window.matchMedia('(max-width: 767.98px)').matches)return;
+ const root=document.documentElement;root.classList.add('lc-native-app');
+ const icons={'dashboard':'fa-gauge-high','instalaciones_fibra':'fa-tower-broadcast','instalaciones':'fa-screwdriver-wrench','clientes':'fa-users','empresas':'fa-building','usuarios':'fa-user-shield','mikrotik_monitor':'fa-wifi','electricidad':'fa-bolt','notificaciones':'fa-bell','agenda':'fa-calendar-days','tareas':'fa-list-check','inventarios':'fa-boxes-stacked','almacenes':'fa-warehouse','trabajoscampo':'fa-helmet-safety','soportetecnico':'fa-headset','facturacion':'fa-file-invoice-dollar','pagos':'fa-money-bill-transfer','contabilidad':'fa-calculator','vehiculos':'fa-truck-fast','tecnicos':'fa-user-gear','proyectos':'fa-diagram-project','servicios':'fa-network-wired','auditoria':'fa-clipboard-check','recordatorios':'fa-clock','gastos':'fa-receipt','bancos':'fa-building-columns'};
+ const labelOf=a=>(a.querySelector('span')?.textContent||a.textContent||'Módulo').trim().replace(/\s+/g,' ');
+ function modules(){return [...document.querySelectorAll('#sidebar .sidebar-main-nav a.nav-link')].filter(a=>{const h=a.getAttribute('href')||'';return h.startsWith('#')&&!a.closest('.d-none')&&getComputedStyle(a).display!=='none'&&!a.classList.contains('portal-billing-nav')}).map(a=>({id:(a.getAttribute('href')||'').slice(1),label:labelOf(a),icon:a.querySelector('i')?.className||'fa-solid fa-cube'})).filter(x=>x.id&&x.id!=='dashboard')}
+ function go(id){if(typeof window.switchTab==='function')window.switchTab(id);else document.querySelector('#sidebar a[href="#'+id+'"]')?.click();root.classList.remove('lc-app-home-active');document.getElementById('lc-app-module-sheet')?.classList.remove('open');setActive('modules')}
+ function setActive(which){document.querySelectorAll('.lc-app-bottom button').forEach(b=>b.classList.toggle('active',b.dataset.page===which))}
+ function getUser(){try{return typeof currentUser!=='undefined'?currentUser:window.currentUser}catch(e){return window.currentUser||null}}
+ function userName(){try{const u=getUser()||{};return (u.nombre||u.usuario||u.username||'Bienvenido').toString().split(' ')[0]}catch(e){return 'Bienvenido'}}
+ function renderHome(){const grid=document.getElementById('lc-app-home-grid');if(!grid)return;const all=modules();const picks=all.slice(0,6);grid.innerHTML='';picks.forEach(m=>{const b=document.createElement('button');b.className='lc-app-module';b.type='button';b.innerHTML='<span class="lc-app-module-icon"><i class="'+m.icon+'"></i></span><span class="lc-app-module-label"></span>';b.querySelector('.lc-app-module-label').textContent=m.label;b.addEventListener('click',()=>go(m.id));grid.appendChild(b)});const list=document.getElementById('lc-app-sheet-list');if(list){list.innerHTML='';all.forEach(m=>{const b=document.createElement('button');b.type='button';b.innerHTML='<i class="'+m.icon+'"></i><span></span>';b.querySelector('span').textContent=m.label;b.addEventListener('click',()=>go(m.id));list.appendChild(b)})}const name=document.getElementById('lc-app-user-name');if(name)name.textContent=userName()}
+ function showHome(){renderHome();root.classList.add('lc-app-home-active');setActive('home')}
+ function addShell(){if(document.getElementById('lc-app-home'))return;const home=document.createElement('section');home.id='lc-app-home';home.innerHTML='<div class="lc-app-top"><div class="lc-app-brand"><div class="lc-app-brand-mark">LC</div><div><div class="lc-app-brand-name">LC SOLUCIONES</div><div class="lc-app-brand-sub">TECNOLOGÍA · AUTOMATIZACIÓN</div></div></div><button class="lc-app-avatar" type="button" aria-label="Perfil" id="lc-app-profile"><i class="fa-regular fa-user"></i></button></div><div class="lc-app-greeting">PANEL DE CONTROL</div><h1 class="lc-app-welcome">Hola, <span id="lc-app-user-name">Bienvenido</span></h1><p class="lc-app-caption">Todo lo que necesitas para gestionar tu operación.</p><div class="lc-app-status"><i class="fa-solid fa-circle"></i> Plataforma lista para trabajar</div><div class="lc-app-hero"><div class="lc-app-hero-label">LC · WORKSPACE</div><div class="lc-app-hero-title">Tu operación, conectada.</div><p class="lc-app-hero-text">Accede rápidamente a tus herramientas, gestiona actividades y mantén todo bajo control.</p></div><div class="lc-app-section-head"><strong>Accesos rápidos</strong><span>Más utilizados</span></div><div class="lc-app-module-grid" id="lc-app-home-grid"></div>';
+ document.body.appendChild(home);
+ const nav=document.createElement('nav');nav.className='lc-app-bottom';nav.setAttribute('aria-label','Navegación de la aplicación');nav.innerHTML='<button type="button" data-page="home" class="active"><i class="fa-solid fa-house"></i><span>Inicio</span></button><button type="button" data-page="modules"><i class="fa-solid fa-grid-2"></i><span>Módulos</span></button><button type="button" data-page="alerts"><i class="fa-regular fa-bell"></i><span>Alertas</span></button><button type="button" data-page="profile"><i class="fa-regular fa-user"></i><span>Perfil</span></button>';document.body.appendChild(nav);
+ const sheet=document.createElement('div');sheet.id='lc-app-module-sheet';sheet.innerHTML='<div class="lc-app-sheet-panel"><div class="lc-app-sheet-grabber"></div><div class="lc-app-sheet-title">Todos los módulos</div><div class="lc-app-sheet-list" id="lc-app-sheet-list"></div></div>';sheet.addEventListener('click',e=>{if(e.target===sheet)sheet.classList.remove('open')});document.body.appendChild(sheet);
+ nav.addEventListener('click',e=>{const b=e.target.closest('button[data-page]');if(!b)return;const p=b.dataset.page;if(p==='home'){showHome()}else if(p==='modules'){renderHome();sheet.classList.add('open');setActive('modules')}else if(p==='alerts'){go('notificaciones');setActive('alerts')}else if(p==='profile'){const a=[...document.querySelectorAll('#sidebar a.nav-link')].find(x=>/perfil/i.test(labelOf(x)));if(a)go(a.getAttribute('href').slice(1));else{const btn=document.querySelector('[data-bs-target*="perfil"],#btn-mi-perfil,[onclick*="perfil"]');btn?.click();setActive('profile')}}});
+ document.getElementById('lc-app-profile').addEventListener('click',()=>{const a=[...document.querySelectorAll('#sidebar a.nav-link')].find(x=>/perfil/i.test(labelOf(x)));if(a)go(a.getAttribute('href').slice(1));else document.querySelector('#sidebar [onclick*="Perfil"],#sidebar [onclick*="perfil"]')?.click()});
+ }
+ function activeTab(){const sec=document.querySelector('#main-content .tab-content:not(.d-none)');return sec?.id?.replace('sec-','')||'dashboard'}
+ function sync(){if(!document.getElementById('lc-app-home'))addShell();if(!getUser()){root.classList.remove('lc-app-home-active');return}if(activeTab()==='dashboard')showHome();else root.classList.remove('lc-app-home-active');renderHome()}
+ // No se sustituye ni se reescribe switchTab: solo se observa la navegación ya existente.
+ document.addEventListener('click',e=>{if(e.target.closest('#sidebar a.nav-link'))setTimeout(sync,80)});
+ const main=document.getElementById('main-content');if(main&&window.MutationObserver){new MutationObserver(()=>{if(getUser())setTimeout(sync,0)}).observe(main,{subtree:true,attributes:true,attributeFilter:['class']})}
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden)sync()});
+ const start=()=>{addShell();sync()};if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});else start();
+})();
+</script>
 </body>
 </html>
 
