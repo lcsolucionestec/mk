@@ -4419,9 +4419,7 @@ html[data-theme="light"] .splitter-modal{background:#fff;color:#142438;border-co
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="LC Soluciones">
-<link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png">
-<link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
-<link rel="icon" type="image/png" sizes="512x512" href="./icons/icon-512.png">
+<link rel="apple-touch-icon" sizes="180x180" href="./icons/icon-180.png">
 
 <style id="lc-brand-system-clean">
 /* Sistema único de marca LC: una sola imagen por ubicación, sin isotipos duplicados ni pseudo-logos. */
@@ -4915,6 +4913,30 @@ html body #mi-form-modal input#mi-servicio-password {
   font-variant: normal !important;
   font-variant-caps: normal !important;
 }
+</style>
+
+
+<style id="lc-installations-toolbar-dark-palette-fix">
+/* Paleta coherente para la barra fija de Instalaciones realizadas en modo oscuro. */
+html[data-bs-theme="dark"] #sec-instalaciones_fibra .mi-compact-toolbar,
+body.dark-mode #sec-instalaciones_fibra .mi-compact-toolbar{
+  background:#172334!important; color:#e5edf7!important;
+  border-color:#34445a!important; box-shadow:0 8px 24px rgba(0,0,0,.42)!important;
+}
+html[data-bs-theme="dark"] #sec-instalaciones_fibra .mi-compact-toolbar :is(.form-control,.form-select,.mi-date-input,.mi-date-mode),
+body.dark-mode #sec-instalaciones_fibra .mi-compact-toolbar :is(.form-control,.form-select,.mi-date-input,.mi-date-mode){
+  background-color:#0f1b2b!important; color:#e5edf7!important; border-color:#40516a!important; color-scheme:dark;
+}
+html[data-bs-theme="dark"] #sec-instalaciones_fibra .mi-compact-toolbar :is(label,span,small,strong,b),
+body.dark-mode #sec-instalaciones_fibra .mi-compact-toolbar :is(label,span,small,strong,b){color:#dbe6f3!important}
+html[data-bs-theme="dark"] #sec-instalaciones_fibra .mi-compact-toolbar :is(.btn-light,.btn-outline-secondary,.btn-outline-dark),
+body.dark-mode #sec-instalaciones_fibra .mi-compact-toolbar :is(.btn-light,.btn-outline-secondary,.btn-outline-dark){
+ background:#26364b!important;color:#e5edf7!important;border-color:#465a73!important;
+}
+html[data-bs-theme="dark"] #sec-instalaciones_fibra .mi-compact-toolbar :is(.btn-light,.btn-outline-secondary,.btn-outline-dark):hover,
+body.dark-mode #sec-instalaciones_fibra .mi-compact-toolbar :is(.btn-light,.btn-outline-secondary,.btn-outline-dark):hover{background:#344963!important}
+html[data-bs-theme="dark"] #sec-instalaciones_fibra .mi-compact-toolbar input::placeholder,
+body.dark-mode #sec-instalaciones_fibra .mi-compact-toolbar input::placeholder{color:#91a4bb!important}
 </style>
 
 </head>
