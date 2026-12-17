@@ -2,20 +2,36 @@
   "id": "./cliente.html",
   "name": "LC Soluciones Tecnológicas",
   "short_name": "LC Soluciones",
-  "description": "Portal de gestión de LC Soluciones Tecnológicas",
+  "description": "Aplicación móvil de gestión de LC Soluciones Tecnológicas.",
   "lang": "es-VE",
   "start_url": "./cliente.html",
   "scope": "./",
   "display": "standalone",
+  "display_override": [
+    "standalone",
+    "minimal-ui"
+  ],
   "orientation": "any",
-  "background_color": "#f4f7fb",
+  "background_color": "#ffffff",
   "theme_color": "#123b60",
   "icons": [
     {
-      "src": "./img/favicon.png",
-      "sizes": "any",
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
       "type": "image/png",
-      "purpose": "any maskable"
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
     }
   ]
 }
