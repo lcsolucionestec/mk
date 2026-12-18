@@ -4983,6 +4983,35 @@ html[data-bs-theme="dark"] .lc-app-bottom-nav button,body.dark-mode .lc-app-bott
 html[data-bs-theme="dark"] .lc-app-bottom-nav button.active,body.dark-mode .lc-app-bottom-nav button.active{color:#75aaff!important;background:rgba(59,130,246,.17)!important;}
 </style>
 
+<style id="lc-app-functional-corrections-v1">
+@media(max-width:767.98px){
+ html.lc-native-app #lc-app-home .lc-app-preview-grid{display:none!important}
+ html.lc-native-app #lc-app-home .lc-app-home-content{min-height:calc(100% - 70px)!important}
+ html.lc-native-app .lc-app-bottom{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;justify-content:stretch!important;gap:0!important}
+ html.lc-native-app .lc-app-bottom button{min-width:0!important;width:100%!important}
+ html.lc-native-app #lc-app-module-drawer{z-index:19000!important;transform:translateX(calc(100% - 32px))!important;pointer-events:auto!important}
+ html.lc-native-app #lc-app-module-drawer.open{transform:translateX(0)!important}
+ html.lc-native-app #lc-app-drawer-toggle{left:0!important;top:48%!important;width:32px!important;height:58px!important;z-index:2!important;border-radius:12px 0 0 12px!important;border-right:0!important;background:var(--lc-app-card,#fff)!important;box-shadow:-5px 4px 16px rgba(20,50,80,.2)!important;display:grid!important;place-items:center!important;opacity:1!important;visibility:visible!important}
+ html.lc-native-app #lc-app-drawer-toggle i{font-size:17px!important;color:var(--lc-app-blue,#1769b2)!important}
+ html.lc-native-app #lc-app-module-drawer.open #lc-app-drawer-toggle i{transform:rotate(180deg)}
+ html.lc-native-app #sec-electricidad .elec-nodes-scroll{display:none!important}
+ html.lc-native-app #sec-electricidad .lc-mobile-alert-list{display:grid;gap:10px;margin-top:10px}
+ html.lc-native-app #sec-electricidad .lc-mobile-alert-card{padding:12px;border:1px solid var(--bs-border-color);border-radius:14px;background:var(--bs-card-bg,var(--bs-body-bg));box-shadow:0 5px 16px rgba(20,50,80,.07);color:var(--bs-body-color)}
+ html.lc-native-app #sec-electricidad .lc-mobile-alert-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+ html.lc-native-app #sec-electricidad .lc-mobile-alert-head strong{font-size:13px;font-weight:800;min-width:0;overflow-wrap:anywhere}
+ html.lc-native-app #sec-electricidad .lc-mobile-alert-status{font-size:9px;font-weight:850;padding:5px 8px;border-radius:99px;white-space:nowrap;background:rgba(100,116,139,.13);color:var(--bs-secondary-color)}
+ html.lc-native-app #sec-electricidad .lc-mobile-alert-status.up{background:rgba(22,163,74,.13);color:#15803d}
+ html.lc-native-app #sec-electricidad .lc-mobile-alert-status.down{background:rgba(220,38,38,.13);color:#dc2626}
+ html.lc-native-app #sec-electricidad .lc-mobile-alert-location{font-size:10px;color:var(--bs-secondary-color);margin-top:5px;overflow-wrap:anywhere}
+ html.lc-native-app #sec-electricidad .lc-mobile-alert-data{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px;padding-top:9px;border-top:1px solid var(--bs-border-color)}
+ html.lc-native-app #sec-electricidad .lc-mobile-alert-data>div{display:grid;gap:4px;min-width:0}
+ html.lc-native-app #sec-electricidad .lc-mobile-alert-data small{font-size:8px;font-weight:800;letter-spacing:.04em;color:var(--bs-secondary-color)}
+ html.lc-native-app #sec-electricidad .lc-mobile-alert-data strong{font-size:11px;overflow-wrap:anywhere}
+ html.lc-native-app #sec-electricidad .lc-mobile-alert-actions{display:flex;flex-wrap:wrap;gap:5px;margin-top:9px;padding-top:8px;border-top:1px solid var(--bs-border-color)}
+ html.lc-native-app #sec-electricidad .lc-mobile-alert-actions button{min-height:32px!important;width:34px;padding:4px!important;border-radius:8px!important}
+ html.lc-native-app #sec-electricidad .lc-mobile-alert-empty{padding:18px;text-align:center;color:var(--bs-secondary-color);font-size:12px;border:1px dashed var(--bs-border-color);border-radius:12px}
+}
+</style>
 </head>
 <!-- VERSION Servidor 2026.1.2 — V39.8 filtros OPERACIONES TÉCNICAS unificados -->
 <body>
@@ -10283,10 +10312,12 @@ function filtroNotificacionesClienteSupabase_(cliente){
 
         const lastActivity = localStorage.getItem('erp_session_last_activity');
         const now = Date.now();
-        let tiempoRestauracionMs = 5 * 60 * 1000;
+        let tiempoRestauracionMs = (((window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone===true) ? 10 : 5) * 60 * 1000;
         try {
             if (savedSession) tiempoRestauracionMs = obtenerTiempoInactividadUsuario_(JSON.parse(savedSession)) * 60 * 1000;
         } catch (_) {}
+        // La PWA conserva la sesión hasta 10 minutos después de salir de la aplicación.
+        if ((window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone===true) tiempoRestauracionMs = 10 * 60 * 1000;
 
         const authSessionSaved=portalLeerAuthSession_();
         if (savedSession && authSessionSaved?.access_token && authSessionSaved?.refresh_token && lastActivity && (now - parseInt(lastActivity) < tiempoRestauracionMs)) {
@@ -10436,21 +10467,48 @@ function filtroNotificacionesClienteSupabase_(cliente){
     }
 
     function initInactivityTimer() {
+        const isInstalledApp = () => ((window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone === true);
+        let hiddenAt = 0;
         const resetTimer = () => {
             clearTimeout(inactivityTimer);
-            if (currentUser) {
-                const minutos = obtenerTiempoInactividadUsuario_(currentUser);
-                localStorage.setItem('erp_session_last_activity', Date.now().toString());
-                inactivityTimer = setTimeout(() => {
-                    showToast('Sesión Expirada', 'Cierre automático por inactividad.', 'warning', 6000);
-                    confirmarLogout();
-                }, minutos * 60 * 1000);
+            if (!currentUser) return;
+            if (isInstalledApp()) {
+                // En la aplicación instalada no se cierra por dejar de tocar la pantalla.
+                // El plazo de 10 minutos comienza únicamente al salir/minimizar la aplicación.
+                if (!document.hidden) localStorage.setItem('erp_session_last_activity', Date.now().toString());
+                return;
             }
+            const minutos = obtenerTiempoInactividadUsuario_(currentUser);
+            localStorage.setItem('erp_session_last_activity', Date.now().toString());
+            inactivityTimer = setTimeout(() => {
+                showToast('Sesión Expirada', 'Cierre automático por inactividad.', 'warning', 6000);
+                confirmarLogout();
+            }, minutos * 60 * 1000);
         };
-
-        ['mousemove', 'keydown', 'click', 'scroll', 'touchstart'].forEach(evt => {
-            window.addEventListener(evt, resetTimer);
-        });
+        ['mousemove', 'keydown', 'click', 'scroll', 'touchstart'].forEach(evt => window.addEventListener(evt, resetTimer, {passive:true}));
+        if (isInstalledApp()) {
+            document.addEventListener('visibilitychange', () => {
+                if (!currentUser) return;
+                if (document.hidden) {
+                    hiddenAt = Date.now();
+                    localStorage.setItem('erp_session_last_activity', String(hiddenAt));
+                } else if (hiddenAt) {
+                    const elapsed = Date.now() - hiddenAt;
+                    hiddenAt = 0;
+                    if (elapsed >= 10 * 60 * 1000) {
+                        showToast('Sesión Expirada', 'La aplicación permaneció fuera de pantalla durante 10 minutos.', 'warning', 6000);
+                        confirmarLogout();
+                    } else {
+                        localStorage.setItem('erp_session_last_activity', String(Date.now()));
+                        if(typeof portalRenovarSesionAuth_==='function') portalRenovarSesionAuth_().catch(()=>{});
+                    }
+                }
+            });
+            window.addEventListener('pagehide', () => {
+                if (currentUser) localStorage.setItem('erp_session_last_activity', String(Date.now()));
+            });
+        }
+        resetTimer();
     }
 
     async function obtenerTasaBinanceP2PDirecta_(){
@@ -24754,176 +24812,37 @@ html[data-bs-theme="light"] #lc-app-home .lc-app-top-actions .lc-app-avatar{back
  html[data-bs-theme="dark"] #lc-app-module-drawer .lc-app-drawer-item{color:#edf6ff!important}
 }
 </style>
-<script id="lc-premium-app-experience-v4-js">
+<script id="lc-premium-app-experience-v5-js">
 (function(){
  'use strict';
  const standalone=()=>((window.matchMedia&&window.matchMedia('(display-mode: standalone)').matches)||window.navigator.standalone===true);
  if(!standalone()||!window.matchMedia('(max-width: 767.98px)').matches)return;
- const root=document.documentElement;
- root.classList.add('lc-native-app');
- const $=id=>document.getElementById(id);
- const icons={
-  instalaciones_fibra:'fa-tower-broadcast',electricidad:'fa-bolt',
-  vehiculos:'fa-car-side',recordatorios:'fa-clock',
-  dashboard:'fa-house',mikrotik_monitor:'fa-wifi'
- };
- const clean=v=>String(v??'').trim();
+ const root=document.documentElement;root.classList.add('lc-native-app');
+ const $=id=>document.getElementById(id), clean=v=>String(v??'').trim();
  const esc=v=>clean(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
- const dbRef=()=>{try{return typeof db!=='undefined'&&db?db:(window.db||{})}catch(_){return window.db||{}}};
  const getUser=()=>{try{return (typeof currentUser!=='undefined'&&currentUser)||window.currentUser||window.getCurrentPortalUser?.()||{}}catch(_){return window.currentUser||window.getCurrentPortalUser?.()||{}}};
  const fullName=()=>{const u=getUser();return clean(u.nombre_completo||u.nombre||u.name||u.username||u.usuario||u.user_name||'Usuario');};
- const shortName=()=>fullName().split(/\s+/)[0]||'Usuario';
  const labelOf=a=>(a.querySelector('span')?.textContent||a.textContent||'Módulo').trim().replace(/\s+/g,' ');
- function modules(){
-  return [...document.querySelectorAll('#sidebar a.nav-link')].filter(a=>{
-   const h=a.getAttribute('href')||'',id=h.startsWith('#')?h.slice(1):'';
-   return !!id&&id!=='dashboard'&&!!$('sec-'+id)&&!a.classList.contains('d-none')&&!a.closest('#sidebar .d-none')&&!a.classList.contains('portal-billing-nav')&&getComputedStyle(a).display!=='none';
-  }).map(a=>({id:(a.getAttribute('href')||'').slice(1),label:labelOf(a),icon:a.querySelector('i')?.className||'fa-solid fa-cube'}));
- }
+ function modules(){return [...document.querySelectorAll('#sidebar a.nav-link')].filter(a=>{const h=a.getAttribute('href')||'',id=h.startsWith('#')?h.slice(1):'';return !!id&&id!=='dashboard'&&!!$('sec-'+id)&&!a.classList.contains('d-none')&&!a.closest('#sidebar .d-none')&&!a.classList.contains('portal-billing-nav')&&getComputedStyle(a).display!=='none';}).map(a=>({id:(a.getAttribute('href')||'').slice(1),label:labelOf(a),icon:a.querySelector('i')?.className||'fa-solid fa-cube'}));}
  function setActive(id){document.querySelectorAll('.lc-app-bottom button').forEach(b=>b.classList.toggle('active',b.dataset.module===id));}
- function go(id){
-  if(!id)return;
-  if(typeof window.switchTab==='function')window.switchTab(id);
-  else document.querySelector('#sidebar a[href="#'+id+'"]')?.click();
-  root.classList.remove('lc-app-home-active');
-  $('lc-app-module-drawer')?.classList.remove('open');
-  setActive(id);
-  if($('main-content'))$('main-content').scrollTop=0;
- }
- function greeting(){
-  const h=new Date().getHours();
-  return h>=5&&h<12?'BUENOS DÍAS':h>=12&&h<19?'BUENAS TARDES':'BUENAS NOCHES';
- }
- function userPhoto(){
-  const src=$('current-user-avatar')?.getAttribute('src')||$('current-user-avatar')?.src||'';
-  return src&&!/^(data:image\/svg|about:blank)/i.test(src)?src:'';
- }
- function setGreeting(){
-  const g=$('lc-app-greeting'),n=$('lc-app-user-name'),img=$('lc-app-user-photo'),fallback=$('lc-app-user-photo-fallback');
-  if(g)g.textContent=greeting();
-  if(n)n.textContent=fullName();
-  const src=userPhoto();
-  if(img&&src){img.src=src;img.hidden=false;if(fallback)fallback.hidden=true;}
-  else if(img){img.hidden=true;if(fallback)fallback.hidden=false;}
- }
- function dataArray(...keys){
-  const d=dbRef();
-  for(const k of keys){if(Array.isArray(d[k]))return d[k];if(Array.isArray(d[k.toLowerCase()]))return d[k.toLowerCase()];}
-  return [];
- }
- function statusChip(value,type){
-  const v=clean(value)||'PENDIENTE',n=v.toLowerCase();
-  const good=/pagad|cancelad|realizad|completad|confirmad|free|cortesía|cortesia/.test(n);
-  const warn=/pendient|mora|validaci|entregar/.test(n);
-  return '<span class="lc-app-chip '+(good?'good':warn?'warn':'neutral')+'">'+esc(v)+'</span>';
- }
- function installationPreview(){
-  const rows=dataArray('instalaciones','Instalaciones').slice().sort((a,b)=>String(b.fecha_instalacion||b.fecha_registro||b.creado_en||'').localeCompare(String(a.fecha_instalacion||a.fecha_registro||a.creado_en||''))).slice(0,3);
-  if(!rows.length)return '<div class="lc-app-empty">No hay instalaciones disponibles para mostrar.</div>';
-  return rows.map(r=>{
-   const name=r.nombre_cliente||r.cliente_nombre||r.titular||r.nombre||'Cliente';
-   const address=r.direccion||r.direccion_cliente||r.ubicacion||r.sector||'Dirección no registrada';
-   const phone=r.telefono||r.telefono_cliente||r.celular||'Teléfono no registrado';
-   return '<article class="lc-app-data-row"><div class="lc-app-data-main"><strong>'+esc(name)+'</strong><small><i class="fa-solid fa-location-dot"></i> '+esc(address)+'</small><small><i class="fa-solid fa-phone"></i> '+esc(phone)+'</small></div><div class="lc-app-statuses"><div><small>PAGO</small>'+statusChip(r.estado_pago_cliente||r.estado_pago||'Pendiente')+'</div><div><small>COMISIÓN</small>'+statusChip(r.estado_comision||'Pendiente')+'</div></div></article>';
-  }).join('');
- }
- function alertPreview(){
-  const rows=[...($('elec-nodes-body')?.querySelectorAll('tr.elec-node-data-row')||[])].slice(0,3);
-  if(!rows.length)return '<div class="lc-app-empty">No hay nodos cargados todavía.</div>';
-  return rows.map(tr=>{
-   const c=tr.cells||[];
-   return '<article class="lc-app-alert-row"><div class="lc-app-alert-title"><strong>'+esc(c[0]?.innerText||'Nodo')+'</strong><span class="lc-app-state '+(/UP|Con conexión/i.test(c[4]?.innerText||'')?'up':'down')+'">'+esc(c[4]?.innerText||'Sin datos')+'</span></div><div class="lc-app-alert-meta"><span><i class="fa-regular fa-clock"></i> '+esc(c[6]?.innerText||'Tiempo no disponible')+'</span><span><i class="fa-solid fa-car-battery"></i> '+esc(c[8]?.innerText||'Batería sin datos')+'</span></div></article>';
-  }).join('');
- }
- function genericPreview(key,label,icon){
-  const rows=dataArray(key,key[0]?.toUpperCase()+key.slice(1)).slice(0,3);
-  if(!rows.length)return '<div class="lc-app-empty">No hay registros disponibles.</div>';
-  return rows.map(r=>{
-   const name=r.nombre||r.nombre_vehiculo||r.descripcion||r.titulo||r.asunto||r.placa||label;
-   const sub=r.placa||r.fecha||r.fecha_recordatorio||r.descripcion||r.estado||'Registro';
-   return '<article class="lc-app-generic-row"><span class="lc-app-generic-icon"><i class="fa-solid '+icon+'"></i></span><div><strong>'+esc(name)+'</strong><small>'+esc(sub)+'</small></div></article>';
-  }).join('');
- }
- function renderPreviews(){
-  const a=$('lc-app-install-preview');if(a)a.innerHTML=installationPreview();
-  const b=$('lc-app-alert-preview');if(b)b.innerHTML=alertPreview();
-  const c=$('lc-app-vehicle-preview');if(c)c.innerHTML=genericPreview('vehiculos','Vehículo','fa-car-side');
-  const d=$('lc-app-reminder-preview');if(d)d.innerHTML=genericPreview('recordatorios','Recordatorio','fa-clock');
- }
- function refreshModules(){
-  const all=modules(),list=$('lc-app-drawer-list');
-  if(!list)return;
-  list.innerHTML='';
-  all.forEach(m=>{
-   const b=document.createElement('button');b.type='button';b.className='lc-app-drawer-item';
-   b.innerHTML='<i class="'+esc(m.icon)+'"></i><span></span><i class="fa-solid fa-chevron-right lc-app-drawer-arrow"></i>';
-   b.querySelector('span').textContent=m.label;
-   b.addEventListener('click',()=>go(m.id));list.appendChild(b);
-  });
- }
- function showHome(){
-  setGreeting();renderPreviews();refreshModules();
-  root.classList.add('lc-app-home-active');
-  setActive('home');
- }
- function openProfile(){
-  const t=$('userMenuToggle');
-  if(t){t.click();setTimeout(()=>document.querySelector('#userMenuToggle')?.closest('.dropdown')?.querySelector('[onclick*="abrirModalPerfil"]')?.click(),80);}
-  else if($('modalPerfil'))window.bootstrap?.Modal.getOrCreateInstance($('modalPerfil')).show();
-  else document.querySelector('[data-bs-target*="perfil"],#btn-mi-perfil,[onclick*="perfil"]')?.click();
- }
- function logout(){
-  const t=$('userMenuToggle');
-  if(t){t.click();setTimeout(()=>document.querySelector('#userMenuToggle')?.closest('.dropdown')?.querySelector('[data-bs-target="#modalConfirmLogout"]')?.click(),80);}
-  else if($('modalConfirmLogout'))window.bootstrap?.Modal.getOrCreateInstance($('modalConfirmLogout')).show();
- }
- function addShell(){
-  if($('lc-app-home'))return;
-  const home=document.createElement('section');home.id='lc-app-home';
-  home.innerHTML=
-   '<header class="lc-app-header">'+
-    '<div class="lc-app-user-block"><div class="lc-app-photo-wrap"><img id="lc-app-user-photo" alt="Foto de perfil" hidden><span id="lc-app-user-photo-fallback"><i class="fa-solid fa-user"></i></span></div><div class="lc-app-user-copy"><strong id="lc-app-user-name">Usuario</strong><span id="lc-app-greeting">BUENOS DÍAS</span></div></div>'+
-    '<div class="lc-app-header-actions"><button type="button" id="lc-app-profile" aria-label="Mi perfil" title="Mi perfil"><i class="fa-regular fa-user"></i></button><button type="button" id="lc-app-logout" aria-label="Cerrar sesión" title="Cerrar sesión"><i class="fa-solid fa-right-from-bracket"></i></button></div>'+
-   '</header>'+
-   '<main class="lc-app-home-content"><div class="lc-app-logo-stage"><img id="lc-app-main-logo" src="./img/logotemaclaro.png" alt="LC SOLUCIONES"></div>'+
-    '<div class="lc-app-preview-grid">'+
-     '<section class="lc-app-preview-card lc-app-install-card" data-open-module="instalaciones_fibra"><button class="lc-app-preview-heading" type="button" data-go="instalaciones_fibra"><span class="lc-app-preview-icon"><i class="fa-solid fa-tower-broadcast"></i></span><span><strong>Instalaciones realizadas</strong><small>Clientes y estados de pago</small></span><i class="fa-solid fa-chevron-right"></i></button><div id="lc-app-install-preview" class="lc-app-preview-body"></div></section>'+
-     '<section class="lc-app-preview-card" data-open-module="electricidad"><button class="lc-app-preview-heading" type="button" data-go="electricidad"><span class="lc-app-preview-icon amber"><i class="fa-solid fa-bolt"></i></span><span><strong>Alertas de conexión</strong><small>Nodos, conexión y baterías</small></span><i class="fa-solid fa-chevron-right"></i></button><div id="lc-app-alert-preview" class="lc-app-preview-body"></div></section>'+
-     '<section class="lc-app-preview-card" data-open-module="vehiculos"><button class="lc-app-preview-heading" type="button" data-go="vehiculos"><span class="lc-app-preview-icon green"><i class="fa-solid fa-car-side"></i></span><span><strong>Vehículos</strong><small>Flota y registros</small></span><i class="fa-solid fa-chevron-right"></i></button><div id="lc-app-vehicle-preview" class="lc-app-preview-body"></div></section>'+
-     '<section class="lc-app-preview-card" data-open-module="recordatorios"><button class="lc-app-preview-heading" type="button" data-go="recordatorios"><span class="lc-app-preview-icon violet"><i class="fa-solid fa-clock"></i></span><span><strong>Recordatorios</strong><small>Actividades pendientes</small></span><i class="fa-solid fa-chevron-right"></i></button><div id="lc-app-reminder-preview" class="lc-app-preview-body"></div></section>'+
-    '</div></main>';
-  document.body.appendChild(home);
-  const nav=document.createElement('nav');nav.className='lc-app-bottom';nav.setAttribute('aria-label','Módulos principales');
-  nav.innerHTML='<button type="button" data-module="instalaciones_fibra"><i class="fa-solid fa-tower-broadcast"></i><span>Instalaciones</span></button><button type="button" data-module="electricidad"><i class="fa-solid fa-bolt"></i><span>Alertas</span></button><button type="button" data-module="vehiculos"><i class="fa-solid fa-car-side"></i><span>Vehículos</span></button><button type="button" data-module="recordatorios"><i class="fa-solid fa-clock"></i><span>Recordatorios</span></button>';
-  document.body.appendChild(nav);
-  const drawer=document.createElement('aside');drawer.id='lc-app-module-drawer';drawer.setAttribute('aria-label','Todos los módulos');
-  drawer.innerHTML='<button type="button" id="lc-app-drawer-toggle" aria-label="Abrir menú de módulos"><i class="fa-solid fa-chevron-left"></i></button><div class="lc-app-drawer-panel"><div class="lc-app-drawer-credit">DESARROLLADO POR<br><strong>LC SOLUCIONES TECNOLÓGICAS / JOSE CORDERO</strong></div><div class="lc-app-socials"><a href="https://www.facebook.com/" target="_blank" rel="noopener" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a><a href="https://www.instagram.com/" target="_blank" rel="noopener" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a><a href="https://www.tiktok.com/" target="_blank" rel="noopener" aria-label="TikTok"><i class="fa-brands fa-tiktok"></i></a><a href="https://t.me/" target="_blank" rel="noopener" aria-label="Telegram"><i class="fa-brands fa-telegram"></i></a><a href="https://wa.me/" target="_blank" rel="noopener" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a></div><div class="lc-app-drawer-title">TODOS LOS MÓDULOS</div><div id="lc-app-drawer-list" class="lc-app-drawer-list"></div></div></aside>';
-  document.body.appendChild(drawer);
-  $('lc-app-profile').addEventListener('click',openProfile);
-  $('lc-app-logout').addEventListener('click',logout);
-  $('lc-app-drawer-toggle').addEventListener('click',()=>drawer.classList.toggle('open'));
-  home.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)go(b.dataset.go);});
-  nav.addEventListener('click',e=>{const b=e.target.closest('button[data-module]');if(b)go(b.dataset.module);});
-  document.addEventListener('click',e=>{if(!drawer.contains(e.target)&&drawer.classList.contains('open'))drawer.classList.remove('open');});
- }
+ function go(id){if(!id)return;if(id==='home'||id==='dashboard'){if(typeof window.switchTab==='function')window.switchTab('dashboard');showHome();return;}if(typeof window.switchTab==='function')window.switchTab(id);else document.querySelector('#sidebar a.nav-link[href="#'+id+'"]')?.click();root.classList.remove('lc-app-home-active');$('lc-app-module-drawer')?.classList.remove('open');setActive(id);if($('main-content'))$('main-content').scrollTop=0;}
+ function greeting(){const h=new Date().getHours();return h>=5&&h<12?'BUENOS DÍAS':h>=12&&h<19?'BUENAS TARDES':'BUENAS NOCHES';}
+ function userPhoto(){const src=$('current-user-avatar')?.getAttribute('src')||$('current-user-avatar')?.src||'';return src&&!/^(data:image\/svg|about:blank)/i.test(src)?src:'';}
+ function setGreeting(){const g=$('lc-app-greeting'),n=$('lc-app-user-name'),img=$('lc-app-user-photo'),fallback=$('lc-app-user-photo-fallback');if(g)g.textContent=greeting();if(n)n.textContent=fullName();const src=userPhoto();if(img&&src){img.src=src;img.hidden=false;if(fallback)fallback.hidden=true;}else if(img){img.hidden=true;if(fallback)fallback.hidden=false;}}
+ function refreshModules(){const list=$('lc-app-drawer-list');if(!list)return;list.innerHTML='';modules().forEach(m=>{const b=document.createElement('button');b.type='button';b.className='lc-app-drawer-item';b.innerHTML='<i class="'+esc(m.icon)+'"></i><span></span><i class="fa-solid fa-chevron-right lc-app-drawer-arrow"></i>';b.querySelector('span').textContent=m.label;b.addEventListener('click',()=>go(m.id));list.appendChild(b);});}
+ function showHome(){setGreeting();refreshModules();root.classList.add('lc-app-home-active');$('lc-app-module-drawer')?.classList.remove('open');setActive('home');if($('main-content'))$('main-content').scrollTop=0;}
+ function openProfile(){const t=$('userMenuToggle');if(t){t.click();setTimeout(()=>document.querySelector('#userMenuToggle')?.closest('.dropdown')?.querySelector('[onclick*="abrirModalPerfil"]')?.click(),80);}else if($('modalPerfil'))window.bootstrap?.Modal.getOrCreateInstance($('modalPerfil')).show();else document.querySelector('[data-bs-target*="perfil"],#btn-mi-perfil,[onclick*="perfil"]')?.click();}
+ function logout(){const t=$('userMenuToggle');if(t){t.click();setTimeout(()=>document.querySelector('#userMenuToggle')?.closest('.dropdown')?.querySelector('[data-bs-target="#modalConfirmLogout"]')?.click(),80);}else if($('modalConfirmLogout'))window.bootstrap?.Modal.getOrCreateInstance($('modalConfirmLogout')).show();}
+ function addShell(){if($('lc-app-home'))return;const home=document.createElement('section');home.id='lc-app-home';home.innerHTML='<header class="lc-app-header"><div class="lc-app-user-block"><div class="lc-app-photo-wrap"><img id="lc-app-user-photo" alt="Foto de perfil" hidden><span id="lc-app-user-photo-fallback"><i class="fa-solid fa-user"></i></span></div><div class="lc-app-user-copy"><strong id="lc-app-user-name">Usuario</strong><span id="lc-app-greeting">BUENOS DÍAS</span></div></div><div class="lc-app-header-actions"><button type="button" id="lc-app-profile" aria-label="Mi perfil" title="Mi perfil"><i class="fa-regular fa-user"></i></button><button type="button" id="lc-app-logout" aria-label="Cerrar sesión" title="Cerrar sesión"><i class="fa-solid fa-right-from-bracket"></i></button></div></header><main class="lc-app-home-content"><div class="lc-app-logo-stage"><img id="lc-app-main-logo" src="./img/logotemaclaro.png" alt="LC SOLUCIONES"></div></main>';document.body.appendChild(home);
+ const nav=document.createElement('nav');nav.className='lc-app-bottom';nav.setAttribute('aria-label','Módulos principales');nav.innerHTML='<button type="button" data-module="instalaciones_fibra"><i class="fa-solid fa-tower-broadcast"></i><span>Instalaciones</span></button><button type="button" data-module="electricidad"><i class="fa-solid fa-bolt"></i><span>Alertas</span></button><button type="button" data-module="home" aria-label="Volver al inicio"><i class="fa-solid fa-house"></i><span>Home</span></button><button type="button" data-module="vehiculos"><i class="fa-solid fa-car-side"></i><span>Vehículos</span></button><button type="button" data-module="recordatorios"><i class="fa-solid fa-clock"></i><span>Recordatorios</span></button>';document.body.appendChild(nav);
+ const drawer=document.createElement('aside');drawer.id='lc-app-module-drawer';drawer.setAttribute('aria-label','Todos los módulos');drawer.innerHTML='<button type="button" id="lc-app-drawer-toggle" aria-label="Abrir menú de módulos"><i class="fa-solid fa-chevron-left"></i></button><div class="lc-app-drawer-panel"><div class="lc-app-drawer-credit">DESARROLLADO POR<br><strong>LC SOLUCIONES TECNOLÓGICAS / JOSE CORDERO</strong></div><div class="lc-app-socials"><a href="https://www.facebook.com/" target="_blank" rel="noopener" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a><a href="https://www.instagram.com/" target="_blank" rel="noopener" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a><a href="https://www.tiktok.com/" target="_blank" rel="noopener" aria-label="TikTok"><i class="fa-brands fa-tiktok"></i></a><a href="https://t.me/" target="_blank" rel="noopener" aria-label="Telegram"><i class="fa-brands fa-telegram"></i></a><a href="https://wa.me/" target="_blank" rel="noopener" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a></div><div class="lc-app-drawer-title">TODOS LOS MÓDULOS</div><div id="lc-app-drawer-list" class="lc-app-drawer-list"></div></div></aside>';document.body.appendChild(drawer);
+ $('lc-app-profile').addEventListener('click',openProfile);$('lc-app-logout').addEventListener('click',logout);$('lc-app-drawer-toggle').addEventListener('click',()=>drawer.classList.toggle('open'));nav.addEventListener('click',e=>{const b=e.target.closest('button[data-module]');if(b)go(b.dataset.module);});document.addEventListener('click',e=>{if(!drawer.contains(e.target)&&drawer.classList.contains('open'))drawer.classList.remove('open');});}
  function activeTab(){const sec=document.querySelector('#main-content .tab-content:not(.d-none)');return sec?.id?.replace('sec-','')||'dashboard';}
- function sync(){
-  if(!$('lc-app-home'))addShell();
-  if(!getUser()||!fullName()){root.classList.remove('lc-app-home-active');return;}
-  if(activeTab()==='dashboard')showHome();else{root.classList.remove('lc-app-home-active');setActive(activeTab());}
-  setGreeting();refreshModules();
- }
- document.addEventListener('click',e=>{if(e.target.closest('#sidebar a.nav-link'))setTimeout(sync,100);});
- const main=$('main-content');
- if(main&&window.MutationObserver)new MutationObserver(()=>{if(getUser())setTimeout(sync,0);}).observe(main,{subtree:true,attributes:true,attributeFilter:['class']});
- document.addEventListener('visibilitychange',()=>{if(!document.hidden)sync();});
- const media=window.matchMedia('(prefers-color-scheme: dark)');
- const updateTheme=()=>{const theme=document.documentElement.getAttribute('data-bs-theme')||'light';const logo=$('lc-app-main-logo');if(logo)logo.src=theme==='dark'?'./img/logotemaoscuro.png':'./img/logotemaclaro.png';};
- new MutationObserver(updateTheme).observe(root,{attributes:true,attributeFilter:['data-bs-theme','data-theme','class']});
- media.addEventListener?.('change',()=>{if(!localStorage.getItem('theme')){const t=media.matches?'dark':'light';root.setAttribute('data-bs-theme',t);root.style.colorScheme=t;updateTheme();}});
- const start=()=>{addShell();sync();updateTheme();};
- if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});else start();
- setInterval(()=>{if(root.classList.contains('lc-app-home-active')){setGreeting();renderPreviews();}},30000);
+ function renderMobileAlerts(){const sec=$('sec-electricidad'),tbody=$('elec-nodes-body');if(!sec||!tbody)return;let host=$('lc-mobile-alert-list');if(!host){host=document.createElement('div');host.id='lc-mobile-alert-list';host.className='lc-mobile-alert-list';tbody.closest('.elec-nodes-scroll')?.insertAdjacentElement('afterend',host);}const rows=[...tbody.querySelectorAll('tr.elec-node-data-row')];host.innerHTML=rows.length?rows.map(tr=>{const c=tr.cells||[],status=clean(c[4]?.innerText||'Sin datos'),up=/UP|Con conexión/i.test(status),actions=c[9]?.innerHTML||'';return '<article class="lc-mobile-alert-card"><div class="lc-mobile-alert-head"><strong>'+esc(c[0]?.querySelector('strong')?.innerText||c[0]?.innerText||'Nodo')+'</strong><span class="lc-mobile-alert-status '+(up?'up':/DOWN|Sin conexión/i.test(status)?'down':'unknown')+'">'+esc(status)+'</span></div><div class="lc-mobile-alert-location">'+esc(c[3]?.innerText||'Ubicación no registrada')+' · '+esc(c[1]?.innerText||'')+'</div><div class="lc-mobile-alert-data"><div><small>TIEMPO DE CONEXIÓN</small><strong>'+esc(c[6]?.innerText||'—')+'</strong></div><div><small>BATERÍA / RESPALDO</small><strong>'+esc(c[8]?.innerText||'Sin datos')+'</strong></div></div><div class="lc-mobile-alert-actions">'+actions+'</div></article>';}).join(''):'<div class="lc-mobile-alert-empty">No hay nodos registrados.</div>';}
+ function sync(){if(!$('lc-app-home'))addShell();if(!getUser()||!fullName()){root.classList.remove('lc-app-home-active');return;}if(activeTab()==='dashboard')showHome();else{root.classList.remove('lc-app-home-active');setActive(activeTab());}setGreeting();refreshModules();if(activeTab()==='electricidad')renderMobileAlerts();}
+ document.addEventListener('click',e=>{if(e.target.closest('#sidebar a.nav-link'))setTimeout(sync,120);});const main=$('main-content');if(main&&window.MutationObserver)new MutationObserver(()=>{if(getUser())setTimeout(sync,0);}).observe(main,{subtree:true,attributes:true,attributeFilter:['class']});
+ const media=window.matchMedia('(prefers-color-scheme: dark)'),updateTheme=()=>{const theme=document.documentElement.getAttribute('data-bs-theme')||'light',logo=$('lc-app-main-logo');if(logo)logo.src=theme==='dark'?'./img/logotemaoscuro.png':'./img/logotemaclaro.png';};new MutationObserver(updateTheme).observe(root,{attributes:true,attributeFilter:['data-bs-theme','data-theme','class']});media.addEventListener?.('change',()=>{if(!localStorage.getItem('theme')){const t=media.matches?'dark':'light';root.setAttribute('data-bs-theme',t);root.style.colorScheme=t;updateTheme();}});
+ const start=()=>{addShell();sync();updateTheme();};if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});else start();setInterval(()=>{if(activeTab()==='electricidad')renderMobileAlerts();},5000);
 })();
 </script>
 </body>
