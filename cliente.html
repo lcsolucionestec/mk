@@ -5361,6 +5361,369 @@ html.lc-native-app #sec-instalaciones_fibra .mi-stat-pill small{display:none!imp
 }
 </style>
 
+
+<style id="lc-pwa-installation-map-whatsapp-v1">
+#sec-instalaciones_fibra .mi-coordinate-picker-control,#sec-instalaciones_fibra .mi-phone-whatsapp-control{display:flex;align-items:stretch;gap:6px;min-width:0}
+#sec-instalaciones_fibra .mi-coordinate-picker-control .form-control,#sec-instalaciones_fibra .mi-phone-whatsapp-control .form-control{flex:1 1 auto;min-width:0}
+#sec-instalaciones_fibra .mi-map-pick-btn,#sec-instalaciones_fibra .mi-whatsapp-check-btn{flex:0 0 40px;width:40px;min-height:37px;border:1px solid var(--mm-border,#cbd5e1);border-radius:9px;background:var(--mm-soft,rgba(120,140,160,.08));color:var(--mm-text,inherit);display:inline-flex;align-items:center;justify-content:center;font-size:17px;cursor:pointer}
+#sec-instalaciones_fibra .mi-map-pick-btn:hover{color:#0d6efd;border-color:#0d6efd}
+#sec-instalaciones_fibra .mi-whatsapp-check-btn{color:#16a34a}
+#sec-instalaciones_fibra .mi-whatsapp-check-btn:disabled{opacity:.4;cursor:not-allowed}
+#sec-instalaciones_fibra .mi-whatsapp-help{display:block;margin-top:3px;font-size:10px;color:var(--mm-muted,#64748b)}
+.mi-map-picker-overlay{position:fixed;inset:0;z-index:20000;background:rgba(8,15,28,.72);display:none;align-items:center;justify-content:center;padding:12px}
+.mi-map-picker-overlay.is-open{display:flex}
+.mi-map-picker-dialog{width:min(900px,100%);height:min(690px,calc(100dvh - 24px));background:var(--bs-body-bg,#fff);color:var(--bs-body-color,#172033);border-radius:15px;box-shadow:0 22px 70px rgba(0,0,0,.35);display:flex;flex-direction:column;overflow:hidden}
+.mi-map-picker-header{padding:13px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid var(--bs-border-color,#ddd)}
+.mi-map-picker-header strong{display:block;font-size:15px}.mi-map-picker-header small{display:block;font-size:11px;opacity:.72;margin-top:2px}
+.mi-map-picker-close{border:0;background:transparent;font-size:21px;width:36px;height:36px;border-radius:8px}
+.mi-map-picker-canvas{flex:1;min-height:180px;background:#e5e7eb;z-index:0}
+.mi-map-picker-footer{padding:11px 14px;display:flex;align-items:center;justify-content:space-between;gap:12px;border-top:1px solid var(--bs-border-color,#ddd);font-size:11px}
+.mi-map-picker-footer>div{display:flex;gap:7px;flex-shrink:0}
+@media(max-width:575px){.mi-map-picker-overlay{padding:0}.mi-map-picker-dialog{height:100dvh;width:100%;border-radius:0}.mi-map-picker-footer{align-items:flex-start;flex-direction:column}.mi-map-picker-footer>div{width:100%}.mi-map-picker-footer button{flex:1}}
+</style>
+
+<style id="lc-map-zone-layer-fix-v2">
+/* El selector cartográfico se monta por encima de cualquier modal del ERP/PWA. */
+.mi-map-picker-overlay{
+ position:fixed!important;inset:0!important;width:100vw!important;height:100vh!important;height:100dvh!important;
+ z-index:2147483646!important;isolation:isolate!important;
+}
+.mi-map-picker-dialog{position:relative!important;z-index:1!important}
+.mi-map-picker-canvas{width:100%!important;min-height:0!important;flex:1 1 auto!important}
+.mi-map-picker-open{overflow:hidden!important}
+.mi-map-picker-overlay .leaflet-container{width:100%!important;height:100%!important;font-family:Inter,sans-serif}
+.mi-map-header-actions{display:flex;align-items:center;gap:9px}
+.mi-map-gps-btn{
+ display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:38px;padding:7px 13px;
+ border:0;border-radius:11px;color:#fff;font-size:12px;font-weight:750;
+ background:linear-gradient(135deg,#06b6d4,#2563eb);box-shadow:0 5px 16px rgba(37,99,235,.25)
+}
+.mi-map-gps-btn:disabled{opacity:.65}
+.mi-map-picker-close{display:inline-flex;align-items:center;justify-content:center;color:#ef4444!important;background:rgba(239,68,68,.10)!important}
+#sec-instalaciones_fibra .mi-map-pick-btn{
+ color:#fff!important;border:0!important;border-radius:10px!important;
+ background:linear-gradient(135deg,#6366f1,#2563eb)!important;
+ box-shadow:0 4px 12px rgba(37,99,235,.22);font-size:17px!important
+}
+#sec-instalaciones_fibra .mi-map-pick-btn:hover{filter:brightness(1.08);transform:translateY(-1px)}
+#mi-add-zone-modal{
+ position:fixed!important;inset:0!important;z-index:2147483000!important;
+}
+#mi-add-zone-modal .modal-dialog{position:relative!important;z-index:2147483001!important}
+#mi-add-zone-modal .modal-content{position:relative!important;z-index:2147483002!important}
+#mi-add-zone-modal .modal-content.mi-plan-catalog-modal{
+ border:1px solid rgba(99,102,241,.22)!important;border-radius:18px!important;
+ box-shadow:0 24px 70px rgba(2,6,23,.38)!important
+}
+@media(max-width:575px){
+ .mi-map-picker-header{padding:10px 12px}
+ .mi-map-header-actions{gap:6px}
+ .mi-map-gps-btn{font-size:11px;padding:7px 9px;min-height:36px}
+ .mi-map-picker-canvas{min-height:0!important}
+}
+</style>
+
+
+<style id="lc-map-satellite-and-nested-modal-fix-v3">
+.mi-map-picker-overlay{z-index:2147483646!important;position:fixed!important;inset:0!important;isolation:isolate!important}
+.mi-map-picker-overlay.is-open{display:flex!important;pointer-events:auto!important}
+.mi-map-picker-dialog{z-index:2147483647!important;position:relative!important}
+.mi-map-picker-canvas,.mi-map-picker-canvas .leaflet-container{touch-action:pan-x pan-y!important;cursor:crosshair!important}
+.mi-map-native-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:38px;padding:7px 11px;border:1px solid #64748b55;border-radius:10px;background:#64748b18;color:var(--bs-body-color,#334155);font-size:12px;font-weight:750}
+#mi-add-zone-modal,#mi-add-service-plan-modal{position:fixed!important;inset:0!important;z-index:2147483000!important}
+#mi-add-zone-modal .modal-dialog,#mi-add-service-plan-modal .modal-dialog{position:relative!important;z-index:2147483001!important}
+#mi-add-zone-modal .modal-content,#mi-add-service-plan-modal .modal-content{position:relative!important;z-index:2147483002!important}
+@media(max-width:575px){.mi-map-header-actions{flex-wrap:wrap;justify-content:flex-end}.mi-map-gps-btn,.mi-map-native-btn{min-height:36px;padding:6px 9px;font-size:11px}}
+</style>
+
+<style id="lc-satellite-pro-visual-refresh-v3">
+/* LC Soluciones: selector cartográfico con acabado premium y coherente con la PWA */
+#sec-instalaciones_fibra .mi-coordinate-picker-control .mi-map-pick-btn{
+  flex:0 0 48px!important;width:48px!important;min-height:44px!important;
+  border:1px solid rgba(255,255,255,.38)!important;border-radius:14px!important;
+  color:#fff!important;font-size:20px!important;
+  background:linear-gradient(145deg,#7c3aed 0%,#4f46e5 48%,#0ea5e9 100%)!important;
+  box-shadow:0 7px 18px rgba(79,70,229,.32),inset 0 1px 0 rgba(255,255,255,.35)!important;
+  transition:transform .18s ease,filter .18s ease,box-shadow .18s ease!important;
+}
+#sec-instalaciones_fibra .mi-coordinate-picker-control .mi-map-pick-btn:hover{
+  transform:translateY(-2px) scale(1.035)!important;filter:saturate(1.2) brightness(1.08)!important;
+  box-shadow:0 10px 24px rgba(79,70,229,.4)!important;
+}
+#sec-instalaciones_fibra .mi-coordinate-picker-control .mi-map-pick-btn:active{transform:scale(.96)!important}
+#sec-instalaciones_fibra .mi-coordinate-picker-control .mi-map-pick-btn i{
+  filter:drop-shadow(0 2px 2px rgba(0,0,0,.25));
+}
+.mi-map-picker-dialog{
+  border:1px solid rgba(99,102,241,.24)!important;
+  border-radius:22px!important;
+  box-shadow:0 30px 90px rgba(2,6,23,.48),0 0 0 1px rgba(255,255,255,.08)!important;
+}
+.mi-map-picker-header{
+  padding:15px 18px!important;
+  background:linear-gradient(115deg,#111827 0%,#1e1b4b 55%,#164e63 100%)!important;
+  color:#fff!important;border:0!important;
+}
+.mi-map-picker-header strong{font-size:16px!important;font-weight:850!important;letter-spacing:.15px}
+.mi-map-picker-header small{color:rgba(255,255,255,.72)!important;font-size:11px!important}
+.mi-map-header-actions{gap:8px!important}
+.mi-map-gps-btn,.mi-map-native-btn{
+  min-height:39px!important;padding:8px 13px!important;border:1px solid rgba(255,255,255,.22)!important;
+  border-radius:12px!important;color:#fff!important;font-size:12px!important;font-weight:800!important;
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:7px!important;
+  box-shadow:0 5px 14px rgba(0,0,0,.2),inset 0 1px 0 rgba(255,255,255,.22)!important;
+  transition:transform .18s ease,filter .18s ease!important;
+}
+.mi-map-gps-btn{background:linear-gradient(135deg,#06b6d4,#2563eb)!important}
+.mi-map-native-btn{background:linear-gradient(135deg,#f97316,#db2777)!important}
+.mi-map-gps-btn:hover,.mi-map-native-btn:hover{transform:translateY(-1px);filter:brightness(1.1)}
+.mi-map-picker-close{
+  width:39px!important;height:39px!important;border:1px solid rgba(248,113,113,.28)!important;
+  border-radius:12px!important;color:#fecaca!important;background:rgba(239,68,68,.17)!important;
+  font-size:18px!important;
+}
+.mi-map-picker-footer{
+  padding:12px 16px!important;background:linear-gradient(180deg,#f8fafc,#eef2ff)!important;
+  border-top:1px solid rgba(99,102,241,.16)!important;
+}
+.mi-map-picker-footer>span{
+  display:inline-flex;align-items:center;min-height:36px;padding:7px 12px;
+  border:1px solid rgba(99,102,241,.18);border-radius:11px;
+  background:#fff;color:#334155;font-size:12px;font-weight:800;
+  box-shadow:0 3px 10px rgba(15,23,42,.05);
+}
+.mi-map-picker-footer button{
+  min-height:37px!important;padding:8px 13px!important;border:0!important;border-radius:11px!important;
+  font-size:12px!important;font-weight:800!important;box-shadow:0 4px 12px rgba(15,23,42,.12)!important;
+}
+#mi-map-picker-copy{color:#fff!important;background:linear-gradient(135deg,#0ea5e9,#2563eb)!important}
+#mi-map-picker-confirm{color:#fff!important;background:linear-gradient(135deg,#10b981,#059669)!important}
+.mi-map-picker-footer button[onclick="miCloseMapPicker()"]{
+  color:#475569!important;background:#e2e8f0!important;box-shadow:none!important;
+}
+.lc-map-marker-shell{background:transparent!important;border:0!important}
+.lc-map-marker{
+  position:relative;width:42px;height:50px;display:flex;align-items:flex-start;justify-content:center;
+  color:#fff;font-size:37px;filter:drop-shadow(0 5px 5px rgba(15,23,42,.48));
+}
+.lc-map-marker i{
+  background:linear-gradient(145deg,#fb7185 0%,#e11d48 45%,#7c3aed 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  -webkit-text-stroke:1px rgba(255,255,255,.9);
+}
+.lc-map-marker b{
+  position:absolute;left:50%;bottom:0;width:10px;height:10px;transform:translateX(-50%);
+  border:2px solid #fff;border-radius:50%;background:#06b6d4;
+  box-shadow:0 0 0 4px rgba(6,182,212,.22);
+}
+@media(max-width:575px){
+ .mi-map-picker-header{padding:12px!important;align-items:flex-start!important}
+ .mi-map-header-actions{flex-wrap:wrap;justify-content:flex-end}
+ .mi-map-gps-btn,.mi-map-native-btn{padding:7px 9px!important;font-size:11px!important}
+ .mi-map-picker-footer>span{width:100%;overflow-wrap:anywhere}
+ .mi-map-picker-footer>div{display:grid!important;grid-template-columns:1fr 1fr 1.35fr;width:100%}
+ .mi-map-picker-footer button{padding:8px 7px!important;font-size:11px!important}
+}
+</style>
+
+
+<style id="lc-coordinate-buttons-premium-v4">
+/* Botones de selección de coordenadas: identidad visual LC, diferenciados por función */
+#sec-instalaciones_fibra .mi-coordinate-picker-control .mi-map-pick-btn{
+  position:relative!important;isolation:isolate!important;overflow:hidden!important;
+  flex:0 0 52px!important;width:52px!important;min-width:52px!important;height:46px!important;
+  min-height:46px!important;padding:0!important;border:1px solid rgba(255,255,255,.72)!important;
+  border-radius:15px!important;display:inline-flex!important;align-items:center!important;
+  justify-content:center!important;color:#fff!important;font-size:21px!important;
+  box-shadow:0 7px 18px rgba(30,41,59,.22),inset 0 1px 0 rgba(255,255,255,.48)!important;
+  transition:transform .2s ease,filter .2s ease,box-shadow .2s ease!important;
+}
+#sec-instalaciones_fibra .mi-coordinate-picker-control .lc-coordinate-client-btn{
+  background:linear-gradient(140deg,#fb7185 0%,#ec4899 43%,#8b5cf6 100%)!important;
+  box-shadow:0 7px 18px rgba(219,39,119,.28),inset 0 1px 0 rgba(255,255,255,.5)!important;
+}
+#sec-instalaciones_fibra .mi-coordinate-picker-control .lc-coordinate-nap-btn{
+  background:linear-gradient(140deg,#22d3ee 0%,#0ea5e9 42%,#2563eb 100%)!important;
+  box-shadow:0 7px 18px rgba(2,132,199,.3),inset 0 1px 0 rgba(255,255,255,.5)!important;
+}
+#sec-instalaciones_fibra .mi-coordinate-picker-control .mi-map-pick-btn:before{
+  content:"";position:absolute;inset:1px;border-radius:13px;z-index:-1;
+  background:linear-gradient(145deg,rgba(255,255,255,.23),transparent 55%);
+}
+#sec-instalaciones_fibra .mi-coordinate-picker-control .mi-map-pick-btn i{
+  position:relative;z-index:1;color:#fff!important;font-size:21px!important;
+  filter:drop-shadow(0 2px 2px rgba(15,23,42,.3))!important;
+  -webkit-text-stroke:.35px rgba(255,255,255,.35);
+}
+#sec-instalaciones_fibra .mi-coordinate-picker-control .mi-map-pick-btn:hover{
+  transform:translateY(-3px) scale(1.045)!important;filter:saturate(1.2) brightness(1.07)!important;
+}
+#sec-instalaciones_fibra .mi-coordinate-picker-control .mi-map-pick-btn:active{
+  transform:scale(.94)!important;
+}
+#sec-instalaciones_fibra .lc-coordinate-icon-glow{
+  position:absolute;width:29px;height:29px;border-radius:50%;z-index:0;
+  background:rgba(255,255,255,.18);filter:blur(8px);pointer-events:none;
+}
+@media(max-width:575px){
+ #sec-instalaciones_fibra .mi-coordinate-picker-control .mi-map-pick-btn{
+   flex-basis:48px!important;width:48px!important;min-width:48px!important;height:44px!important;
+ }
+}
+</style>
+
+
+<style id="lc-map-open-icons-multicolor-v5">
+/* Icono de acceso al mapa: representa cartografía/localización, no el objeto geográfico */
+#sec-instalaciones_fibra .mi-coordinate-picker-control .mi-map-pick-btn{
+  cursor:pointer!important;
+  background:linear-gradient(135deg,#111827 0%,#312e81 48%,#0369a1 100%)!important;
+  border:1px solid rgba(255,255,255,.78)!important;
+  box-shadow:0 8px 20px rgba(37,99,235,.30),inset 0 1px 0 rgba(255,255,255,.48)!important;
+}
+#sec-instalaciones_fibra .mi-coordinate-picker-control .mi-map-pick-btn i{
+  font-size:23px!important;
+  color:#fff!important;
+  background:linear-gradient(135deg,#ffffff 0%,#67e8f9 38%,#c4b5fd 72%,#f9a8d4 100%);
+  -webkit-background-clip:text!important;background-clip:text!important;
+  -webkit-text-fill-color:transparent!important;
+  filter:drop-shadow(0 2px 3px rgba(0,0,0,.38))!important;
+}
+#sec-instalaciones_fibra .mi-coordinate-picker-control .lc-coordinate-client-btn{
+  background:linear-gradient(135deg,#312e81 0%,#7c3aed 48%,#db2777 100%)!important;
+}
+#sec-instalaciones_fibra .mi-coordinate-picker-control .lc-coordinate-nap-btn{
+  background:linear-gradient(135deg,#164e63 0%,#0284c7 48%,#4f46e5 100%)!important;
+}
+#sec-instalaciones_fibra .mi-coordinate-picker-control .mi-map-pick-btn:hover{
+  transform:translateY(-3px) scale(1.07)!important;
+  box-shadow:0 12px 25px rgba(79,70,229,.42)!important;
+}
+</style>
+
+<style id="lc-pwa-auth-dashboard-isolation-v1">
+/* La PWA nunca debe mostrar contenido del dashboard del portal durante el arranque. */
+html.lc-native-app body:not(.erp-authenticated) #main-content{display:none!important;visibility:hidden!important}
+html.lc-native-app body.erp-authenticated #main-content{visibility:visible!important}
+html.lc-native-app #sec-dashboard{display:none!important;visibility:hidden!important}
+</style>
+
+
+<style id="lc-pwa-family-dedication-dark-theme-fix-v1">
+/* Ajuste exclusivo de la dedicatoria familiar de HOME para tema oscuro. */
+@media(max-width:767.98px){
+ html.lc-native-app[data-bs-theme="dark"] #lc-app-home .lc-family-dedication,
+ html[data-bs-theme="dark"] #lc-app-home .lc-family-dedication,
+ body.dark-mode #lc-app-home .lc-family-dedication{
+  color:#e6edf7!important;
+  background:linear-gradient(145deg,rgba(30,45,67,.98),rgba(17,29,48,.98))!important;
+  border-color:rgba(116,169,219,.34)!important;
+  box-shadow:0 14px 34px rgba(0,0,0,.38)!important;
+ }
+ html.lc-native-app[data-bs-theme="dark"] #lc-app-home .lc-family-kicker,
+ html[data-bs-theme="dark"] #lc-app-home .lc-family-kicker,
+ body.dark-mode #lc-app-home .lc-family-kicker{color:#8fc5ee!important}
+ html.lc-native-app[data-bs-theme="dark"] #lc-app-home .lc-family-title,
+ html[data-bs-theme="dark"] #lc-app-home .lc-family-title,
+ body.dark-mode #lc-app-home .lc-family-title{color:#d8ebff!important}
+ html.lc-native-app[data-bs-theme="dark"] #lc-app-home .lc-family-dedication p,
+ html[data-bs-theme="dark"] #lc-app-home .lc-family-dedication p,
+ body.dark-mode #lc-app-home .lc-family-dedication p{color:#c1d0e1!important}
+ html.lc-native-app[data-bs-theme="dark"] #lc-app-home .lc-family-names,
+ html[data-bs-theme="dark"] #lc-app-home .lc-family-names,
+ body.dark-mode #lc-app-home .lc-family-names{color:#e2edfa!important}
+ html.lc-native-app[data-bs-theme="dark"] #lc-app-home .lc-family-names small,
+ html[data-bs-theme="dark"] #lc-app-home .lc-family-names small,
+ body.dark-mode #lc-app-home .lc-family-names small,
+ html.lc-native-app[data-bs-theme="dark"] #lc-app-home .lc-family-signature,
+ html[data-bs-theme="dark"] #lc-app-home .lc-family-signature,
+ body.dark-mode #lc-app-home .lc-family-signature{color:#9fb3c9!important}
+ html.lc-native-app[data-bs-theme="dark"] #lc-app-home .lc-family-dedication:after,
+ html[data-bs-theme="dark"] #lc-app-home .lc-family-dedication:after,
+ body.dark-mode #lc-app-home .lc-family-dedication:after{border-color:rgba(116,169,219,.18)!important;box-shadow:0 0 0 13px rgba(116,169,219,.045),0 0 0 27px rgba(116,169,219,.03)!important}
+}
+</style>
+
+<style id="lc-pwa-header-controls-clean">
+@media (max-width: 767.98px) {
+  html.lc-native-app #lc-app-header .lc-app-header-actions {
+    display: flex !important;
+    flex: 0 0 auto !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 3px !important;
+    min-width: 110px !important;
+    width: 110px !important;
+  }
+  html.lc-native-app #lc-app-header .lc-app-header-buttons {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 7px !important;
+    width: 100% !important;
+  }
+  html.lc-native-app #lc-app-header .lc-app-header-buttons button {
+    position: relative !important;
+    display: grid !important;
+    flex: 0 0 32px !important;
+    place-items: center !important;
+    width: 32px !important;
+    height: 32px !important;
+    min-width: 32px !important;
+    min-height: 32px !important;
+    padding: 0 !important;
+    border-radius: 50% !important;
+  }
+  html.lc-native-app #lc-app-header #lc-app-notifications {
+    border: 1px solid rgba(217, 155, 0, .48) !important;
+    background: rgba(245, 185, 35, .16) !important;
+    color: #d99b00 !important;
+  }
+  html.lc-native-app #lc-app-header #lc-app-notifications i {
+    color: #d99b00 !important;
+  }
+  html.lc-native-app #lc-app-header #lc-app-profile {
+    border: 1px solid rgba(37, 128, 232, .42) !important;
+    background: rgba(37, 128, 232, .14) !important;
+    color: #2580e8 !important;
+  }
+  html.lc-native-app #lc-app-header #lc-app-profile i {
+    color: #2580e8 !important;
+  }
+  html.lc-native-app #lc-app-header #lc-app-logout {
+    border: 1px solid rgba(220, 53, 69, .40) !important;
+    background: rgba(220, 53, 69, .12) !important;
+    color: #dc3545 !important;
+  }
+  html.lc-native-app #lc-app-header #lc-app-logout i {
+    color: #dc3545 !important;
+  }
+  html.lc-native-app #lc-app-header .lc-app-venezuela-stars {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 0 !important;
+    width: 100% !important;
+    color: #fff !important;
+    -webkit-text-stroke: .65px #111 !important;
+    paint-order: stroke fill !important;
+    font-size: 9px !important;
+    line-height: 10px !important;
+    letter-spacing: 0 !important;
+    text-shadow: none !important;
+    white-space: nowrap !important;
+  }
+  html.lc-native-app #lc-app-header .lc-app-venezuela-stars span {
+    display: block !important;
+    flex: 1 1 0 !important;
+    text-align: center !important;
+  }
+}
+</style>
+
 </head>
 <!-- VERSION Servidor 2026.1.2 — V39.8 filtros OPERACIONES TÉCNICAS unificados -->
 <body>
@@ -5567,14 +5930,14 @@ html.lc-native-app #sec-instalaciones_fibra .mi-stat-pill small{display:none!imp
 <a class="nav-link" href="#mikrotik_monitor" onclick="switchTab('mikrotik_monitor')"><i class="fa-solid menu-subicon fa-tower-broadcast"></i><span>Tráfico e Interfaces</span></a>
 <a class="nav-link" data-perm-action="leer" data-perm-module="mikrotik_admin" href="#mikrotik_admin" onclick="switchTab('mikrotik_admin')"><i class="fa-solid menu-subicon fa-sliders"></i><span>Administración Integral</span></a>
 <a class="nav-link" href="#academia_mikrotik" onclick="switchTab('academia_mikrotik')"><i class="fa-solid menu-subicon fa-graduation-cap"></i><span>Academia MikroTik</span></a>
-<a class="nav-link" data-perm-action="leer" data-perm-module="electricidad" href="#electricidad" onclick="switchTab('electricidad')"><i class="fa-solid menu-subicon fa-bolt"></i><span>Alertas de conexión</span></a>
+<a class="nav-link" data-perm-action="leer" data-perm-module="electricidad" href="#electricidad" onclick="switchTab('electricidad')"><i class="fa-solid menu-subicon fa-gauge-high"></i><span>Monitoreo</span></a>
 <a class="nav-link" data-perm-action="leer" data-perm-module="calculapotencia" href="#calculapotencia" onclick="switchTab('calculapotencia')"><i class="fa-solid menu-subicon fa-wave-square"></i><span>Calcula la Potencia</span></a>
 </div></div>
 <div class="menu-group ops-menu-group" id="menu-group-ola-telecom">
 <button aria-expanded="false" class="menu-group-toggle" onclick="toggleMenuGroup(this)" type="button"><span><i class="fa-solid fa-tower-broadcast menu-group-icon"></i>OLA TELECOM</span><i class="fa-solid fa-chevron-down group-chevron"></i></button>
 <div class="menu-group-items">
 <a class="nav-link" data-perm-action="leer" data-perm-module="instalaciones" href="#instalaciones_fibra" onclick="switchTab('instalaciones_fibra')"><i class="fa-solid menu-subicon fa-clipboard-check"></i><span>Instalaciones realizadas</span></a>
-<a class="nav-link" data-perm-action="leer" data-perm-module="reportesola" href="#reportesola" onclick="switchTab('reportesola')"><i class="fa-solid menu-subicon fa-clipboard-list"></i><span>Reportes OLA</span></a>
+<a class="nav-link" data-perm-action="leer" data-perm-module="reportesola" href="#reportesola" onclick="switchTab('reportesola')"><i class="fa-solid menu-subicon fa-headset"></i><span>Soportes</span></a>
 </div></div>
 <div class="ops-menu-category-title"><i class="fa-solid fa-coins"></i><span>Finanzas y Gestión Económica</span></div>
 <div class="menu-group ops-menu-group"><button aria-expanded="false" class="menu-group-toggle" onclick="toggleMenuGroup(this)" type="button"><span><i class="fa-solid fa-coins menu-group-icon"></i>Finanzas</span><i class="fa-solid fa-chevron-down group-chevron"></i></button><div class="menu-group-items">
@@ -6784,6 +7147,7 @@ html[data-bs-theme="dark"] .dashboard-welcome-note .text-primary, body.dark-mode
 <button class="btn btn-primary btn-sm view-admin-master" data-perm-action="agregar" data-perm-module="notificaciones" id="btn-enviar-notif" onclick="abrirModalNuevaNotificacion()">
 <i class="fa-solid fa-paper-plane me-1"></i>Enviar Notificación
     </button>
+<button class="btn btn-primary btn-sm d-none" id="btn-pwa-nueva-conversacion" onclick="abrirModalNuevaNotificacion()" title="Iniciar conversación" type="button"><i class="fa-solid fa-pen-to-square me-1"></i>Nuevo mensaje</button>
 </div>
 </div>
 <div class="card border-0 shadow-sm rounded-4 mb-3" id="notif-buscador-admin">
@@ -7302,12 +7666,12 @@ html[data-bs-theme="dark"] .dashboard-welcome-note .text-primary, body.dark-mode
           <div class="mi-field"><label>Tipo de red *</label><select class="form-select" id="mi-red" required><option value="fibra">Fibra óptica</option><option value="inalambrico">Inalámbrico</option></select></div>
           <div class="mi-field"><label>Tipo de instalación *</label><select class="form-select" id="mi-tipo" required><option value="">Seleccione…</option><option>Cambio de proveedor</option><option>Migración</option><option>Cliente nuevo</option></select></div>
           <div class="mi-field mi-zone-field"><div class="mi-zone-heading"><label for="mi-zona">Zona</label><button type="button" class="mi-zone-add" onclick="miAddZone()" title="Agregar zona" aria-label="Agregar zona"><i class="fa-solid fa-plus"></i></button></div><select class="form-select" id="mi-zona"><option value="">Seleccione una zona</option></select></div>
-          <div class="mi-field"><label>Coordenadas casa cliente</label><input class="form-control" id="mi-coord-cliente" type="text" placeholder="Latitud, longitud" autocomplete="off" spellcheck="false"></div>
+          <div class="mi-field mi-coordinate-picker-field"><label>Coordenadas casa cliente</label><div class="mi-coordinate-picker-control"><input class="form-control" id="mi-coord-cliente" type="text" placeholder="Latitud, longitud" autocomplete="off" spellcheck="false"><button class="mi-map-pick-btn lc-coordinate-client-btn" type="button" onclick="miOpenMapPicker('mi-coord-cliente')" title="Elegir ubicación de la casa del cliente" aria-label="Elegir ubicación de la casa del cliente"><i class="fa-solid fa-map-location-dot"></i><span class="lc-coordinate-icon-glow"></span></button></div></div>
         </div>
         <div class="mi-client-data-row">
           <div class="mi-field"><label>Nombre del cliente *</label><input class="form-control" id="mi-cliente" maxlength="180" required placeholder="Nombre y apellido"></div>
           <div class="mi-field"><label>Cédula / documento</label><div class="input-group mi-cedula-input-group"><select class="form-select" id="mi-cedula-tipo" aria-label="Tipo de documento"><option value="V">V</option><option value="E">E</option><option value="J">J</option><option value="G">G</option><option value="FP">FP</option></select><input class="form-control" id="mi-cedula" inputmode="numeric" autocomplete="off" placeholder="12345678" aria-label="Número de documento"></div></div>
-          <div class="mi-field"><label>Teléfono</label><input class="form-control" id="mi-telefono" type="tel" inputmode="tel" placeholder="+584225134562" autocomplete="tel"></div>
+          <div class="mi-field mi-phone-whatsapp-field"><label>Teléfono</label><div class="mi-phone-whatsapp-control"><input class="form-control" id="mi-telefono" type="tel" inputmode="tel" placeholder="+584225134562" autocomplete="tel"><button class="mi-whatsapp-check-btn" id="mi-whatsapp-open" type="button" onclick="miOpenWhatsAppCheck()" title="Abrir WhatsApp para comprobar el número" aria-label="Abrir WhatsApp para comprobar el número" disabled><i class="fa-brands fa-whatsapp"></i></button></div><small class="mi-whatsapp-help">Abre WhatsApp para comprobarlo manualmente.</small></div>
         </div>
         <div class="mi-contact-date-row">
           <div class="mi-field"><label>Correo electrónico</label><input class="form-control" id="mi-correo" type="email" maxlength="180" placeholder="cliente@correo.com"></div>
@@ -7325,7 +7689,7 @@ html[data-bs-theme="dark"] .dashboard-welcome-note .text-primary, body.dark-mode
         <div class="mi-network-fields" data-mi-network="fibra">
           <div class="mi-section-label">03 · IDENTIFICACIÓN Y UBICACIÓN DE FIBRA</div>
           <div class="mi-fiber-id-row">
-            <div class="mi-field"><label>Coordenadas de la caja (NAP)</label><input class="form-control" id="mi-nap" type="text" placeholder="Latitud, longitud" autocomplete="off" spellcheck="false"></div>
+            <div class="mi-field mi-coordinate-picker-field"><label>Coordenadas de la caja (NAP)</label><div class="mi-coordinate-picker-control"><input class="form-control" id="mi-nap" type="text" placeholder="Latitud, longitud" autocomplete="off" spellcheck="false"><button class="mi-map-pick-btn lc-coordinate-nap-btn" type="button" onclick="miOpenMapPicker('mi-nap')" title="Elegir ubicación de la caja NAP" aria-label="Elegir ubicación de la caja NAP"><i class="fa-solid fa-satellite-dish"></i><span class="lc-coordinate-icon-glow"></span></button></div></div>
             <div class="mi-field"><label>Nro. de caja NAP</label><input class="form-control" id="mi-nro-caja-nap" type="text" maxlength="80" placeholder="Ej. NAP-001" autocomplete="off"></div>
             <div class="mi-field"><label>MAC del dispositivo</label><input class="form-control" id="mi-mac" maxlength="40" placeholder="AA:BB:CC:DD:EE:FF" autocapitalize="characters"></div>
             <div class="mi-field"><label>Serial PON</label><input class="form-control" id="mi-serial-pon" maxlength="100" placeholder="Número de serie PON"></div>
@@ -10315,13 +10679,16 @@ function filtroNotificacionesClienteSupabase_(cliente){
     function notificacionEsEntrante_(n){
         if(!currentUser||!n)return false;
         const norm=v=>String(v??'').trim().toLowerCase();
-        const refs=[currentUser.id_usuario,currentUser.codigo_cliente,currentUser.id_cliente,currentUser.documento_id,currentUser.email,currentUser.correo,currentUser.username].filter(Boolean).map(norm);
+        const rol=norm(currentUser.rol);
+        const cliente=rol==='cliente'?(obtenerClienteActualPortal()||resolverClienteActualSeguro_()):null;
+        const refs=[currentUser.id_usuario,currentUser.codigo_cliente,currentUser.id_cliente,currentUser.documento_id,currentUser.email,currentUser.correo,currentUser.username,cliente?.id_usuario,cliente?.id_cliente,cliente?.codigo_cliente,cliente?.documento_id,cliente?.email,cliente?.correo];
+        if(rol==='master')refs.push('MASTER');
+        const userRefs=[...new Set(refs.filter(Boolean).map(norm))];
         const destino=[n.id_usuario,n.id_cliente,n.codigo_cliente,n.cliente_id,n.destinatario_id].filter(Boolean).map(norm);
-        const rol=norm(currentUser.rol), rd=norm(n.rol_destino);
-        const esDestino=destino.some(x=>refs.includes(x)) || (rol==='cliente' && destino.includes('master')) || (['master','admin','administrador'].includes(rol)&&rd.includes('master'));
+        const esDestino=destino.some(x=>userRefs.includes(x));
         if(!esDestino)return false;
         const em=norm(n.emisor_id||n.id_emisor||'');
-        return !em || !refs.includes(em);
+        return !em || !userRefs.includes(em);
     }
     function cerrarNotificacionChat(){document.getElementById('notif-chat-popup')?.classList.remove('is-visible');_notifChatCurrentId='';}
     function mostrarNotificacionChat_(n){
@@ -10358,12 +10725,15 @@ function filtroNotificacionesClienteSupabase_(cliente){
         if(!currentUser || document.visibilityState==='hidden' || _notifRefreshBusy)return;
         _notifRefreshBusy=true;
         try{
+            const isPwa=!!document.documentElement.classList.contains('lc-native-app');
             const isClient=String(currentUser?.rol||'').trim().toLowerCase()==='cliente';
-            if(isClient){ await cargarNotificacionesClienteDirecto_(); }
+            if(isPwa){ await cargarNotificacionesPwaDirecto_(); }
+            else if(isClient){ await cargarNotificacionesClienteDirecto_(); }
             else {
                 const data=await sbSelect('notificaciones',{limit:5000});
                 db.notificaciones=Array.isArray(data)?data:[];
                 detectarNuevasNotificaciones_(db.notificaciones);
+                actualizarContadoresNotificaciones_([]);
                 renderNotificaciones();
             }
         }catch(e){console.debug('Actualización de notificaciones Servidor:',e?.message||e);}
@@ -12639,6 +13009,12 @@ document.addEventListener('DOMContentLoaded',()=>{const init=()=>{if(!$('sec-des
 
 
 
+
+
+
+
+
+
 </body></html>`;
         const w=window.open('','_blank','width=420,height=760'); if(!w){showToast('Ventana bloqueada','Permita ventanas emergentes para imprimir el comprobante.','warning');return;} w.document.open();w.document.write(html);w.document.close();
     }
@@ -13030,7 +13406,7 @@ function actualizarVistaDashboardPorPermiso(){
             recordatorios: 'Recordatorios Personales',
             manutencion: 'Manutención Familiar',
             registrosescolares: 'Registros Escolares',
-            tecnicos:'Técnicos', seguimientotecnicos:'JORNADAS LABORAL Y BIOMETRIA', inventarios:'Inventarios', almacenes:'Almacenes', oficina:'Oficina', trabajoscampo:'Trabajos de Campo', instalaciones:'Instalaciones', instalaciones_fibra:'Instalaciones realizadas', reportesola:'Reportes OLA', soportetecnico:'Soporte Técnico', vgt:'VGT / Posteaduras', centrooperativo:'Centro Operativo', mikrotik_monitor:'Monitoreo MikroTik', contabilidad:'Contabilidad', administracion:'Administración Integral', salud:'Gestión de Salud', talleres:'Taller de Reparaciones', electricidad:'Alertas de conexión', transporte_publico:'Transporte Público Extraurbano'
+            tecnicos:'Técnicos', seguimientotecnicos:'JORNADAS LABORAL Y BIOMETRIA', inventarios:'Inventarios', almacenes:'Almacenes', oficina:'Oficina', trabajoscampo:'Trabajos de Campo', instalaciones:'Instalaciones', instalaciones_fibra:'Instalaciones realizadas', reportesola:'Soportes', soportetecnico:'Soporte Técnico', vgt:'VGT / Posteaduras', centrooperativo:'Centro Operativo', mikrotik_monitor:'Monitoreo MikroTik', contabilidad:'Contabilidad', administracion:'Administración Integral', salud:'Gestión de Salud', talleres:'Taller de Reparaciones', electricidad:'Monitoreo', transporte_publico:'Transporte Público Extraurbano'
         };
         document.getElementById('page-title').innerText = titles[tabId] || 'Plataforma ERP';
         // Auditoría de navegación para TODOS los usuarios autenticados, sin importar su rol.
@@ -13109,6 +13485,39 @@ function actualizarVistaDashboardPorPermiso(){
     // CARGA DIRECTA DEL PERFIL CLIENTE — SOLO Servidor
     let _clienteFacturacionLoadSeq = 0;
     let _clientePagosLoadSeq = 0;
+async function cargarNotificacionesPwaDirecto_(){
+    if(!currentUser)return [];
+    const previo=Array.isArray(db.notificaciones)?db.notificaciones.slice():[];
+    try{
+        const isClient=String(currentUser.rol||'').trim().toLowerCase()==='cliente';
+        const cliente=isClient?await resolverClienteActualSupabase_():null;
+        const refs=[
+            currentUser.id_usuario,currentUser.codigo_cliente,currentUser.id_cliente,currentUser.documento_id,
+            currentUser.email,currentUser.correo,currentUser.username,
+            cliente?.id_cliente,cliente?.codigo_cliente,cliente?.documento_id,cliente?.correo,cliente?.email,cliente?.id_usuario
+        ];
+        if(String(currentUser.rol||'').trim().toLowerCase()==='master')refs.push('MASTER');
+        const unique=[...new Map(refs.filter(v=>v!==undefined&&v!==null&&String(v).trim()!=='').map(v=>[String(v).trim().toLowerCase(),String(v).trim()])).values()];
+        const consultas=unique.map(ref=>sbSelect('notificaciones',{limit:5000,filter:'id_usuario=eq.'+sbEnc(ref)}).catch(()=>[]));
+        const encontrados=new Map();
+        (await Promise.all(consultas)).forEach(rows=>(Array.isArray(rows)?rows:[]).forEach(n=>{const id=String(n?.id_notificacion||'').trim();if(id)encontrados.set(id,n);}));
+        const datos=[...encontrados.values()].filter(n=>notificacionEsEntrante_(n));
+        datos.sort((a,b)=>parseFechaAuditoria(b?.fecha||b?.fecha_hora)-parseFechaAuditoria(a?.fecha||a?.fecha_hora));
+        detectarNuevasNotificaciones_(datos);
+        db.notificaciones=datos;
+        guardarDBLocalSeguro_();
+        renderNotificaciones();
+        actualizarContadoresNotificaciones_(datos);
+        return datos;
+    }catch(e){
+        console.warn('Notificaciones PWA — Servidor:',e?.message||e);
+        db.notificaciones=previo.filter(n=>notificacionEsEntrante_(n));
+        renderNotificaciones();
+        actualizarContadoresNotificaciones_(db.notificaciones);
+        return db.notificaciones;
+    }
+}
+
 async function cargarNotificacionesClienteDirecto_(){
     if(!currentUser || String(currentUser.rol||'').trim().toLowerCase()!=='cliente')return [];
     limpiarEstadoClienteModulo_('notificaciones');
@@ -13859,7 +14268,7 @@ async function eliminarEmpresa(id) {
         sueldos:{label:'Sueldos y Salarios',icon:'fa-money-check-dollar'}, proyectos:{label:'Gestión de Proyectos',icon:'fa-diagram-project'}, disenored:{label:'Diseñador de Red',icon:'fa-diagram-project'}, programaciondiaria:{label:'Programación Diaria',icon:'fa-calendar-day'}, vehiculos:{label:'Vehículos',icon:'fa-car-side'}, recordatoriosmedicinas:{label:'Recordatorios de Medicinas',icon:'fa-pills'},
         tecnicos:{label:'Técnicos',icon:'fa-helmet-safety'}, seguimientotecnicos:{label:'JORNADAS LABORAL Y BIOMETRIA',icon:'fa-clipboard-user'}, inventarios:{label:'Inventarios',icon:'fa-boxes-stacked'}, almacenes:{label:'Almacenes',icon:'fa-warehouse'}, oficina:{label:'Oficina',icon:'fa-building-circle-check'},
         trabajoscampo:{label:'Trabajos de Campo',icon:'fa-person-digging'}, instalaciones:{label:'Instalaciones',icon:'fa-network-wired'}, soportetecnico:{label:'Soporte Técnico',icon:'fa-headset'}, vgt:{label:'VGT / Posteaduras',icon:'fa-road'},
-        centrooperativo:{label:'Centro Operativo y Consultas',icon:'fa-magnifying-glass-chart'}, contabilidad:{label:'Contabilidad',icon:'fa-calculator'}, administracion:{label:'Administración Integral',icon:'fa-briefcase'}, salud:{label:'Gestión de Salud',icon:'fa-notes-medical'}, talleres:{label:'Taller de Reparaciones',icon:'fa-screwdriver-wrench'}, transporte_publico:{label:'Transporte Público Extraurbano',icon:'fa-bus-simple'}, electricidad:{label:'Alertas de conexión',icon:'fa-bolt'}, desconexionprecintos:{label:'Desconexión de precintos',icon:'fa-link-slash'}, torneosdeportivos:{label:'Ligas y Torneos Deportivos',icon:'fa-trophy'},
+        centrooperativo:{label:'Centro Operativo y Consultas',icon:'fa-magnifying-glass-chart'}, contabilidad:{label:'Contabilidad',icon:'fa-calculator'}, administracion:{label:'Administración Integral',icon:'fa-briefcase'}, salud:{label:'Gestión de Salud',icon:'fa-notes-medical'}, talleres:{label:'Taller de Reparaciones',icon:'fa-screwdriver-wrench'}, transporte_publico:{label:'Transporte Público Extraurbano',icon:'fa-bus-simple'}, electricidad:{label:'Monitoreo',icon:'fa-gauge-high'}, desconexionprecintos:{label:'Desconexión de precintos',icon:'fa-link-slash'}, torneosdeportivos:{label:'Ligas y Torneos Deportivos',icon:'fa-trophy'},
         perfil:{label:'Mi Perfil y Seguridad',icon:'fa-user-circle'}
     };
     const PERM_ACTIONS_USUARIO=['leer','modificar','eliminar','todos'];
@@ -15680,6 +16089,8 @@ async function aceptarPagoConfirmado() {
     function notifFecha_(v){return String(v??'').trim()||'Sin fecha';}
     function notifIdentidadCliente_(){return obtenerClienteActualPortal()||resolverClienteActualSeguro_();}
     function notifDatosVisibles_(){
+        const isPwa=!!document.documentElement.classList.contains('lc-native-app');
+        if(isPwa)return (db.notificaciones||[]).filter(n=>notificacionEsEntrante_(n));
         const isClient=String(currentUser?.rol||'').trim().toLowerCase()==='cliente';
         if(isClient){const c=notifIdentidadCliente_();return (db.notificaciones||[]).filter(n=>notificacionPerteneceCliente_(n,c));}
         if(_notifClienteSeleccionado){
@@ -15695,12 +16106,31 @@ async function aceptarPagoConfirmado() {
         if(total)total.textContent=String(n.length);
         if(unread){unread.textContent=noLeidas+' sin leer';unread.classList.toggle('d-none',noLeidas===0);}
         if(top){top.textContent=String(noLeidas);top.classList.toggle('d-none',noLeidas===0);}
+        const pwaBadge=document.getElementById('lc-app-notif-count');
+        if(pwaBadge){
+            const pwaMode=!!document.documentElement.classList.contains('lc-native-app');
+            const propias=(Array.isArray(db?.notificaciones)?db.notificaciones:[]).filter(n=>pwaMode?notificacionEsEntrante_(n):(typeof notificacionVisibleParaUsuarioActual_==='function'&&notificacionVisibleParaUsuarioActual_(n)));
+            const pendientes=propias.filter(n=>String(n?.leido||'').trim().toUpperCase()!=='SI').length;
+            pwaBadge.textContent=pendientes>99?'99+':String(pendientes);
+            pwaBadge.hidden=pendientes===0;
+        }
     }
     function notifJsArg_(v){return JSON.stringify(String(v??'')).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
 function renderListaNotificacionesInline(rows){
     const body=document.getElementById('notif-lista-body'),empty=document.getElementById('notif-lista-vacio');
     if(!body)return;
     const datos=[...(Array.isArray(rows)?rows:[])].sort((a,b)=>parseFechaAuditoria(b?.fecha||b?.fecha_hora)-parseFechaAuditoria(a?.fecha||a?.fecha_hora));
+    const pwaMode=!!document.documentElement.classList.contains('lc-native-app');
+    if(pwaMode&&!body.dataset.pwaReadTapBound){
+        body.dataset.pwaReadTapBound='1';
+        body.addEventListener('click',ev=>{
+            if(ev.target.closest('button'))return;
+            const card=ev.target.closest('[data-pwa-notif-unread="1"][data-notif-id]');
+            if(!card)return;
+            const row=(db.notificaciones||[]).find(x=>String(x.id_notificacion||'')===String(card.dataset.notifId||''));
+            if(row&&String(row.leido||'').trim().toUpperCase()!=='SI')marcarNotificacionComoLeida(card.dataset.notifId);
+        });
+    }
     actualizarContadoresNotificaciones_(datos);
     if(!datos.length){body.innerHTML='';empty?.classList.remove('d-none');return;}
     empty?.classList.add('d-none');
@@ -15710,25 +16140,33 @@ function renderListaNotificacionesInline(rows){
         const tipo=notifEsc_(n.tipo||'Aviso'),titulo=notifEsc_(n.titulo||'Notificación'),mensaje=notifEsc_(n.mensaje||''),emisor=notifEsc_(n.emisor_id||'Sistema');
         const id=notifJsArg_(n.id_notificacion),sender=notifJsArg_(n.emisor_id||'MASTER'),subject=notifJsArg_(n.titulo||'Notificación');
         const estado=leida?'<span class="badge rounded-pill text-bg-success">Leída</span>':'<span class="badge rounded-pill text-bg-warning">Nueva</span>';
+        const isPwa=!!document.documentElement.classList.contains('lc-native-app');
         let acciones='';
-        if(!leida)acciones+=`<button type="button" class="btn btn-sm btn-outline-success" onclick="marcarNotificacionComoLeida(${id})"><i class="fa-solid fa-check"></i> Marcar leída</button>`;
-        if(isClient)acciones+=`<button type="button" class="btn btn-sm btn-outline-primary" onclick="prepararRespuesta(${sender},${subject})"><i class="fa-solid fa-reply"></i> Responder</button>`;
-        else acciones+=`<button type="button" class="btn btn-sm btn-outline-danger" onclick="eliminarNotificacion(${id})"><i class="fa-solid fa-trash"></i></button>`;
-        return `<article class="border rounded-4 p-3 mb-2 bg-body-tertiary shadow-sm"><div class="d-flex justify-content-between align-items-start gap-3 flex-wrap"><div class="flex-grow-1"><div class="d-flex align-items-center gap-2 flex-wrap"><div class="fw-bold">${titulo}</div>${estado}<span class="badge rounded-pill text-bg-light border">${tipo}</span></div><div class="small text-muted mt-1">${notifFecha_(n.fecha||n.fecha_hora)} · De: ${emisor}</div><div class="mt-2" style="white-space:pre-wrap;word-break:break-word">${mensaje}</div></div><div class="d-flex gap-1 flex-wrap justify-content-end">${acciones}</div></div></article>`;
+        if(!leida)acciones+=`<button type="button" class="btn btn-sm btn-outline-success" title="Marcar como leída" aria-label="Marcar como leída" onclick="event.stopPropagation();marcarNotificacionComoLeida(${id})"><i class="fa-solid fa-check"></i></button>`;
+        if(isClient||isPwa)acciones+=`<button type="button" class="btn btn-sm btn-outline-primary" title="Responder" aria-label="Responder" onclick="event.stopPropagation();prepararRespuesta(${sender},${subject})"><i class="fa-solid fa-reply"></i></button>`;
+        else if(!isPwa)acciones+=`<button type="button" class="btn btn-sm btn-outline-danger" title="Eliminar" aria-label="Eliminar" onclick="eliminarNotificacion(${id})"><i class="fa-solid fa-trash"></i></button>`;
+        const readTap=isPwa&&!leida?' data-pwa-notif-unread="1"':'';
+        const cardId=String(n.id_notificacion??'').replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+        return `<article class="border rounded-4 p-3 mb-2 bg-body-tertiary shadow-sm${isPwa?' lc-pwa-notif-card':''}" data-notif-id="${cardId}"${readTap}><div class="d-flex justify-content-between align-items-start gap-3 flex-wrap"><div class="flex-grow-1"><div class="d-flex align-items-center gap-2 flex-wrap"><div class="fw-bold">${titulo}</div>${estado}<span class="badge rounded-pill text-bg-light border">${tipo}</span></div><div class="small text-muted mt-1">${notifFecha_(n.fecha||n.fecha_hora)} · De: ${emisor}</div><div class="mt-2" style="white-space:pre-wrap;word-break:break-word">${mensaje}</div></div><div class="d-flex gap-1 flex-wrap justify-content-end">${acciones}</div></div></article>`;
     }).join('');
 }
 
     function renderNotificaciones(){
         const isClient=String(currentUser?.rol||'').trim().toLowerCase()==='cliente';
+        const isPwa=!!document.documentElement.classList.contains('lc-native-app');
         const adminSearch=document.getElementById('notif-buscador-admin');
         const subtitle=document.getElementById('notif-subtitulo');
         const panelTitle=document.getElementById('notif-panel-titulo');
         const panelSub=document.getElementById('notif-panel-subtitulo');
-        if(adminSearch)adminSearch.classList.toggle('d-none',isClient);
-        if(subtitle)subtitle.textContent=isClient?'Mensajes, avisos y actualizaciones dirigidos a tu cuenta.':'Busca un cliente para consultar sus notificaciones.';
-        if(panelTitle)panelTitle.textContent=isClient?'Tus notificaciones':(_notifClienteSeleccionado?'Notificaciones del cliente':'Notificaciones');
-        if(panelSub)panelSub.textContent=isClient?'Más recientes primero':(_notifClienteSeleccionado?'Resultados del cliente seleccionado':'Realiza una búsqueda para mostrar información.');
-        if(!isClient && !_notifClienteSeleccionado){actualizarContadoresNotificaciones_([]);renderListaNotificacionesInline([]);return;}
+        const sendButton=document.getElementById('btn-enviar-notif');
+        if(adminSearch)adminSearch.classList.toggle('d-none',isPwa||isClient);
+        if(sendButton)sendButton.classList.toggle('d-none',isPwa);
+        const pwaCompose=document.getElementById('btn-pwa-nueva-conversacion');
+        if(pwaCompose)pwaCompose.classList.toggle('d-none',!isPwa);
+        if(subtitle){subtitle.textContent=isPwa?'':(isClient?'Mensajes, avisos y actualizaciones dirigidos a tu cuenta.':'Busca un cliente para consultar sus notificaciones.');subtitle.classList.toggle('d-none',isPwa);}
+        if(panelTitle)panelTitle.textContent=isPwa?'Mensajes recibidos':(isClient?'Tus notificaciones':(_notifClienteSeleccionado?'Notificaciones del cliente':'Notificaciones'));
+        if(panelSub)panelSub.textContent='Más recientes primero';
+        if(!isPwa&&!isClient&&!_notifClienteSeleccionado){actualizarContadoresNotificaciones_([]);renderListaNotificacionesInline([]);return;}
         renderListaNotificacionesInline(notifDatosVisibles_());
     }
     function buscarNotificacionesCliente(){
@@ -15797,13 +16235,38 @@ async function marcarNotificacionComoLeida(id) {
         const selectContainer = selectCli ? selectCli.closest('.mb-3') : null;
         const btnSubmit = document.querySelector('#formNotif button[type="submit"]');
         const isClient = currentUser && String(currentUser.rol||'').trim().toLowerCase() === 'cliente';
-
-        if (isClient) {
+        const isPwa = !!document.documentElement.classList.contains('lc-native-app');
+        const searchGroup = document.getElementById('notif_cliente_busqueda')?.closest('.input-group');
+        const selectLabel = selectContainer?.querySelector('label');
+        if (isPwa) {
+            const norm = v => String(v ?? '').trim().toLowerCase();
+            const own = new Set([currentUser?.id_usuario,currentUser?.codigo_cliente,currentUser?.id_cliente,currentUser?.email,currentUser?.correo,currentUser?.username].filter(Boolean).map(norm));
+            const users = (Array.isArray(db.usuarios) ? db.usuarios : []).filter(u => {
+                const id = String(u?.id_usuario || u?.codigo_cliente || u?.username || '').trim();
+                return id && !own.has(norm(id));
+            });
+            const options = ['<option value="">Seleccione el usuario destinatario...</option>'];
+            users.forEach(u => {
+                const id = String(u.id_usuario || u.codigo_cliente || u.username || '').trim();
+                const name = String(u.nombre_completo || u.nombre || u.username || u.email || id).trim();
+                const role = String(u.rol || u.tipo_usuario || 'Usuario').trim();
+                options.push(`<option value="${escapeHtmlPago(id)}" data-role="${escapeHtmlPago(role)}">${escapeHtmlPago(name)} · ${escapeHtmlPago(role)}</option>`);
+            });
+            if (selectCli) selectCli.innerHTML = options.join('');
+            if (selectContainer) selectContainer.classList.remove('d-none');
+            if (searchGroup) searchGroup.classList.add('d-none');
+            if (selectLabel) selectLabel.textContent = 'Usuario destinatario';
+            if (btnSubmit) btnSubmit.innerHTML = '<i class="fa-solid fa-paper-plane me-1"></i> Enviar mensaje';
+            const title = document.getElementById('modalNotifTitle');
+            if (title) title.innerHTML = '<i class="fa-solid fa-comments text-primary me-2"></i>Nueva conversación';
+        } else if (isClient) {
+            const title = document.getElementById('modalNotifTitle'); if (title) title.innerHTML = '<i class="fa-solid fa-paper-plane text-primary me-2"></i>Enviar Notificación';
             if (selectCli) selectCli.innerHTML = '<option value="MASTER" selected>Administración / Soporte</option>';
             if (selectContainer) selectContainer.classList.add('d-none');
+            if (searchGroup) searchGroup.classList.remove('d-none');
             if (btnSubmit) btnSubmit.innerHTML = '<i class="fa-solid fa-paper-plane me-1"></i> Hablar con Administrador';
         } else {
-            // Si hay cliente seleccionado en el buscador, preseleccionarlo
+            const title = document.getElementById('modalNotifTitle'); if (title) title.innerHTML = '<i class="fa-solid fa-paper-plane text-primary me-2"></i>Enviar Notificación';
             if (selectCli) {
                 let optionsHtml = '<option value="TODOS">📢 -- Enviar a Todos los Clientes --</option>';
                 (db.clientes || []).forEach(c => {
@@ -15814,6 +16277,8 @@ async function marcarNotificacionComoLeida(id) {
             }
             const notifSearch=document.getElementById('notif_cliente_busqueda'); if(notifSearch)notifSearch.value=_notifClienteSeleccionado?.nombre||'';
             if (selectContainer) selectContainer.classList.remove('d-none');
+            if (searchGroup) searchGroup.classList.remove('d-none');
+            if (selectLabel) selectLabel.textContent = 'Cliente Destino';
             if (btnSubmit) btnSubmit.innerHTML = '<i class="fa-solid fa-paper-plane me-1"></i> Enviar Notificación';
         }
         if (modalNotif && modalNotif.show) window.cleanErpModalLayers?.(); modalNotif.show();
@@ -15825,24 +16290,33 @@ async function marcarNotificacionComoLeida(id) {
     function prepararRespuesta(destinatarioId, tituloOriginal) {
         abrirModalNuevaNotificacion();
         const selectCli = document.getElementById('notif_cliente');
-        if (selectCli) selectCli.value = destinatarioId;
+        if (selectCli) {
+            selectCli.value = destinatarioId;
+            if (selectCli.value !== String(destinatarioId) && document.documentElement.classList.contains('lc-native-app')) {
+                const u=(db.usuarios||[]).find(x=>[x.id_usuario,x.codigo_cliente,x.username,x.email,x.correo].some(v=>String(v||'')===String(destinatarioId)));
+                if(u){const o=document.createElement('option');o.value=String(destinatarioId);o.textContent=String(u.nombre_completo||u.username||destinatarioId);selectCli.appendChild(o);selectCli.value=String(destinatarioId);}
+            }
+        }
         const inputTitulo = document.getElementById('notif_titulo');
-        if (inputTitulo) inputTitulo.value = tituloOriginal.startsWith('Re:') ? tituloOriginal : `Re: ${tituloOriginal}`;
+        if (inputTitulo) inputTitulo.value = String(tituloOriginal||'').startsWith('Re:') ? tituloOriginal : `Re: ${tituloOriginal||'Notificación'}`;
     }
 
 async function guardarNotificacion(e) {
     e.preventDefault();
     if (!protegerAccionUsuario('notificaciones', document.getElementById('notif_id')?.value ? 'modificar' : 'agregar')) return;
     const isClient = currentUser && String(currentUser.rol||'').trim().toLowerCase() === 'cliente';
-    const clienteDestino = isClient ? 'MASTER' : document.getElementById('notif_cliente').value;
-    if (!clienteDestino) { showSystemNotification('Cliente requerido','Seleccione un cliente destino antes de enviar la notificación.','warning'); return; }
+    const isPwa = !!document.documentElement.classList.contains('lc-native-app');
+    const clienteDestino = isPwa ? String(document.getElementById('notif_cliente')?.value||'').trim() : (isClient ? 'MASTER' : document.getElementById('notif_cliente').value);
+    if (!clienteDestino) { showSystemNotification(isPwa?'Destinatario requerido':'Cliente requerido',isPwa?'Seleccione un usuario destinatario antes de enviar el mensaje.':'Seleccione un cliente destino antes de enviar la notificación.','warning'); return; }
     const titulo = document.getElementById('notif_titulo').value.trim();
     const mensaje = document.getElementById('notif_mensaje').value.trim();
     const fechaActual = formatearFechaHoraPortal(new Date());
-    const emisor = currentUser ? (currentUser.codigo_cliente || currentUser.id_usuario || 'CLIENTE') : 'ANONIMO';
-    const nuevasNotificaciones = (!isClient && clienteDestino === 'TODOS')
+    const emisor = currentUser ? (isPwa ? (currentUser.id_usuario || currentUser.codigo_cliente || 'USUARIO') : (currentUser.codigo_cliente || currentUser.id_usuario || 'CLIENTE')) : 'ANONIMO';
+    const usuarioDestino = isPwa ? (db.usuarios||[]).find(u=>String(u.id_usuario||u.codigo_cliente||u.username||'')===clienteDestino) : null;
+    const rolDestinoPwa = usuarioDestino ? String(usuarioDestino.rol||usuarioDestino.tipo_usuario||'Usuario') : 'Usuario';
+    const nuevasNotificaciones = (!isPwa && !isClient && clienteDestino === 'TODOS')
         ? (db.clientes || []).map((c,index)=>({id_notificacion:'NOT-'+Date.now()+'-'+index,id_usuario:c.codigo_cliente,emisor_id:emisor,rol_destino:'Cliente',tipo:'Manual Master',titulo,mensaje,fecha:fechaActual,leido:'NO'}))
-        : [{id_notificacion:'NOT-'+Date.now(),id_usuario:clienteDestino,emisor_id:emisor,rol_destino:isClient?'Master':'Cliente',tipo:isClient?'Mensaje Cliente':'Manual Master',titulo,mensaje,fecha:fechaActual,leido:'NO'}];
+        : [{id_notificacion:'NOT-'+Date.now(),id_usuario:clienteDestino,emisor_id:emisor,rol_destino:isPwa?rolDestinoPwa:(isClient?'Master':'Cliente'),tipo:isPwa?'Mensaje PWA':(isClient?'Mensaje Cliente':'Manual Master'),titulo,mensaje,fecha:fechaActual,leido:'NO'}];
     try {
         const resultados = await Promise.all(nuevasNotificaciones.map(n => ejecutarOperacionSupabase('addNotificacion', n, false, 35000, true)));
         const fallo = resultados.find(r => !r?.success);
@@ -15851,7 +16325,7 @@ async function guardarNotificacion(e) {
         nuevasNotificaciones.forEach(n => registrarAuditoria('CREATE','Notificacion',n.id_notificacion,'Creación de notificación: '+(n.titulo||'')+' — Destino: '+(n.id_usuario||''),'INFO'));
         modalNotif?.hide();
         renderNotificaciones(); renderAuditoria();
-        const msg = isClient ? 'La respuesta fue enviada correctamente al Administrador.' : `La notificación fue enviada correctamente a ${nuevasNotificaciones.length} destinatario(s).`;
+        const msg = isPwa ? 'El mensaje fue enviado correctamente al usuario seleccionado.' : (isClient ? 'La respuesta fue enviada correctamente al Administrador.' : `La notificación fue enviada correctamente a ${nuevasNotificaciones.length} destinatario(s).`);
         showSystemNotification('Notificación enviada',msg,'success');
     } catch(err) {
         showSystemNotification('No se pudo enviar',err.message||'servidor no confirmó el envío.','danger');
@@ -21980,6 +22454,55 @@ html[data-bs-theme="dark"] #sec-instalaciones_fibra .mi-stat-pill,body.dark-mode
  .lc-app-statuses>div{flex:1}
 }
 </style>
+<style id="lc-alerts-energy-flow-polish">
+html.lc-native-app #sec-electricidad .lc-mobile-alert-toolbar{display:flex;justify-content:flex-end;align-items:center;min-height:44px;margin:0 10px 8px;padding:3px 4px 3px 0;box-sizing:border-box;overflow:visible}
+html.lc-native-app #sec-electricidad .lc-mobile-alert-add{display:grid!important;place-items:center!important;justify-content:center!important;align-content:center!important;width:38px;height:38px;min-width:38px;min-height:38px!important;padding:0!important;margin-left:auto;border:0;border-radius:11px;background:linear-gradient(135deg,#2563eb,#7c3aed);color:#fff;box-shadow:0 4px 12px #2563eb38;font-size:17px;line-height:1}
+html.lc-native-app #sec-electricidad .lc-mobile-alert-add i{display:block;margin:0!important;padding:0!important;line-height:1}
+html.lc-native-app #sec-electricidad .lc-mobile-alert-actions{gap:5px;margin-top:8px;padding-top:7px}
+html.lc-native-app #sec-electricidad .lc-mobile-alert-actions button{width:28px!important;height:27px!important;min-height:27px!important;padding:2px!important;border-radius:7px!important;font-size:11px!important}
+html.lc-native-app #sec-electricidad .lc-alert-ip-wrap{display:inline-flex;align-items:center;gap:5px;margin-left:7px;white-space:nowrap}
+html.lc-native-app #sec-electricidad .lc-alert-ip{font-size:10px;font-weight:650;font-variant-numeric:tabular-nums}
+html.lc-native-app #sec-electricidad .lc-alert-ip-toggle{display:inline-grid;place-items:center;width:22px;height:22px;padding:0;border:1px solid var(--bs-border-color);border-radius:7px;background:var(--bs-tertiary-bg);color:var(--bs-secondary-color);font-size:10px}
+html.lc-native-app #sec-electricidad .lc-mobile-battery-top>span{font-size:9px;letter-spacing:.035em}
+html.lc-native-app #sec-electricidad .lc-mobile-alert-data strong.charged{color:#16a34a}
+html.lc-native-app #sec-electricidad .lc-energy-flow{margin-top:10px;padding:9px 7px 7px;border:1px solid var(--bs-border-color);border-radius:11px;background:linear-gradient(135deg,rgba(37,99,235,.055),rgba(16,185,129,.055));overflow:hidden}
+html.lc-native-app #sec-electricidad .lc-energy-flow-route{display:flex;align-items:center;justify-content:space-between;gap:3px}
+html.lc-native-app #sec-electricidad .lc-energy-flow-node{display:grid;justify-items:center;gap:3px;min-width:34px;color:var(--bs-secondary-color)}
+html.lc-native-app #sec-electricidad .lc-energy-flow-node>i{display:grid;place-items:center;width:27px;height:27px;border-radius:9px;background:var(--bs-tertiary-bg);font-size:12px}
+html.lc-native-app #sec-electricidad .lc-energy-flow-node small{font-size:7px;font-weight:800;letter-spacing:.025em}
+html.lc-native-app #sec-electricidad .lc-energy-flow-line{position:relative;display:block;flex:1;min-width:9px;height:3px;border-radius:8px;background:var(--bs-border-color);overflow:hidden}
+html.lc-native-app #sec-electricidad .lc-energy-flow-line i{position:absolute;inset:0 auto 0 -55%;width:55%;border-radius:8px;background:linear-gradient(90deg,transparent,#22c55e,#38bdf8);animation:lcEnergyForward 1.25s linear infinite}
+html.lc-native-app #sec-electricity .lc-energy-flow-line.second i{animation-delay:.3s}
+html.lc-native-app #sec-electricidad .lc-energy-flow-branch{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:0;margin:2px 0 0 50%;width:max-content;min-height:25px;transform:translateX(-50%)}
+html.lc-native-app #sec-electricidad .lc-energy-flow-branch-line{position:relative;width:3px;height:19px;border-radius:8px;background:var(--bs-border-color);overflow:hidden}
+html.lc-native-app #sec-electricidad .lc-energy-flow-branch-line i{position:absolute;left:0;top:-55%;width:100%;height:55%;background:linear-gradient(180deg,transparent,#22c55e,#38bdf8);animation:lcEnergyBranch 1.1s linear infinite}
+html.lc-native-app #sec-electricidad .lc-energy-flow-branch-line.full{background:#22c55e}
+html.lc-native-app #sec-electricidad .lc-energy-flow-branch-line.full i{display:none}
+html.lc-native-app #sec-electricidad .lc-energy-flow-caption{margin-top:6px;text-align:center;font-size:8px;font-weight:800;letter-spacing:.025em;color:var(--bs-secondary-color)}
+html.lc-native-app #sec-electricidad .lc-energy-flow.charge .lc-energy-flow-node.inverter>i,html.lc-native-app #sec-electricidad .lc-energy-flow.charge .lc-energy-flow-node.battery>i{color:#16a34a;background:rgba(34,197,94,.12)}
+html.lc-native-app #sec-electricidad .lc-energy-flow.charge .lc-energy-flow-line i{animation:lcEnergyForward 1.05s linear infinite}
+html.lc-native-app #sec-electricidad .lc-energy-flow.bypass .lc-energy-flow-node.house>i,html.lc-native-app #sec-electricidad .lc-energy-flow.bypass .lc-energy-flow-node.inverter>i{color:#2563eb;background:rgba(37,99,235,.12)}
+html.lc-native-app #sec-electricidad .lc-energy-flow.bypass .lc-energy-flow-line i{animation:lcEnergyForward 1.8s linear infinite;background:linear-gradient(90deg,transparent,#60a5fa,#2563eb)}
+html.lc-native-app #sec-electricidad .lc-energy-flow.discharge .lc-energy-flow-node.battery>i,html.lc-native-app #sec-electricidad .lc-energy-flow.discharge .lc-energy-flow-node.house>i{color:#d97706;background:rgba(245,158,11,.13)}
+html.lc-native-app #sec-electricidad .lc-energy-flow.discharge .lc-energy-flow-line i{animation:lcEnergyReverse 1.05s linear infinite;background:linear-gradient(90deg,transparent,#f59e0b,#ef4444)}
+html.lc-native-app #sec-electricidad .lc-energy-flow.unknown .lc-energy-flow-line i{animation:none;display:none}
+@keyframes lcEnergyForward{from{left:-55%}to{left:100%}}
+@keyframes lcEnergyReverse{from{left:100%}to{left:-55%}}
+@keyframes lcEnergyBranch{from{top:-55%}to{top:100%}}
+@media(prefers-reduced-motion:reduce){html.lc-native-app #sec-electricidad .lc-energy-flow-line i{animation:none!important}}
+
+html.lc-native-app #sec-electricidad .lc-energy-flow-solar{display:flex;align-items:flex-start;gap:6px;width:100%;margin:2px 0 0 1px;min-height:39px;position:relative;padding-right:2px;box-sizing:border-box}
+html.lc-native-app #sec-electricidad .lc-energy-flow-node.solar{flex:0 0 auto}
+html.lc-native-app #sec-electricidad .lc-energy-flow-node.solar>i{color:#ca8a04;background:rgba(250,204,21,.16)}
+html.lc-native-app #sec-electricidad .lc-energy-flow-solar{position:relative;min-height:48px;align-items:flex-end}
+html.lc-native-app #sec-electricidad .lc-energy-flow-solar-elbow{position:absolute;left:72px;right:calc(50% + 8px);top:-1px;height:48px;display:block;overflow:visible;pointer-events:none}
+html.lc-native-app #sec-electricidad .lc-energy-flow-solar-elbow:before{content:"";position:absolute;left:0;top:0;width:100%;height:100%;background:linear-gradient(to right,transparent 0 0) no-repeat}
+html.lc-native-app #sec-electricidad .lc-energy-flow-solar-elbow i{position:absolute;left:0;top:0;width:100%;height:100%;border-left:2px solid rgba(234,179,8,.82);border-top:2px solid rgba(234,179,8,.82);border-top-left-radius:10px}
+html.lc-native-app #sec-electricidad .lc-energy-flow-solar-elbow i:after{content:"";position:absolute;left:-4px;top:-5px;width:8px;height:8px;border-radius:50%;background:#facc15;box-shadow:0 0 8px #facc15;animation:lcSolarElbow 1.35s linear infinite}
+@keyframes lcSolarElbow{0%{transform:translate(0,42px);opacity:0}35%{transform:translate(0,0);opacity:1}100%{transform:translate(calc(100% - 4px),0);opacity:0}}
+@media(prefers-reduced-motion:reduce){html.lc-native-app #sec-electricidad .lc-energy-flow-solar-elbow i{animation:none!important}}
+@media(max-width:390px){html.lc-native-app #sec-electricidad .lc-energy-flow-solar{width:100%;gap:4px}}
+</style>
 </head><body>'+body+'<script>window.onload=()=>setTimeout(()=>window.print(),250);<\/script>\n</body></html>');w.document.close();};};   })(); </script>
 <style id="menu-y-formularios-visual-final-v4">#sidebar .menu-group-toggle, #sidebar .menu-group-items .nav-link, #sidebar .ops-menu-category-title{font-size:.72rem!important;}
 #sidebar .menu-group-toggle{font-weight:850;}
@@ -22605,7 +23128,7 @@ function render(){refreshCatalogSelects();const active=nodes.filter(n=>n.monitor
    }return html;
  };
  const rows=nodes.filter(n=>(!f||stateOf(n)===f)&&matchesSearch(n,[n.nombre_nodo,n.ip_monitoreada,n.municipio,n.ubicacion,n.tipo_equipo,n.router_origen]));
- $('elec-nodes-body').innerHTML=groupRows(rows,stateOf,n=>durationMs(n.inicio_estado_actual||n.inicio_sin_respuesta||n.ultima_transicion||n.fecha_registro),n=>{const st=stateOf(n),label=st==='up'?'UP · Con conexión':st==='down'?'DOWN · Sin conexión':'Sin datos';const start=n.inicio_estado_actual||n.inicio_sin_respuesta||n.ultima_transicion||n.fecha_registro||'';const last=n.ultima_transicion||n.ultima_alerta||n.actualizado_en;return '<tr class="elec-node-data-row"><td><strong>'+esc(n.nombre_nodo||'Sin nombre')+'</strong><div class="small text-muted">'+esc(n.codigo_nodo||n.id_nodo_electricidad||'')+' · '+esc(n.tipo_equipo||'')+'</div></td><td>'+esc(n.ip_monitoreada||'—')+'</td><td>'+esc(n.router_origen||'MikroTik')+'</td><td>'+esc([n.municipio,n.ubicacion].filter(Boolean).join(' · ')||'—')+'</td><td><span class="elec-status '+st+'">'+label+'</span></td><td>'+dateFmt(start)+'</td><td><strong>'+(st==='up'||st==='down'?duration(start):'—')+'</strong></td><td>'+dateFmt(last)+'</td><td>'+batterySummaryHtml(n)+'</td><td><div class="elec-action-group"><button type="button" class="btn btn-sm btn-outline-secondary" title="Ver script" aria-label="Ver script" onclick="elecViewScriptIndex('+nodes.indexOf(n)+')"><i class="fa-regular fa-eye"></i></button><button type="button" class="btn btn-sm btn-outline-info" title="Historial UP/DOWN de este nodo" aria-label="Historial de este nodo" onclick="elecNodeHistoryIndex('+nodes.indexOf(n)+')"><i class="fa-solid fa-clock-rotate-left"></i></button><button type="button" class="btn btn-sm btn-outline-success" title="Reporte de nodos UP" aria-label="Reporte de nodos UP" onclick="openShortReport(\'up\','+nodes.indexOf(n)+')"><i class="fa-solid fa-signal" aria-hidden="true"></i></button><button type="button" class="btn btn-sm btn-outline-danger" title="Reporte de nodos DOWN" aria-label="Reporte de nodos DOWN" onclick="openShortReport(\'down\','+nodes.indexOf(n)+')"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i></button><button type="button" class="btn btn-sm btn-outline-warning" title="Editar nodo" aria-label="Editar nodo" onclick="elecEditNodeIndex('+nodes.indexOf(n)+')"><i class="fa-solid fa-pen"></i></button><button type="button" class="btn btn-sm btn-outline-danger" title="Eliminar nodo" aria-label="Eliminar nodo" onclick="elecDeleteNodeIndex('+nodes.indexOf(n)+')"><i class="fa-solid fa-trash"></i></button></div></td></tr>';},10);
+ $('elec-nodes-body').innerHTML=groupRows(rows,stateOf,n=>durationMs(n.inicio_estado_actual||n.inicio_sin_respuesta||n.ultima_transicion||n.fecha_registro),n=>{const st=stateOf(n),label=st==='up'?'UP · Con conexión':st==='down'?'DOWN · Sin conexión':'Sin datos';const start=n.inicio_estado_actual||n.inicio_sin_respuesta||n.ultima_transicion||n.fecha_registro||'';const last=n.ultima_transicion||n.ultima_alerta||n.actualizado_en;return '<tr class="elec-node-data-row" data-inverter-model="'+esc(n.inversor_modelo||'')+'" data-battery-type="'+esc(n.bateria_tipo||'')+'" data-battery-model="'+esc(n.bateria_modelo||'')+'"><td><strong>'+esc(n.nombre_nodo||'Sin nombre')+'</strong><div class="small text-muted">'+esc(n.codigo_nodo||n.id_nodo_electricidad||'')+' · '+esc(n.tipo_equipo||'')+'</div></td><td>'+esc(n.ip_monitoreada||'—')+'</td><td>'+esc(n.router_origen||'MikroTik')+'</td><td>'+esc([n.municipio,n.ubicacion].filter(Boolean).join(' · ')||'—')+'</td><td><span class="elec-status '+st+'">'+label+'</span></td><td>'+dateFmt(start)+'</td><td><strong>'+(st==='up'||st==='down'?duration(start):'—')+'</strong></td><td>'+dateFmt(last)+'</td><td>'+batterySummaryHtml(n)+'</td><td><div class="elec-action-group"><button type="button" class="btn btn-sm btn-outline-secondary" title="Ver script" aria-label="Ver script" onclick="elecViewScriptIndex('+nodes.indexOf(n)+')"><i class="fa-regular fa-eye"></i></button><button type="button" class="btn btn-sm btn-outline-info" title="Historial UP/DOWN de este nodo" aria-label="Historial de este nodo" onclick="elecNodeHistoryIndex('+nodes.indexOf(n)+')"><i class="fa-solid fa-clock-rotate-left"></i></button><button type="button" class="btn btn-sm btn-outline-success" title="Reporte de nodos UP" aria-label="Reporte de nodos UP" onclick="openShortReport(\'up\','+nodes.indexOf(n)+')"><i class="fa-solid fa-signal" aria-hidden="true"></i></button><button type="button" class="btn btn-sm btn-outline-danger" title="Reporte de nodos DOWN" aria-label="Reporte de nodos DOWN" onclick="openShortReport(\'down\','+nodes.indexOf(n)+')"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i></button><button type="button" class="btn btn-sm btn-outline-warning" title="Editar nodo" aria-label="Editar nodo" onclick="elecEditNodeIndex('+nodes.indexOf(n)+')"><i class="fa-solid fa-pen"></i></button><button type="button" class="btn btn-sm btn-outline-danger" title="Eliminar nodo" aria-label="Eliminar nodo" onclick="elecDeleteNodeIndex('+nodes.indexOf(n)+')"><i class="fa-solid fa-trash"></i></button></div></td></tr>';},10);
  const nodeViewport=$('elec-nodes-body')?.closest('.elec-nodes-scroll');if(nodeViewport){const table=nodeViewport.querySelector('table'),head=table?.tHead,body=table?.tBodies?.[0],dataRows=body?[...body.querySelectorAll('tr.elec-node-data-row')]:[];if(dataRows.length>5){let height=head?.getBoundingClientRect().height||0,count=0;for(const row of [...(body?.rows||[])]){height+=row.getBoundingClientRect().height;if(row.classList.contains('elec-node-data-row'))count++;if(count===5)break;}nodeViewport.style.maxHeight=Math.ceil(height+2)+'px';nodeViewport.style.overflowY='auto';}else{nodeViewport.style.maxHeight='none';nodeViewport.style.overflowY='visible';}}
  const periodState=p=>norm(p.estado_evento).includes('down')||norm(p.estado_evento).includes('sin respuesta')||norm(p.estado_evento).includes('sin conexion')?'down':'up';
  const visiblePeriods=periods.filter(p=>(!f||periodState(p)===f)&&matchesSearch(p,[p.nombre_nodo,p.ip_monitoreada,p.router_origen,p.estado_evento,p.id_nodo_electricidad]));
@@ -22658,18 +23181,20 @@ closeModal();msg('Valor agregado a la lista desplegable.');
 function modal(content){const root=$('elec-modal-root');if(!root)return;root.innerHTML='<div class="elec-modal-backdrop" role="presentation"><div class="elec-modal" role="dialog" aria-modal="true">'+content+'</div></div>';root.querySelector('.elec-modal-backdrop')?.addEventListener('click',e=>{if(e.target.classList.contains('elec-modal-backdrop'))closeModal();});}
 function closeModal(){const root=$('elec-modal-root');if(root){root.innerHTML='';root.style.zIndex='';}if(catalogFocusTrapModal&&catalogFocusTrapModal._focustrap){catalogFocusTrapModal._focustrap.activate();catalogFocusTrapModal=null;}}
 function scriptFor(n){
- const q=v=>String(v??'').replace(/\\/g,'\\\\').replace(/"/g,'\\"');
+ const rosEscape=v=>String(v??'').replace(/\\/g,'\\\\').replace(/"/g,'\\"');
  const apiUrl='https://paslwsarwcqgrzvantjb.supabase.co/functions/v1/netwatch-electricidad';
- const host=q(n.ip_monitoreada);
- const payload=status=>'{\\"secret\\":\\"'+q(NETWATCH_SECRET)+'\\",\\"ip\\":\\"'+host+'\\",\\"bot_id\\":\\"'+q(n.id_bot_telegram||'')+'\\",\\"host\\":\\"'+host+'\\",\\"estado\\":\\"'+status+'\\",\\"router\\":\\"'+q(n.router_origen||'MikroTik')+'\\",\\"nombre_nodo\\":\\"'+q(n.nombre_nodo||'')+'\\",\\"municipio\\":\\"'+q(n.municipio||'')+'\\",\\"ubicacion\\":\\"'+q(n.ubicacion||'')+'\\",\\"tipo_equipo\\":\\"'+q(n.tipo_equipo||'Nodo de red')+'\\"}';
- const block=status=>{
-  const isDown=status==='down';
-  const stillCurrent=isDown?'($nodePing = 0)':'($nodePing > 0)';
-  const success='LC Netwatch '+status.toUpperCase()+': notificacion enviada';
-  const failure='LC Netwatch '+status.toUpperCase()+': esperando envio HTTPS';
-  return ':local internetReady false; :while ($internetReady = false) do={ :local pingA [/ping 1.1.1.1 count=1]; :local pingB [/ping 8.8.8.8 count=1]; :if (($pingA > 0) || ($pingB > 0)) do={ :set internetReady true } else={ :delay 10s } }; :local nodePing [/ping "'+host+'" count=1]; :if '+stillCurrent+' do={ :local payload "'+payload(status)+'"; :local sent false; :while ($sent = false) do={ :do={ /tool fetch url="'+apiUrl+'" http-method=post http-header-field="Content-Type: application/json" http-data=$payload output=none; :set sent true; :log warning "'+success+'" } on-error={ :log warning "'+failure+'"; :delay 10s } } } else={ :log info "LC Netwatch '+status.toUpperCase()+': evento obsoleto, se omite la notificacion" }';
+ const host=String(n.ip_monitoreada??'').trim();
+ const payload=status=>{
+  const data={secret:NETWATCH_SECRET,ip:host,bot_id:n.id_bot_telegram||'',host,estado:status,router:n.router_origen||'MikroTik',nombre_nodo:n.nombre_nodo||'',municipio:n.municipio||'',ubicacion:n.ubicacion||'',tipo_equipo:n.tipo_equipo||'Nodo de red'};
+  return rosEscape(JSON.stringify(data));
  };
- return '/tool netwatch add host="'+host+'" type=simple comment="Electricidad - '+q(n.nombre_nodo||'Nodo')+'" down-script={'+block('down')+'} up-script={'+block('up')+'}';
+ const block=status=>{
+  const upper=status.toUpperCase();
+  const success='LC Netwatch '+upper+': notificacion enviada';
+  const failure='LC Netwatch '+upper+': Internet disponible, HTTPS fallo; se reintentara en 10 segundos';
+  return ':local payload "'+payload(status)+'"; :local enviado false; :while ($enviado = false) do={ :local pingA 0; :local pingB 0; :do { :set pingA [/ping address=1.1.1.1 count=2 interval=1s] } on-error={ :set pingA 0 }; :do { :set pingB [/ping address=8.8.8.8 count=2 interval=1s] } on-error={ :set pingB 0 }; :if (($pingA > 0) || ($pingB > 0)) do={ :do { /tool fetch url="'+apiUrl+'" http-method=post http-header-field="Content-Type: application/json" http-data=$payload output=none; :set enviado true; :log warning "'+success+'" } on-error={ :log warning "'+failure+'"; :delay 10s } } else={ :delay 10s } };';
+ };
+ return '/tool netwatch add host="'+rosEscape(host)+'" type=simple comment="Electricidad - '+rosEscape(n.nombre_nodo||'Nodo')+'" down-script={'+block('down')+'} up-script={'+block('up')+'}';
 }
 function removeScriptFor(n){const q=v=>String(v??'').replace(/\\/g,'\\\\').replace(/"/g,'\\"');return '/tool netwatch remove [find where host="'+q(n.ip_monitoreada)+'" and comment="Electricidad - '+q(n.nombre_nodo||'Nodo')+'"]';}
 const nodeIdAt=i=>nodes[Number(i)]?.id_nodo_electricidad;window.elecViewScriptIndex=i=>window.elecViewScript(nodeIdAt(i));window.elecCopyScriptIndex=i=>window.elecCopyScript(nodeIdAt(i));window.elecNodeHistoryIndex=i=>window.elecNodeHistory(nodeIdAt(i));window.elecEditNodeIndex=i=>window.elecEditNode(nodeIdAt(i));window.elecDeleteNodeIndex=i=>window.elecDeleteNode(nodeIdAt(i));
@@ -24905,14 +25430,35 @@ html[data-bs-theme="dark"] #sec-mikrotik_monitor .mm-btn-ghost,body.dark-mode #s
  function ensureZoneModal(){let el=$('mi-add-zone-modal');if(el)return el;const wrap=document.createElement('div');wrap.innerHTML='<div class="modal fade" id="mi-add-zone-modal" tabindex="-1" aria-hidden="true"><div class="modal-dialog modal-dialog-centered modal-sm"><div class="modal-content mi-plan-catalog-modal"><div class="modal-header"><div><div class="small text-muted fw-bold">INSTALACIONES</div><h6 class="modal-title mb-0">Agregar zona</h6></div><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button></div><div class="modal-body"><label for="mi-new-zone" class="form-label">Nombre de la zona</label><input id="mi-new-zone" class="form-control" maxlength="100" placeholder="Ej. LA FRÍA" autocomplete="off"><div class="form-text">La zona quedará disponible para futuros registros.</div><div id="mi-new-zone-error" class="small text-danger mt-2" role="alert"></div></div><div class="modal-footer"><button type="button" class="btn btn-light" data-bs-dismiss="modal">Cancelar</button><button type="button" class="btn btn-primary" id="mi-save-zone"><i class="fa-solid fa-check me-1"></i>Guardar zona</button></div></div></div></div>';el=wrap.firstElementChild;document.body.appendChild(el);$('mi-save-zone').addEventListener('click',saveNewZone);el.addEventListener('shown.bs.modal',()=>$('mi-new-zone')?.focus());$('mi-new-zone').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();saveNewZone();}});return el;}
  async function saveNewZone(){const input=$('mi-new-zone'),error=$('mi-new-zone-error'),button=$('mi-save-zone'),name=String(input?.value||'').trim().replace(/\s+/g,' ').toLocaleUpperCase('es-VE');if(!name){error.textContent='Escriba el nombre de la zona.';input?.focus();return;}if(installZones.some(z=>z.toLocaleLowerCase('es-VE')===name.toLocaleLowerCase('es-VE'))){error.textContent='Esa zona ya está registrada.';return;}button.disabled=true;error.textContent='';try{const d=await api({action:'install_zone_add',...listCompanyPayload(),nombre:name});const saved=String(d?.zona?.nombre||name).trim().toLocaleUpperCase('es-VE');if(!saved)throw new Error('El servidor no confirmó el registro de la zona.');if(!installZones.some(z=>z.toLocaleLowerCase('es-VE')===saved.toLocaleLowerCase('es-VE')))installZones.push(saved);installZones.sort((a,b)=>{const ia=DEFAULT_INSTALL_ZONES.indexOf(a),ib=DEFAULT_INSTALL_ZONES.indexOf(b);return ia>=0||ib>=0?(ia<0?1:ib<0?-1:ia-ib):a.localeCompare(b,'es')});persistZones();renderZoneOptions(saved);window.bootstrap?.Modal?.getOrCreateInstance(ensureZoneModal()).hide();}catch(e){error.textContent=e?.message||'No se pudo guardar la zona en el servidor.';}finally{button.disabled=false;}}
  async function loadZonesFromServer(){const d=await api({action:'install_zones_list',...listCompanyPayload()});const remote=Array.isArray(d.zonas)?d.zonas.map(z=>String(z?.nombre||'').trim().toLocaleUpperCase('es-VE')).filter(Boolean):[];installZones=[...new Set([...DEFAULT_INSTALL_ZONES,...installZones,...remote])].sort((a,b)=>{const ia=DEFAULT_INSTALL_ZONES.indexOf(a),ib=DEFAULT_INSTALL_ZONES.indexOf(b);return ia>=0||ib>=0?(ia<0?1:ib<0?-1:ia-ib):a.localeCompare(b,'es')});persistZones();renderZoneOptions($('mi-zona')?.value||'');}
- window.miAddZone=function(){const m=ensureZoneModal();$('mi-new-zone').value='';$('mi-new-zone-error').textContent='';window.bootstrap?.Modal?.getOrCreateInstance(m).show()};
+ function miShowNestedCatalogModal(modalEl,focusSelector){
+  const parent=document.getElementById('mi-form-modal');
+  const parentInstance=parent&&window.bootstrap?.Modal?.getInstance(parent);
+  if(parentInstance?._focustrap){parentInstance._focustrap.deactivate();modalEl._miParentFocusTrap=parentInstance._focustrap;}
+  modalEl.style.zIndex='2147483000';
+  modalEl.addEventListener('shown.bs.modal',function onShown(){
+   modalEl.removeEventListener('shown.bs.modal',onShown);
+   modalEl.style.zIndex='2147483000';
+   const input=focusSelector?document.querySelector(focusSelector):null;
+   if(input){input.disabled=false;input.readOnly=false;input.focus();}
+  });
+  modalEl.addEventListener('hidden.bs.modal',function onHidden(){
+   if(modalEl._miParentFocusTrap){modalEl._miParentFocusTrap.activate();modalEl._miParentFocusTrap=null;}
+   modalEl.style.zIndex='';
+  },{once:true});
+  // Sin segundo backdrop: el formulario queda detrás y el catálogo siempre al frente.
+  window.bootstrap?.Modal?.getOrCreateInstance(modalEl,{backdrop:false,keyboard:true,focus:true}).show();
+ }
+ window.miAddZone=function(){
+  const m=ensureZoneModal();$('mi-new-zone').value='';$('mi-new-zone-error').textContent='';
+  miShowNestedCatalogModal(m,'#mi-new-zone');
+ };
  readStoredZones();
  const DEFAULT_SERVICE_PLAN='PLAN 410/410 MBPS';
  async function loadServicePlanCatalog(){const d=await api({action:'service_plan_list'});servicePlanCatalog=Array.isArray(d.planes)?d.planes:[];if(!servicePlanCatalog.some(p=>String(p.nombre||'').toUpperCase()===DEFAULT_SERVICE_PLAN)){const added=await api({action:'service_plan_add',nombre:DEFAULT_SERVICE_PLAN});if(added?.plan)servicePlanCatalog.push(added.plan);}servicePlanCatalog.sort((a,b)=>String(a.nombre).localeCompare(String(b.nombre),'es'));}
  function renderServicePlans(){const host=$('mi-service-plans');if(!host)return;if(!servicePlans.length)servicePlans=[DEFAULT_SERVICE_PLAN];const opts=servicePlanCatalog.map(p=>`<option value="${esc(p.nombre)}">${esc(p.nombre)}</option>`).join('');host.innerHTML=servicePlans.map((p,i)=>`<div class="mi-service-plan-row"><select class="form-select" data-service-plan="${i}" aria-label="Plan contratado ${i+1}"><option value="">Seleccione un plan</option>${opts}</select>${servicePlans.length>1?`<button type="button" class="mi-btn mi-btn-danger mi-service-remove-plan" title="Eliminar plan" aria-label="Eliminar plan" onclick="miRemoveServicePlan(${i})"><i class="fa-solid fa-trash"></i></button>`:''}</div>`).join('');host.querySelectorAll('[data-service-plan]').forEach(el=>{const i=Number(el.dataset.servicePlan);el.value=servicePlans[i]||'';el.addEventListener('change',()=>{servicePlans[i]=el.value;});});}
  function ensureServicePlanModal(){let modalEl=$('mi-add-service-plan-modal');if(modalEl)return modalEl;const wrap=document.createElement('div');wrap.innerHTML=`<div class="modal fade" id="mi-add-service-plan-modal" tabindex="-1" aria-hidden="true"><div class="modal-dialog modal-dialog-centered modal-sm"><div class="modal-content mi-plan-catalog-modal"><div class="modal-header"><div><div class="small text-muted fw-bold">SERVICIO CONTRATADO</div><h6 class="modal-title mb-0">Agregar plan</h6></div><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button></div><div class="modal-body"><label for="mi-new-service-plan" class="form-label">Nombre del plan</label><input id="mi-new-service-plan" class="form-control" maxlength="120" placeholder="Ej. PLAN 600/600 MBPS" autocomplete="off"><div class="form-text">El plan quedará disponible para futuras instalaciones.</div><div id="mi-new-service-plan-error" class="small text-danger mt-2" role="alert"></div></div><div class="modal-footer"><button type="button" class="btn btn-light" data-bs-dismiss="modal">Cancelar</button><button type="button" class="btn btn-primary" id="mi-save-service-plan"><i class="fa-solid fa-check me-1"></i>Guardar plan</button></div></div></div></div>`;modalEl=wrap.firstElementChild;document.body.appendChild(modalEl);$('mi-save-service-plan').addEventListener('click',saveNewServicePlan);modalEl.addEventListener('shown.bs.modal',()=>$('mi-new-service-plan')?.focus());$('mi-new-service-plan').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();saveNewServicePlan();}});return modalEl;}
  async function saveNewServicePlan(){const input=$('mi-new-service-plan'),error=$('mi-new-service-plan-error'),button=$('mi-save-service-plan'),name=String(input?.value||'').trim().replace(/\s+/g,' ');if(!name){error.textContent='Escriba el nombre del plan.';input?.focus();return;}button.disabled=true;error.textContent='';try{const d=await api({action:'service_plan_add',nombre:name});const plan=d.plan;if(!plan?.nombre)throw new Error('El servidor no confirmó el plan.');if(!servicePlanCatalog.some(p=>String(p.nombre).toLowerCase()===plan.nombre.toLowerCase()))servicePlanCatalog.push(plan);servicePlanCatalog.sort((a,b)=>String(a.nombre).localeCompare(String(b.nombre),'es'));servicePlans.push(plan.nombre);renderServicePlans();bootstrap.Modal.getOrCreateInstance(ensureServicePlanModal()).hide();if(d.already_exists&&typeof toast==='function')toast('Plan disponible','Ese plan ya existía y se agregó a la selección.');}catch(e){error.textContent=e.message||'No se pudo guardar el plan.';}finally{button.disabled=false;}}
- window.miAddServicePlan=function(){const m=ensureServicePlanModal();$('mi-new-service-plan').value='';$('mi-new-service-plan-error').textContent='';bootstrap.Modal.getOrCreateInstance(m).show()};
+ window.miAddServicePlan=function(){const m=ensureServicePlanModal();$('mi-new-service-plan').value='';$('mi-new-service-plan-error').textContent='';miShowNestedCatalogModal(m,'#mi-new-service-plan')};
  window.miRemoveServicePlan=function(i){if(servicePlans.length<=1)return;servicePlans.splice(i,1);renderServicePlans()};
  function readServiceConfig(){return{zona:String(val('mi-zona')||'').trim().toLocaleUpperCase('es-VE'),tipo_servicio:val('mi-red')||'fibra',planes:servicePlans.map(p=>String(p||'').trim()).filter(Boolean),pppoe:String(val('mi-servicio-pppoe')||'').trim(),contrasena:String(val('mi-servicio-password')||''),vlan:String(val('mi-servicio-vlan')||'').trim(),mostrar_en_reporte:!!$('mi-servicio-mostrar-reporte')?.checked};}
  function setServiceConfig(config,defaultType='fibra'){let c=config&&typeof config==='object'?config:{};servicePlans=Array.isArray(c.planes)?c.planes.map(x=>String(x??'').trim()).filter(Boolean):[];servicePlans=servicePlans.map(x=>/^410\s*mbps\s*sim[eé]tricos$/i.test(x)?DEFAULT_SERVICE_PLAN:(servicePlanCatalog.some(p=>String(p.nombre).toLowerCase()===x.toLowerCase())?x:DEFAULT_SERVICE_PLAN));if(!servicePlans.length)servicePlans=[servicePlanCatalog.find(p=>p.nombre===DEFAULT_SERVICE_PLAN)?.nombre||DEFAULT_SERVICE_PLAN];$('mi-servicio-pppoe').value=c.pppoe||'';$('mi-servicio-password').value=c.contrasena||'';$('mi-servicio-vlan').value=c.vlan||'';$('mi-servicio-mostrar-reporte').checked=c.mostrar_en_reporte===true;renderServicePlans();}
@@ -25059,7 +25605,152 @@ html[data-bs-theme="dark"] #sec-mikrotik_monitor .mm-btn-ghost,body.dark-mode #s
  $('mi-red')?.addEventListener('change',syncNetworkFields);window.miRender=render;window.miLoad=load;window.miLoadMoreInstallations=()=>{visibleInstallLimit+=100;render();};window.__lcSupportInstallRows=()=>rows.slice();window.__lcSupportReloadInstallRows=load;window.__lcSupportInstallList=async()=>{setupCompany().catch(e=>console.warn('[Instalaciones] Selector de empresas:',e?.message||e));return fetchInstallRows();};
  const originalSwitch=window.switchTab;if(typeof originalSwitch==='function'&&!window.__miInstallSwitchHook){window.__miInstallSwitchHook=true;window.switchTab=function(id){const out=originalSwitch.apply(this,arguments);if(String(id)==='instalaciones_fibra')load();return out}}
  document.addEventListener('DOMContentLoaded',()=>{if($('sec-instalaciones_fibra')&&!$('sec-instalaciones_fibra').classList.contains('d-none'))load()});
-})();</script>
+})();
+ // Selector cartográfico para las coordenadas de casa y NAP.
+ let miMapPickerTarget=null,miMapPickerMap=null,miMapPickerMarker=null,miMapPickerPoint=null,miLeafletPromise=null;
+ function miLoadLeaflet(){
+  if(window.L&&window.L.map)return Promise.resolve();
+  if(miLeafletPromise)return miLeafletPromise;
+  miLeafletPromise=new Promise((resolve,reject)=>{
+   if(!document.getElementById('mi-leaflet-css')){const l=document.createElement('link');l.id='mi-leaflet-css';l.rel='stylesheet';l.href='https://unpkg.com/leaflet@1.9.4/dist/leaflet.css';document.head.appendChild(l)}
+   let sc=document.getElementById('mi-leaflet-js');if(sc){sc.addEventListener('load',resolve,{once:true});sc.addEventListener('error',reject,{once:true});if(window.L)resolve();return}
+   sc=document.createElement('script');sc.id='mi-leaflet-js';sc.src='https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';sc.onload=resolve;sc.onerror=()=>reject(new Error('No se pudo cargar el mapa'));document.head.appendChild(sc);
+  });return miLeafletPromise;
+ }
+ function miParseCoords(value){const m=String(value||'').trim().match(/^\s*(-?\d+(?:[.,]\d+)?)\s*[,; ]\s*(-?\d+(?:[.,]\d+)?)\s*$/);if(!m)return null;const a=Number(m[1].replace(',','.')),b=Number(m[2].replace(',','.'));return Number.isFinite(a)&&Number.isFinite(b)&&Math.abs(a)<=90&&Math.abs(b)<=180?[a,b]:null}
+ window.miOpenMapPicker=async function(inputId){
+  const input=document.getElementById(inputId);
+  if(!input)return;
+  miMapPickerTarget=input;
+  miMapPickerPoint=miParseCoords(input.value);
+  const overlay=document.getElementById('mi-map-picker-modal');
+  const subtitle=document.getElementById('mi-map-picker-subtitle');
+  const coord=document.getElementById('mi-map-picker-coord');
+  const confirmBtn=document.getElementById('mi-map-picker-confirm');
+  overlay.classList.add('is-open');
+  overlay.setAttribute('aria-hidden','false');
+  document.body.classList.add('mi-map-picker-open');
+  subtitle.textContent=inputId==='mi-nap'
+    ?'Marca la ubicación exacta de la caja NAP o utiliza el GPS.'
+    :'Marca la ubicación exacta de la casa del cliente o utiliza el GPS.';
+  confirmBtn.disabled=!miMapPickerPoint;
+  const copyBtn=document.getElementById('mi-map-picker-copy');if(copyBtn)copyBtn.disabled=!miMapPickerPoint;
+  coord.textContent=miMapPickerPoint
+    ?miMapPickerPoint.map(v=>v.toFixed(6)).join(', ')
+    :'Selecciona un punto en el mapa';
+  try{
+   await miLoadLeaflet();
+   const canvas=document.getElementById('mi-map-picker-canvas');
+   if(!miMapPickerMap){
+    miMapPickerMap=L.map(canvas,{zoomControl:true,tap:true,doubleClickZoom:false,preferCanvas:true,zoomSnap:0.5,zoomDelta:0.5,wheelPxPerZoomLevel:75,maxZoom:23}).setView(miMapPickerPoint||[8,-66],miMapPickerPoint?18:6);
+    // Imagen satelital Esri con nombres de lugares superpuestos.
+    L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{
+      maxZoom:23,maxNativeZoom:23,keepBuffer:4,updateWhenIdle:false,attribution:'Imágenes © Esri, Vantor, Earthstar Geographics y colaboradores'
+    }).addTo(miMapPickerMap);
+    L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}',{
+      maxZoom:23,maxNativeZoom:23,keepBuffer:4,opacity:0.98,attribution:'Etiquetas © Esri'
+    }).addTo(miMapPickerMap);
+    miMapPickerMap.on('click',e=>miSetMapPickerPoint(e.latlng.lat,e.latlng.lng));
+    miMapPickerMap.on('contextmenu',e=>miSetMapPickerPoint(e.latlng.lat,e.latlng.lng));
+   }else{
+    miMapPickerMap.invalidateSize(true);
+    miMapPickerMap.setView(miMapPickerPoint||[8,-66],miMapPickerPoint?18:6);
+   }
+   if(miMapPickerPoint)miSetMapPickerPoint(miMapPickerPoint[0],miMapPickerPoint[1]);
+   else{
+    if(miMapPickerMarker){miMapPickerMap.removeLayer(miMapPickerMarker);miMapPickerMarker=null}
+    miMapPickerPoint=null;
+    confirmBtn.disabled=true;
+    const copyBtn=document.getElementById('mi-map-picker-copy');if(copyBtn)copyBtn.disabled=true;
+   }
+   requestAnimationFrame(()=>miMapPickerMap&&miMapPickerMap.invalidateSize(true));
+   setTimeout(()=>miMapPickerMap&&miMapPickerMap.invalidateSize(true),300);
+  }catch(e){
+   console.error('Mapa de instalación:',e);
+   alert('No se pudo cargar el mapa. Verifica tu conexión a internet e inténtalo nuevamente.');
+  }
+ };
+ window.miOpenMapPickerInPhoneMaps=function(){
+  if(!miMapPickerPoint){alert('Primero selecciona un punto en la imagen satelital.');return;}
+  const lat=miMapPickerPoint[0].toFixed(6),lng=miMapPickerPoint[1].toFixed(6),query=encodeURIComponent(lat+','+lng);
+  if(/Android/i.test(navigator.userAgent)){window.location.href='geo:'+lat+','+lng+'?q='+query;}
+  else if(/iPhone|iPad|iPod/i.test(navigator.userAgent)){window.location.href='https://maps.apple.com/?ll='+lat+','+lng+'&q='+query;}
+  else{window.open('https://www.google.com/maps/search/?api=1&query='+query,'_blank','noopener,noreferrer');}
+ };
+ window.miLocateMapPickerGPS=function(){
+  if(!navigator.geolocation){
+   alert('Este dispositivo o navegador no ofrece geolocalización.');
+   return;
+  }
+  const gpsBtn=document.getElementById('mi-map-picker-gps');
+  const coord=document.getElementById('mi-map-picker-coord');
+  if(gpsBtn){gpsBtn.disabled=true;gpsBtn.innerHTML='<i class="fa-solid fa-spinner fa-spin"></i> Buscando…';}
+  coord.textContent='Obteniendo ubicación GPS…';
+  navigator.geolocation.getCurrentPosition(position=>{
+   const lat=position.coords.latitude,lng=position.coords.longitude;
+   miSetMapPickerPoint(lat,lng);
+   miMapPickerMap.setView([lat,lng],Math.max(miMapPickerMap.getZoom(),18),{animate:true});
+   const accuracy=Math.round(position.coords.accuracy||0);
+   coord.textContent=miMapPickerPoint.map(v=>v.toFixed(6)).join(', ')+(accuracy?` · Precisión GPS aprox. ${accuracy} m`:'');
+   if(gpsBtn){gpsBtn.disabled=false;gpsBtn.innerHTML='<i class="fa-solid fa-location-crosshairs"></i> Mi ubicación';}
+  },error=>{
+   const messages={
+    1:'Permite el acceso a la ubicación en los permisos del navegador y vuelve a intentarlo.',
+    2:'No fue posible determinar tu ubicación. Comprueba el GPS o la señal del dispositivo.',
+    3:'La solicitud de ubicación agotó el tiempo de espera.'
+   };
+   alert(messages[error.code]||'No se pudo obtener la ubicación GPS.');
+   if(gpsBtn){gpsBtn.disabled=false;gpsBtn.innerHTML='<i class="fa-solid fa-location-crosshairs"></i> Mi ubicación';}
+   coord.textContent=miMapPickerPoint?miMapPickerPoint.map(v=>v.toFixed(6)).join(', '):'Selecciona un punto en el mapa';
+  },{enableHighAccuracy:true,timeout:20000,maximumAge:0});
+ };
+ function miSetMapPickerPoint(lat,lng){
+  miMapPickerPoint=[Number(lat),Number(lng)];
+  if(miMapPickerMarker)miMapPickerMarker.setLatLng(miMapPickerPoint);
+  else {
+   const lcPin=L.divIcon({
+    className:'lc-map-marker-shell',
+    html:'<span class="lc-map-marker"><i class="fa-solid fa-location-dot"></i><b></b></span>',
+    iconSize:[42,50],iconAnchor:[21,47],popupAnchor:[0,-42]
+   });
+   miMapPickerMarker=L.marker(miMapPickerPoint,{draggable:true,icon:lcPin}).addTo(miMapPickerMap);
+  }
+  miMapPickerMarker.off('dragend').on('dragend',e=>{
+   const p=e.target.getLatLng();miSetMapPickerPoint(p.lat,p.lng);
+  });
+  document.getElementById('mi-map-picker-coord').textContent=miMapPickerPoint.map(v=>v.toFixed(6)).join(', ');
+  document.getElementById('mi-map-picker-confirm').disabled=false;
+  const copyBtn=document.getElementById('mi-map-picker-copy');if(copyBtn)copyBtn.disabled=false;
+ }
+ window.miCopyMapPickerCoords=async function(){
+  if(!miMapPickerPoint)return;
+  const value=miMapPickerPoint.map(v=>v.toFixed(6)).join(', ');
+  try{if(navigator.clipboard?.writeText)await navigator.clipboard.writeText(value);else{const a=document.createElement('textarea');a.value=value;a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();document.execCommand('copy');a.remove();}const b=document.getElementById('mi-map-picker-copy');if(b){b.innerHTML='<i class="fa-solid fa-check me-1"></i>Copiado';setTimeout(()=>{b.innerHTML='<i class="fa-regular fa-copy me-1"></i>Copiar'},1400);}}catch(e){alert('No se pudieron copiar las coordenadas.');}
+ };
+ window.miConfirmMapPicker=function(){
+  if(!miMapPickerTarget||!miMapPickerPoint)return;
+  const value=miMapPickerPoint.map(v=>v.toFixed(6)).join(', ');
+  const accepted=window.confirm('¿Este es el punto correcto?\\n\\nCoordenadas: '+value+'\\n\\nSelecciona Aceptar para guardar estas coordenadas en el formulario.');
+  if(!accepted)return;
+  miMapPickerTarget.value=value;
+  miMapPickerTarget.dispatchEvent(new Event('input',{bubbles:true}));
+  miMapPickerTarget.dispatchEvent(new Event('change',{bubbles:true}));
+  window.miCloseMapPicker();
+ };
+ window.miCloseMapPicker=function(){
+  const o=document.getElementById('mi-map-picker-modal');
+  if(o){o.classList.remove('is-open');o.setAttribute('aria-hidden','true')}
+  document.body.classList.remove('mi-map-picker-open');
+  miMapPickerTarget=null;
+ };
+ document.addEventListener('keydown',e=>{if(e.key==='Escape')window.miCloseMapPicker()});
+ // WhatsApp: abre el chat para comprobar manualmente; WhatsApp no ofrece una API
+ // publica que permita confirmar desde el navegador si un numero esta registrado.
+ function miNormalizeWhatsAppPhone(value){let d=String(value||'').replace(/\D/g,'');if(!d)return'';if(d.startsWith('00'))d=d.slice(2);if(d.startsWith('0'))d=d.slice(1);if(!d.startsWith('58')&&d.length<=11)d='58'+d;return d}
+ window.miOpenWhatsAppCheck=function(){const raw=document.getElementById('mi-telefono')?.value||'',phone=miNormalizeWhatsAppPhone(raw);if(!phone){alert('Ingresa primero el número de teléfono del cliente.');return}window.open('https://wa.me/'+phone,'_blank','noopener,noreferrer')};
+ document.addEventListener('input',e=>{if(e.target&&e.target.id==='mi-telefono'){const b=document.getElementById('mi-whatsapp-open');if(b)b.disabled=!miNormalizeWhatsAppPhone(e.target.value)}});
+ document.addEventListener('DOMContentLoaded',()=>{const p=document.getElementById('mi-telefono'),b=document.getElementById('mi-whatsapp-open');if(p&&b)b.disabled=!miNormalizeWhatsAppPhone(p.value)});
+</script>
 
 
 <div class="modal fade" id="modalProyectoForm" tabindex="-1" aria-hidden="true"><div class="modal-dialog modal-lg modal-dialog-centered"><div class="modal-content border-0 shadow-lg"><form id="formProyecto" onsubmit="proyectosGuardar(event)"><div class="modal-header"><div><div class="small text-primary fw-bold">GESTIÓN DE PROYECTOS</div><h5 class="modal-title fw-bold" id="proy-form-title">Nuevo proyecto</h5></div><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body"><input type="hidden" id="proy-id"><div class="row g-3"><div class="col-md-8"><label class="form-label fw-semibold">Nombre del proyecto *</label><input class="form-control" id="proy-nombre" required maxlength="180"></div><div class="col-md-4"><label class="form-label fw-semibold">Código</label><input class="form-control" id="proy-codigo" maxlength="40" placeholder="Se genera automáticamente"></div><div class="col-12"><label class="form-label fw-semibold">Descripción</label><textarea class="form-control" id="proy-descripcion" rows="3" maxlength="4000"></textarea></div><div class="col-md-4"><label class="form-label fw-semibold">Estado</label><select class="form-select" id="proy-estado"><option value="planificacion">Planificación</option><option value="activo">Activo</option><option value="pausado">Pausado</option><option value="completado">Completado</option><option value="cancelado">Cancelado</option></select></div><div class="col-md-4"><label class="form-label fw-semibold">Prioridad</label><select class="form-select" id="proy-prioridad"><option value="baja">Baja</option><option value="media" selected>Media</option><option value="alta">Alta</option><option value="critica">Crítica</option></select></div><div class="col-md-4"><label class="form-label fw-semibold">Empresa</label><select class="form-select" id="proy-empresa"></select></div><div class="col-md-4"><label class="form-label fw-semibold">Fecha de inicio</label><input type="date" class="form-control" id="proy-inicio"></div><div class="col-md-4"><label class="form-label fw-semibold">Fecha de entrega</label><input type="date" class="form-control" id="proy-fin"></div><div class="col-md-4"><label class="form-label fw-semibold">Presupuesto</label><input type="number" min="0" step="0.01" class="form-control" id="proy-presupuesto" value="0"></div><div class="col-md-4"><label class="form-label fw-semibold">Moneda</label><select class="form-select" id="proy-moneda"><option>USD</option><option>VES</option><option>COP</option><option>USDT</option></select></div><div class="col-md-4"><label class="form-label fw-semibold">Progreso (%)</label><input type="number" min="0" max="100" step="1" class="form-control" id="proy-progreso" value="0"></div></div></div><div class="modal-footer"><button type="button" class="btn btn-light" data-bs-dismiss="modal">Cancelar</button><button class="btn btn-primary" type="submit"><i class="fa-solid fa-floppy-disk me-1"></i>Guardar proyecto</button></div></form></div></div></div>
@@ -25540,6 +26231,8 @@ html[data-bs-theme="light"] #lc-app-home .lc-app-top-actions .lc-app-avatar{back
  const standalone=()=>((window.matchMedia&&window.matchMedia('(display-mode: standalone)').matches)||window.navigator.standalone===true);
  if(!standalone()||!window.matchMedia('(max-width: 767.98px)').matches)return;
  const root=document.documentElement;root.classList.add('lc-native-app');
+ const visibleAlertIps=new Set();
+ let alertViewMode='single',alertSingleIndex=0,alertGridPage=0,alertViewMenuOpen=false;
  const $=id=>document.getElementById(id), clean=v=>String(v??'').trim();
  const esc=v=>clean(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  const getUser=()=>{try{return (typeof currentUser!=='undefined'&&currentUser)||window.currentUser||window.getCurrentPortalUser?.()||{}}catch(_){return window.currentUser||window.getCurrentPortalUser?.()||{}}};
@@ -25556,15 +26249,88 @@ html[data-bs-theme="light"] #lc-app-home .lc-app-top-actions .lc-app-avatar{back
  function showHome(){setGreeting();refreshModules();root.classList.add('lc-app-home-active');$('lc-app-module-drawer')?.classList.remove('open');setActive('home');if($('main-content'))$('main-content').scrollTop=0;}
  function openProfile(){const t=$('userMenuToggle');if(t){t.click();setTimeout(()=>document.querySelector('#userMenuToggle')?.closest('.dropdown')?.querySelector('[onclick*="abrirModalPerfil"]')?.click(),80);}else if($('modalPerfil'))window.bootstrap?.Modal.getOrCreateInstance($('modalPerfil')).show();else document.querySelector('[data-bs-target*="perfil"],#btn-mi-perfil,[onclick*="perfil"]')?.click();}
  function logout(){const t=$('userMenuToggle');if(t){t.click();setTimeout(()=>document.querySelector('#userMenuToggle')?.closest('.dropdown')?.querySelector('[data-bs-target="#modalConfirmLogout"]')?.click(),80);}else if($('modalConfirmLogout'))window.bootstrap?.Modal.getOrCreateInstance($('modalConfirmLogout')).show();}
- function addShell(){if($('lc-app-home'))return;const header=document.createElement('header');header.id='lc-app-header';header.className='lc-app-header';header.innerHTML='<div class="lc-app-user-block"><div class="lc-app-photo-wrap"><img id="lc-app-user-photo" alt="Foto de perfil" hidden><span id="lc-app-user-photo-fallback"><i class="fa-solid fa-user"></i></span></div><div class="lc-app-user-copy"><strong id="lc-app-user-name">Usuario</strong><span id="lc-app-greeting">BUENOS DÍAS</span><small id="lc-app-datetime" class="lc-app-datetime"></small></div></div><div class="lc-app-header-actions"><button type="button" id="lc-app-profile" aria-label="Mi perfil" title="Mi perfil"><i class="fa-regular fa-user"></i></button><button type="button" id="lc-app-logout" aria-label="Cerrar sesión" title="Cerrar sesión"><i class="fa-solid fa-right-from-bracket"></i></button></div></header>';document.body.appendChild(header);const home=document.createElement('section');home.id='lc-app-home';home.innerHTML='<main class="lc-app-home-content"><div class="lc-app-logo-stage" id="lc-app-family-toggle" role="button" tabindex="0" aria-label="Mostrar dedicatoria a mi familia" aria-expanded="false"><img id="lc-app-main-logo" src="./img/logotemaclaro.png" alt="LC SOLUCIONES"></div><section class="lc-family-dedication" id="lc-family-dedication" aria-label="Dedicatoria a mi familia" hidden><div class="lc-family-sparkles" aria-hidden="true"><i>✦</i><i>♡</i><i>✧</i><i>♡</i><i>✦</i></div><div class="lc-family-heart" aria-hidden="true"><i class="fa-solid fa-heart"></i></div><div class="lc-family-kicker">MI MAYOR MOTIVACIÓN</div><div class="lc-family-title">PARA MI FAMILIA</div><p>Ustedes son la razón de cada esfuerzo, la fuerza para seguir adelante y la alegría de cada logro. Todo lo que he construido y cada paso que doy, es por y para ustedes.</p><div class="lc-family-names"><span>DEYSI</span><small>MI ESPOSA</small><span>JOHANDRY · JETZABEL</span><span>JOSNEIDER · JIMENA</span><small>MIS HIJOS</small></div><div class="lc-family-signature">CON TODO MI AMOR <span>♥</span></div></section></main>';document.body.appendChild(home);const familyToggle=home.querySelector("#lc-app-family-toggle"),familyDedication=home.querySelector("#lc-family-dedication");const toggleFamilyDedication=()=>{const opening=familyDedication.hidden;familyDedication.hidden=!opening;familyDedication.classList.toggle("is-open",opening);familyToggle.setAttribute("aria-expanded",String(opening));familyToggle.setAttribute("aria-label",opening?"Cerrar dedicatoria familiar":"Mostrar dedicatoria a mi familia");};familyToggle.addEventListener("click",toggleFamilyDedication);familyToggle.addEventListener("keydown",ev=>{if(ev.key==="Enter"||ev.key===" "){ev.preventDefault();toggleFamilyDedication();}});
- const nav=document.createElement('nav');nav.className='lc-app-bottom';nav.setAttribute('aria-label','Módulos principales');nav.innerHTML='<button type="button" data-module="instalaciones_fibra"><i class="fa-solid fa-tower-broadcast"></i><span>Instalaciones</span></button><button type="button" data-module="electricidad"><i class="fa-solid fa-bolt"></i><span>Alertas</span></button><button type="button" data-module="home" aria-label="Volver al inicio"><i class="fa-solid fa-house"></i><span>Home</span></button><button type="button" data-module="vehiculos"><i class="fa-solid fa-car-side"></i><span>Vehículos</span></button><button type="button" data-module="reportesola"><i class="fa-solid fa-clipboard-list"></i><span>Soporte OLA</span></button>';document.body.appendChild(nav);
+ function addShell(){if($('lc-app-home'))return;const header=document.createElement('header');header.id='lc-app-header';header.className='lc-app-header';header.innerHTML='<div class="lc-app-user-block"><div class="lc-app-photo-wrap"><img id="lc-app-user-photo" alt="Foto de perfil" hidden><span id="lc-app-user-photo-fallback"><i class="fa-solid fa-user"></i></span></div><div class="lc-app-user-copy"><strong id="lc-app-user-name">Usuario</strong><span id="lc-app-greeting">BUENOS DÍAS</span><small id="lc-app-datetime" class="lc-app-datetime"></small></div></div><div class="lc-app-header-actions"><div class="lc-app-header-buttons"><button type="button" id="lc-app-notifications" aria-label="Notificaciones" title="Notificaciones"><i class="fa-regular fa-bell"></i><span id="lc-app-notif-count" class="lc-app-notif-count" hidden>0</span></button><button type="button" id="lc-app-profile" aria-label="Mi perfil" title="Mi perfil"><i class="fa-regular fa-user"></i></button><button type="button" id="lc-app-logout" aria-label="Cerrar sesión" title="Cerrar sesión"><i class="fa-solid fa-right-from-bracket"></i></button></div><div class="lc-app-venezuela-stars" aria-label="Bandera de Venezuela: siete estrellas"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div></div></header>';document.body.appendChild(header);const home=document.createElement('section');home.id='lc-app-home';home.innerHTML='<main class="lc-app-home-content"><div class="lc-app-logo-stage" id="lc-app-family-toggle" role="button" tabindex="0" aria-label="Mostrar dedicatoria a mi familia" aria-expanded="false"><img id="lc-app-main-logo" src="./img/logotemaclaro.png" alt="LC SOLUCIONES"></div><section class="lc-family-dedication" id="lc-family-dedication" aria-label="Dedicatoria a mi familia" hidden><div class="lc-family-sparkles" aria-hidden="true"><i>✦</i><i>♡</i><i>✧</i><i>♡</i><i>✦</i></div><div class="lc-family-heart" aria-hidden="true"><i class="fa-solid fa-heart"></i></div><div class="lc-family-kicker">MI MAYOR MOTIVACIÓN</div><div class="lc-family-title">PARA MI FAMILIA</div><p>Ustedes son la razón de cada esfuerzo, la fuerza para seguir adelante y la alegría de cada logro. Todo lo que he construido y cada paso que doy, es por y para ustedes.</p><div class="lc-family-names"><span>DEYSI</span><small>MI ESPOSA</small><span>JOHANDRY · JETZABEL</span><span>JOSNEIDER · JIMENA</span><small>MIS HIJOS</small></div><div class="lc-family-signature">CON TODO MI AMOR <span>♥</span></div></section></main>';document.body.appendChild(home);const familyToggle=home.querySelector("#lc-app-family-toggle"),familyDedication=home.querySelector("#lc-family-dedication");const toggleFamilyDedication=()=>{const opening=familyDedication.hidden;familyDedication.hidden=!opening;familyDedication.classList.toggle("is-open",opening);familyToggle.setAttribute("aria-expanded",String(opening));familyToggle.setAttribute("aria-label",opening?"Cerrar dedicatoria familiar":"Mostrar dedicatoria a mi familia");};familyToggle.addEventListener("click",toggleFamilyDedication);familyToggle.addEventListener("keydown",ev=>{if(ev.key==="Enter"||ev.key===" "){ev.preventDefault();toggleFamilyDedication();}});
+ const nav=document.createElement('nav');nav.className='lc-app-bottom';nav.setAttribute('aria-label','Módulos principales');nav.innerHTML='<button type="button" data-module="instalaciones_fibra"><i class="fa-solid fa-tower-broadcast"></i><span>Instalaciones</span></button><button type="button" data-module="electricidad"><i class="fa-solid fa-gauge-high"></i><span>Monitoreo</span></button><button type="button" data-module="home" aria-label="Volver al inicio"><i class="fa-solid fa-house"></i><span>Home</span></button><button type="button" data-module="vehiculos"><i class="fa-solid fa-car-side"></i><span>Vehículos</span></button><button type="button" data-module="reportesola"><i class="fa-solid fa-headset"></i><span>Soportes</span></button>';document.body.appendChild(nav);
  const drawer=document.createElement('aside');drawer.id='lc-app-module-drawer';drawer.setAttribute('aria-label','Todos los módulos');drawer.innerHTML='<button type="button" id="lc-app-drawer-toggle" aria-label="Abrir menú de módulos"><i class="fa-solid fa-chevron-left"></i></button><div class="lc-app-drawer-panel"><div class="lc-app-drawer-credit">DESARROLLADO POR<br><strong>LC SOLUCIONES TECNOLÓGICAS / JOSE CORDERO</strong></div><div class="lc-app-socials"><a href="https://www.facebook.com/" target="_blank" rel="noopener" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a><a href="https://www.instagram.com/" target="_blank" rel="noopener" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a><a href="https://www.tiktok.com/" target="_blank" rel="noopener" aria-label="TikTok"><i class="fa-brands fa-tiktok"></i></a><a href="https://t.me/" target="_blank" rel="noopener" aria-label="Telegram"><i class="fa-brands fa-telegram"></i></a><a href="https://wa.me/" target="_blank" rel="noopener" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a></div><div class="lc-app-drawer-title">TODOS LOS MÓDULOS</div><div id="lc-app-drawer-list" class="lc-app-drawer-list"></div></div></aside>';document.body.appendChild(drawer);
- $('lc-app-profile').addEventListener('click',openProfile);$('lc-app-logout').addEventListener('click',logout);$('lc-app-drawer-toggle').addEventListener('click',()=>drawer.classList.toggle('open'));nav.addEventListener('click',e=>{const b=e.target.closest('button[data-module]');if(b)go(b.dataset.module);});document.addEventListener('click',e=>{if(!drawer.contains(e.target)&&drawer.classList.contains('open'))drawer.classList.remove('open');});}
+ $('lc-app-profile').addEventListener('click',openProfile);$('lc-app-notifications').addEventListener('click',()=>{const current=activeTab();if(current==='notificaciones'){const back=window.__lcNotifReturnModule||'dashboard';window.__lcNotifReturnModule='';go(back);return;}window.__lcNotifReturnModule=current||'dashboard';go('notificaciones');});$('lc-app-logout').addEventListener('click',logout);$('lc-app-drawer-toggle').addEventListener('click',()=>drawer.classList.toggle('open'));nav.addEventListener('click',e=>{const b=e.target.closest('button[data-module]');if(b)go(b.dataset.module);});document.addEventListener('click',e=>{if(!drawer.contains(e.target)&&drawer.classList.contains('open'))drawer.classList.remove('open');});}
  function activeTab(){const sec=document.querySelector('#main-content .tab-content:not(.d-none)');return sec?.id?.replace('sec-','')||'dashboard';}
- function renderMobileAlerts(){const sec=$('sec-electricidad'),tbody=$('elec-nodes-body');if(!sec||!tbody)return;let host=$('lc-mobile-alert-list');if(!host){host=document.createElement('div');host.id='lc-mobile-alert-list';host.className='lc-mobile-alert-list';tbody.closest('.elec-nodes-scroll')?.insertAdjacentElement('afterend',host);}const rows=[...tbody.querySelectorAll('tr.elec-node-data-row')];const indexFromBattery=tr=>{const onclick=tr.querySelector('td:nth-child(9) button')?.getAttribute('onclick')||'';const m=onclick.match(/elecBatteryDetailIndex\((\d+)\)/);return m?Number(m[1]):-1;};const add='<div class="lc-mobile-alert-toolbar"><strong>NODOS Y RESPALDO</strong><button type="button" class="lc-mobile-alert-add" onclick="window.elecPwaAddNode?.()" title="Agregar nodo" aria-label="Agregar nodo"><i class="fa-solid fa-plus"></i><span>Agregar nodo</span></button></div>';host.innerHTML=add+(rows.length?rows.map(tr=>{const c=tr.cells||[],status=clean(c[4]?.innerText||'Sin datos'),up=/UP|Con conexión/i.test(status),down=/DOWN|Sin conexión/i.test(status),idx=indexFromBattery(tr),info=idx>=0?window.elecPwaBatteryInfoIndex?.(idx):null,actions='<div class="lc-mobile-alert-actions"><button type="button" title="Ver respaldo" aria-label="Ver respaldo" onclick="elecBatteryDetailIndex('+idx+')"><i class="fa-solid fa-eye"></i></button><button type="button" title="Editar nodo" aria-label="Editar nodo" onclick="elecEditNodeIndex('+idx+')"><i class="fa-solid fa-pen"></i></button><button type="button" title="Eliminar nodo" aria-label="Eliminar nodo" onclick="elecDeleteNodeIndex('+idx+')"><i class="fa-solid fa-trash"></i></button></div>';const soc=info?.soc!==null&&info?.soc!==undefined?'<strong class="lc-mobile-battery-percent">'+info.soc.toFixed(1)+'%</strong><div class="lc-mobile-battery-track"><span style="width:'+info.soc.toFixed(1)+'%"></span></div>':'<strong class="lc-mobile-battery-na">Sin estimación</strong><small class="lc-mobile-battery-reason">'+esc(info?.reason||'Faltan datos de batería o historial')+'</small>';return '<article class="lc-mobile-alert-card"><div class="lc-mobile-alert-head"><strong>'+esc(c[0]?.querySelector('strong')?.innerText||c[0]?.innerText||'Nodo')+'</strong><span class="lc-mobile-alert-status '+(up?'up':down?'down':'unknown')+'">'+esc(status)+'</span></div><div class="lc-mobile-alert-location">'+esc(c[3]?.innerText||'Ubicación no registrada')+' · '+esc(c[1]?.innerText||'')+'</div><div class="lc-mobile-alert-data"><div><small>TIEMPO DE CONEXIÓN</small><strong>'+esc(c[6]?.innerText||'—')+'</strong></div><div><small>ESTADO DE RESPALDO</small><strong class="'+(up?'charging':down?'discharging':'')+'">'+esc(info?.direction||(up?'CARGANDO':down?'DESCARGANDO':'SIN ESTADO'))+'</strong></div></div><div class="lc-mobile-battery-panel"><div class="lc-mobile-battery-top"><span><i class="fa-solid fa-battery-three-quarters"></i> BATERÍA APROXIMADA</span><button type="button" onclick="elecBatteryDetailIndex('+idx+')" aria-label="Ver ficha de batería" title="Ver ficha"><i class="fa-solid fa-arrow-up-right-from-square"></i></button></div>'+soc+'<div class="lc-mobile-battery-events"><div><small>ÚLTIMO UP</small><strong>'+(esc(info?.upText||'Sin registro'))+'</strong></div><div><small>ÚLTIMO DOWN</small><strong>'+(esc(info?.downText||'Sin registro'))+'</strong></div></div></div>'+actions+'</article>';}).join(''):'<div class="lc-mobile-alert-empty">No hay nodos registrados.</div>');} 
+ function renderMobileAlerts(){
+ const sec=$('sec-electricidad'),tbody=$('elec-nodes-body');if(!sec||!tbody)return;
+ let host=$('lc-mobile-alert-list');
+ if(!host){host=document.createElement('div');host.id='lc-mobile-alert-list';host.className='lc-mobile-alert-list';tbody.closest('.elec-nodes-scroll')?.insertAdjacentElement('afterend',host);}
+ const rows=[...tbody.querySelectorAll('tr.elec-node-data-row')];
+ const indexFromBattery=tr=>{const onclick=tr.querySelector('td:nth-child(9) button')?.getAttribute('onclick')||'';const m=onclick.match(/elecBatteryDetailIndex\((\d+)\)/);return m?Number(m[1]):-1;};
+ const toolbar='<div class="lc-mobile-alert-toolbar"><button type="button" class="lc-mobile-alert-view" title="Cambiar vista" aria-label="Cambiar vista" aria-expanded="'+String(alertViewMenuOpen)+'"><i class="fa-solid fa-table-cells-large"></i></button><button type="button" class="lc-mobile-alert-add" onclick="window.elecPwaAddNode?.()" title="Agregar nodo" aria-label="Agregar nodo"><i class="fa-solid fa-plus"></i></button><div class="lc-mobile-alert-view-menu" '+(alertViewMenuOpen?'':'hidden')+'><button type="button" data-alert-view="single" class="'+(alertViewMode==='single'?'active':'')+'"><i class="fa-solid fa-mobile-screen-button"></i><span>Vista única</span></button><button type="button" data-alert-view="grid" class="'+(alertViewMode==='grid'?'active':'')+'"><i class="fa-solid fa-table-cells"></i><span>Cuadrícula</span></button><button type="button" data-alert-view="list" class="'+(alertViewMode==='list'?'active':'')+'"><i class="fa-solid fa-list"></i><span>Lista</span></button></div></div>';
+ const cards=rows.map((tr,cardIndex)=>{
+  const c=tr.cells||[],status=clean(c[4]?.innerText||'Sin datos'),up=/UP|Con conexión/i.test(status),down=/DOWN|Sin conexión/i.test(status),idx=indexFromBattery(tr),info=idx>=0?window.elecPwaBatteryInfoIndex?.(idx):null;
+  const ip=clean(c[1]?.innerText||'—'),safeIp=esc(ip),socValue=Number(info?.soc),hasSoc=info?.soc!==null&&info?.soc!==undefined&&Number.isFinite(socValue),full=hasSoc&&socValue>=99.5;
+  const inverter=clean(tr.dataset.inverterModel)||'No especificado',batteryType=clean(tr.dataset.batteryType)||'No especificado',batteryModel=clean(tr.dataset.batteryModel)||'';
+  const backupState=full?'CARGADO':(info?.direction||(up?'CARGANDO':down?'DESCARGANDO':'SIN ESTADO'));
+  // UP o DOWN confirma que el nodo tiene registros reales recibidos de MikroTik.
+  // Si el estado es desconocido/Sin datos, no se ejecuta ninguna simulación.
+  const hasMikrotikData=up||down;
+  const flowHour=new Date().getHours();
+  const solarActive=hasMikrotikData&&flowHour>=7&&flowHour<19;
+  const gridActive=hasMikrotikData&&up;
+  const chargingSource=hasMikrotikData&&(solarActive||gridActive);
+  const flowMode=!hasMikrotikData?'inactive':(chargingSource?(full?'bypass':'charge'):'discharge');
+  const flowSources=(gridActive?'source-grid ':'')+(solarActive?'source-solar':'');
+  const flowLabel=!hasMikrotikData
+    ?'SIN DATOS DE MIKROTIK · SIMULACIÓN INACTIVA'
+    :(chargingSource
+      ?(full?'FUENTE DISPONIBLE → CASA · BATERÍA CARGADA':(gridActive&&solarActive?'RED + SOLAR → INVERSOR → BATERÍA':gridActive?'RED → INVERSOR → BATERÍA':'SOLAR → INVERSOR → BATERÍA'))
+      :'BATERÍA → INVERSOR → CASA');
+  const actions='<div class="lc-mobile-alert-actions"><button type="button" title="Ver respaldo" aria-label="Ver respaldo" onclick="elecBatteryDetailIndex('+idx+')"><i class="fa-solid fa-eye"></i></button><button type="button" title="Editar nodo" aria-label="Editar nodo" onclick="elecEditNodeIndex('+idx+')"><i class="fa-solid fa-pen"></i></button><button type="button" title="Eliminar nodo" aria-label="Eliminar nodo" onclick="elecDeleteNodeIndex('+idx+')"><i class="fa-solid fa-trash"></i></button></div>';
+  const soc=hasSoc?'<strong class="lc-mobile-battery-percent">'+socValue.toFixed(1)+'%</strong><div class="lc-mobile-battery-track"><span style="width:'+Math.max(0,Math.min(100,socValue)).toFixed(1)+'%"></span></div>':'<strong class="lc-mobile-battery-na">Sin estimación</strong><small class="lc-mobile-battery-reason">'+esc(info?.reason||'Faltan datos de batería o historial')+'</small>';
+  const flow = `<div class="lc-energy-flow ${flowMode} ${flowSources}" aria-label="${flowLabel}">
+    <svg class="lc-energy-flow-wiring" viewBox="0 0 600 174" preserveAspectRatio="none" aria-hidden="true">
+      <defs>
+        <marker id="lcFlowArrowRed" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6 Z" fill="#3b82f6"/></marker>
+        <marker id="lcFlowArrowSolar" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6 Z" fill="#eab308"/></marker>
+        <marker id="lcFlowArrowOut" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6 Z" fill="#22c55e"/></marker>
+        <marker id="lcFlowArrowBattery" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6 Z" fill="#14b8a6"/></marker>
+      </defs>
+      <path class="wire-base" d="M124 45 H476"/>
+      <path class="wire-base" d="M124 125 H188 Q202 125 202 111 V59 Q202 45 224 45 H271"/>
+      <path class="wire-base" d="M300 67 V108"/>
+      <path class="wire-red" d="M124 45 H271" marker-end="url(#lcFlowArrowRed)"/>
+      <path class="wire-solar" d="M124 125 H188 Q202 125 202 111 V59 Q202 45 224 45 H271" marker-end="url(#lcFlowArrowSolar)"/>
+      <path class="wire-output" d="M329 45 H476" marker-end="url(#lcFlowArrowOut)"/>
+      <path class="wire-battery-charge" d="M300 67 V108" marker-end="url(#lcFlowArrowBattery)"/>
+      <path class="wire-battery-discharge" d="M300 108 V67" marker-end="url(#lcFlowArrowBattery)"/>
+    </svg>
+    <div class="lc-energy-flow-node red"><i class="fa-solid fa-tower-broadcast"></i><small>RED ELÉCTRICA</small></div>
+    <div class="lc-energy-flow-node inverter"><i class="fa-solid fa-bolt"></i><small>INVERSOR</small></div>
+    <div class="lc-energy-flow-node house"><i class="fa-solid fa-house"></i><small>CASA</small></div>
+    <div class="lc-energy-flow-node solar"><i class="fa-solid fa-solar-panel"></i><small>PANEL SOLAR</small></div>
+    <div class="lc-energy-flow-node battery"><i class="fa-solid fa-car-battery"></i><small>${flowMode === 'charge' ? 'CARGANDO' : flowMode === 'discharge' ? 'DESCARGANDO' : 'BATERÍAS'}</small></div>
+    <div class="lc-energy-flow-caption">${flowLabel}</div>
+  </div>`;
+  const title=esc(c[0]?.querySelector('strong')?.innerText||c[0]?.innerText||'Nodo');
+  const card='<article class="lc-mobile-alert-card"><div class="lc-mobile-alert-head"><strong>'+title+'</strong><span class="lc-mobile-alert-status '+(up?'up':down?'down':'unknown')+'">'+esc(status)+'</span></div><div class="lc-mobile-alert-location">'+esc(c[3]?.innerText||'Ubicación no registrada')+'<span class="lc-alert-ip-wrap"><span class="lc-alert-ip" data-ip="'+safeIp+'">'+(visibleAlertIps.has(ip)?safeIp:'•••.•••.•••.•••')+'</span><button type="button" class="lc-alert-ip-toggle" aria-label="'+(visibleAlertIps.has(ip)?'Ocultar IP':'Mostrar IP')+'" title="Mostrar u ocultar IP" aria-pressed="'+String(visibleAlertIps.has(ip))+'"><i class="fa-solid fa-eye'+(visibleAlertIps.has(ip)?'-slash':'')+'"></i></button></span></div><div class="lc-mobile-alert-data"><div><small>TIEMPO DE CONEXIÓN</small><strong>'+esc(c[6]?.innerText||'—')+'</strong></div><div><small>ESTADO DE RESPALDO</small><strong class="'+(down?'discharging':full?'charged':up?'charging':'')+'">'+esc(backupState)+'</strong></div></div><div class="lc-mobile-equipment-data"><div><i class="fa-solid fa-bolt"></i><span><small>MODELO DE INVERSOR</small><strong>'+esc(inverter)+'</strong></span></div><div><i class="fa-solid fa-car-battery"></i><span><small>TIPO DE BATERÍA</small><strong>'+esc(batteryType)+(batteryModel?' · '+esc(batteryModel):'')+'</strong></span></div></div>'+flow+'<div class="lc-mobile-battery-panel"><div class="lc-mobile-battery-top"><span><i class="fa-solid fa-battery-three-quarters"></i> ESTADO DE CARGA</span><button type="button" onclick="elecBatteryDetailIndex('+idx+')" aria-label="Ver ficha de batería" title="Ver ficha"><i class="fa-solid fa-arrow-up-right-from-square"></i></button></div>'+soc+'<div class="lc-mobile-battery-events"><div><small>ÚLTIMO UP</small><strong>'+esc(info?.upText||'Sin registro')+'</strong></div><div><small>ÚLTIMO DOWN</small><strong>'+esc(info?.downText||'Sin registro')+'</strong></div></div></div>'+actions+'</article>';
+  return {card,mini:'<button type="button" class="lc-mobile-alert-mini" data-open-node="'+cardIndex+'"><strong>'+title+'</strong><span class="lc-mobile-alert-status '+(up?'up':down?'down':'unknown')+'">'+esc(status)+'</span><small>'+esc(c[3]?.innerText||'Ubicación no registrada')+'</small><span class="lc-mobile-alert-mini-meta"><i class="fa-solid fa-bolt"></i> '+esc(inverter)+' <i class="fa-solid fa-car-battery"></i> '+esc(batteryType)+'</span></button>',list:'<button type="button" class="lc-mobile-alert-list-row" data-open-node="'+cardIndex+'"><span class="lc-mobile-alert-list-icon"><i class="fa-solid fa-tower-broadcast"></i></span><span class="lc-mobile-alert-list-copy"><strong>'+title+'</strong><small>'+esc(c[3]?.innerText||'Ubicación no registrada')+' · '+esc(ip)+'</small></span><span class="lc-mobile-alert-status '+(up?'up':down?'down':'unknown')+'">'+esc(status)+'</span><i class="fa-solid fa-chevron-right"></i></button>'};
+ });
+ if(alertSingleIndex>=cards.length)alertSingleIndex=Math.max(0,cards.length-1);
+ const gridPages=Math.max(1,Math.ceil(cards.length/4));if(alertGridPage>=gridPages)alertGridPage=gridPages-1;
+ let content='';
+ if(!cards.length)content='<div class="lc-mobile-alert-empty">No hay nodos registrados.</div>';
+ else if(alertViewMode==='single')content='<div class="lc-mobile-alert-single-nav"><button type="button" data-node-step="-1" '+(alertSingleIndex===0?'disabled':'')+'><i class="fa-solid fa-chevron-left"></i> Anterior</button><span>NODO '+(alertSingleIndex+1)+' DE '+cards.length+'</span><button type="button" data-node-step="1" '+(alertSingleIndex===cards.length-1?'disabled':'')+'>Siguiente <i class="fa-solid fa-chevron-right"></i></button></div>'+cards[alertSingleIndex].card;
+ else if(alertViewMode==='grid')content='<div class="lc-mobile-alert-grid">'+cards.slice(alertGridPage*4,alertGridPage*4+4).map(x=>x.mini).join('')+'</div><div class="lc-mobile-alert-single-nav lc-mobile-alert-grid-nav"><button type="button" data-grid-step="-1" '+(alertGridPage===0?'disabled':'')+'><i class="fa-solid fa-chevron-left"></i> Anterior</button><span>PÁGINA '+(alertGridPage+1)+' DE '+gridPages+'</span><button type="button" data-grid-step="1" '+(alertGridPage===gridPages-1?'disabled':'')+'>Siguiente <i class="fa-solid fa-chevron-right"></i></button></div>';
+ else content='<div class="lc-mobile-alert-list-rows">'+cards.map(x=>x.list).join('')+'</div>';
+ host.innerHTML=toolbar+content;
+ host.onclick=e=>{
+  const viewBtn=e.target.closest('.lc-mobile-alert-view');if(viewBtn){alertViewMenuOpen=!alertViewMenuOpen;renderMobileAlerts();return;}
+  const modeBtn=e.target.closest('[data-alert-view]');if(modeBtn){alertViewMode=modeBtn.dataset.alertView;alertViewMenuOpen=false;if(alertViewMode==='grid')alertGridPage=0;alertSingleIndex=Math.min(alertSingleIndex,Math.max(0,cards.length-1));renderMobileAlerts();return;}
+  const gridStep=e.target.closest('[data-grid-step]');if(gridStep){alertGridPage=Math.max(0,Math.min(gridPages-1,alertGridPage+Number(gridStep.dataset.gridStep)));renderMobileAlerts();return;}
+  const step=e.target.closest('[data-node-step]');if(step){alertSingleIndex=Math.max(0,Math.min(cards.length-1,alertSingleIndex+Number(step.dataset.nodeStep)));renderMobileAlerts();return;}
+  const open=e.target.closest('[data-open-node]');if(open){alertSingleIndex=Number(open.dataset.openNode)||0;alertViewMode='single';alertViewMenuOpen=false;renderMobileAlerts();return;}
+  const btn=e.target.closest('.lc-alert-ip-toggle');if(btn){const wrap=btn.closest('.lc-alert-ip-wrap'),value=wrap?.querySelector('.lc-alert-ip');if(!value)return;const ip=value.dataset.ip,visible=btn.getAttribute('aria-pressed')==='true';if(visible)visibleAlertIps.delete(ip);else visibleAlertIps.add(ip);value.textContent=visible?'•••.•••.•••.•••':ip;btn.setAttribute('aria-pressed',String(!visible));btn.setAttribute('aria-label',visible?'Mostrar IP':'Ocultar IP');btn.innerHTML='<i class="fa-solid fa-eye'+(visible?'':'-slash')+'"></i>';}
+ };
+ }
+
  document.addEventListener('click',e=>{if(!root.classList.contains('lc-native-app'))return;const b=e.target.closest('#vehiculos-pwa-filter-toggle');if(!b)return;const panel=document.querySelector('#sec-vehiculos .family-reg-section');if(!panel)return;const open=!panel.classList.contains('is-open');panel.classList.toggle('is-open',open);b.setAttribute('aria-expanded',String(open));if(open)$('vehiculos-filtro')?.focus();});
  function sync(){if(!$('lc-app-home'))addShell();const u=getUser(),authenticated=!!(u&&typeof u==='object'&&Object.keys(u).length);if(!authenticated){root.classList.remove('lc-app-home-active','lc-app-authenticated');$('lc-app-module-drawer')?.classList.remove('open');return;}root.classList.add('lc-app-authenticated');if(activeTab()==='dashboard')showHome();else{root.classList.remove('lc-app-home-active');setActive(activeTab());}setGreeting();refreshModules();if(activeTab()==='electricidad')renderMobileAlerts();}
- document.addEventListener('click',e=>{if(e.target.closest('#sidebar a.nav-link'))setTimeout(sync,120);});const main=$('main-content');if(main&&window.MutationObserver)new MutationObserver(()=>{if(getUser())setTimeout(sync,0);}).observe(main,{subtree:true,attributes:true,attributeFilter:['class']});
+ document.addEventListener('click',e=>{if(e.target.closest('#sidebar a.nav-link')){visibleAlertIps.clear();setTimeout(sync,120);}});const main=$('main-content');if(main&&window.MutationObserver)new MutationObserver(()=>{if(getUser())setTimeout(sync,0);}).observe(main,{subtree:true,attributes:true,attributeFilter:['class']});
  const media=window.matchMedia('(prefers-color-scheme: dark)'),updateTheme=()=>{const theme=media.matches?'dark':'light';root.setAttribute('data-bs-theme',theme);root.style.colorScheme=theme;const logo=$('lc-app-main-logo');if(logo)logo.src=theme==='dark'?'./img/logotemaoscuro.png':'./img/logotemaclaro.png';};updateTheme();new MutationObserver(()=>{const theme=media.matches?'dark':'light';if(root.getAttribute('data-bs-theme')!==theme)root.setAttribute('data-bs-theme',theme);const logo=$('lc-app-main-logo');if(logo)logo.src=theme==='dark'?'./img/logotemaoscuro.png':'./img/logotemaclaro.png';}).observe(root,{attributes:true,attributeFilter:['data-bs-theme','data-theme','class']});media.addEventListener?.('change',updateTheme);
  const start=()=>{addShell();sync();updateTheme();};if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});else start();setInterval(()=>{if($('lc-app-datetime')&&getUser())$('lc-app-datetime').textContent=dateTimeText();if(activeTab()==='electricidad')renderMobileAlerts();},1000);
 })();
@@ -26596,4 +27362,282 @@ html[data-bs-theme="dark"] #mi-report-text{background:#10283b!important;color:#e
   html.lc-native-app #sec-electricidad .lc-mobile-alert-actions button:nth-child(3){background:linear-gradient(135deg,#ef4444,#b91c1c)!important}
 }
 </style>
+<div id="mi-map-picker-modal" class="mi-map-picker-overlay" aria-hidden="true">
+ <section class="mi-map-picker-dialog" role="dialog" aria-modal="true" aria-labelledby="mi-map-picker-title">
+  <header class="mi-map-picker-header"><div><strong id="mi-map-picker-title"><i class="fa-solid fa-map-location-dot me-2" style="color:#2563eb"></i>Seleccionar ubicación</strong><small id="mi-map-picker-subtitle">Toca el mapa para marcar el punto exacto.</small></div><div class="mi-map-header-actions"><button type="button" id="mi-map-picker-gps" class="mi-map-gps-btn" onclick="miLocateMapPickerGPS()"><i class="fa-solid fa-location-crosshairs"></i> Mi ubicación</button><button type="button" id="mi-map-picker-open-native" class="mi-map-native-btn" onclick="miOpenMapPickerInPhoneMaps()" title="Abrir la ubicación seleccionada en la aplicación de mapas"><i class="fa-solid fa-arrow-up-right-from-square"></i> Maps</button><button type="button" class="mi-map-picker-close" onclick="miCloseMapPicker()" aria-label="Cerrar mapa"><i class="fa-solid fa-xmark"></i></button></div></header>
+  <div id="mi-map-picker-canvas" class="mi-map-picker-canvas"></div>
+  <div class="mi-map-picker-footer"><span id="mi-map-picker-coord">Selecciona un punto en el mapa</span><div><button type="button" class="btn btn-outline-secondary btn-sm" onclick="miCloseMapPicker()">Cancelar</button><button type="button" class="btn btn-outline-primary btn-sm" id="mi-map-picker-copy" onclick="miCopyMapPickerCoords()" disabled><i class="fa-regular fa-copy me-1"></i>Copiar</button><button type="button" class="btn btn-primary btn-sm" id="mi-map-picker-confirm" onclick="miConfirmMapPicker()" disabled>Usar coordenadas</button></div></div>
+ </section>
+</div>
+
+
+<style id="lc-energy-flow-redesign-v9">
+/* Diagrama de energía: fuentes a la izquierda, inversor al centro, consumo a la derecha */
+html.lc-native-app #sec-electricidad .lc-energy-flow{display:grid!important;grid-template-columns:minmax(78px,1fr) minmax(86px,1.12fr) minmax(72px,1fr);grid-template-rows:64px 64px 58px auto;column-gap:7px;row-gap:3px;align-items:center;position:relative;min-height:224px;padding:13px 10px 10px!important;border:1px solid rgba(100,116,139,.22)!important;border-radius:16px!important;background:radial-gradient(circle at 50% 42%,rgba(59,130,246,.09),transparent 42%),linear-gradient(145deg,rgba(15,23,42,.025),rgba(14,165,233,.055))!important;overflow:hidden!important;isolation:isolate}
+html.lc-native-app #sec-electricidad .lc-energy-flow-route{display:contents!important}
+html.lc-native-app #sec-electricidad .lc-energy-flow-route>.lc-energy-flow-node:first-child{grid-column:1;grid-row:1;justify-self:center;align-self:center}
+html.lc-native-app #sec-electricidad .lc-energy-flow-route>.lc-energy-flow-node.inverter{grid-column:2;grid-row:1 / span 2;justify-self:center;align-self:center;z-index:3}
+html.lc-native-app #sec-electricidad .lc-energy-flow-route>.lc-energy-flow-node.house{grid-column:3;grid-row:1 / span 2;justify-self:center;align-self:center}
+html.lc-native-app #sec-electricidad .lc-energy-flow-route>.lc-energy-flow-line{position:absolute;z-index:1;height:4px;min-width:0;border-radius:10px;overflow:hidden}
+html.lc-native-app #sec-electricidad .lc-energy-flow-route>.lc-energy-flow-line:first-of-type{left:calc(27% + 2px);top:43px;width:calc(23% - 2px)}
+html.lc-native-app #sec-electricidad .lc-energy-flow-route>.lc-energy-flow-line:nth-of-type(2){left:calc(61% + 1px);top:43px;width:calc(20% - 1px)}
+html.lc-native-app #sec-electricidad .lc-energy-flow-solar{grid-column:1;grid-row:2;align-self:center;justify-self:center;width:100%;min-height:56px;margin:0!important;padding:0!important;display:flex;align-items:center;justify-content:center;position:relative}
+html.lc-native-app #sec-electricidad .lc-energy-flow-node.solar{position:relative;z-index:2}
+html.lc-native-app #sec-electricidad .lc-energy-flow-solar-elbow{position:absolute!important;left:calc(100% - 4px)!important;right:auto!important;top:50%!important;width:calc(100% + 9px)!important;height:0!important;border:0!important;display:block!important;overflow:visible!important}
+html.lc-native-app #sec-electricidad .lc-energy-flow-solar-elbow i{position:absolute!important;left:0!important;top:-30px!important;width:100%!important;height:30px!important;border:0!important;border-left:3px solid rgba(234,179,8,.9)!important;border-top:3px solid rgba(234,179,8,.9)!important;border-top-left-radius:12px!important}
+html.lc-native-app #sec-electricidad .lc-energy-flow-solar-elbow i:after{content:"";position:absolute;left:-5px;top:-5px;width:9px;height:9px;border-radius:50%;background:#facc15;box-shadow:0 0 10px #facc15;animation:lcSolarFeedV9 1.7s linear infinite}
+html.lc-native-app #sec-electricidad .lc-energy-flow-branch{grid-column:2;grid-row:3;justify-self:center;align-self:start;margin:0!important;transform:none!important;min-height:0;z-index:2}
+html.lc-native-app #sec-electricidad .lc-energy-flow-branch-line{height:20px!important}
+html.lc-native-app #sec-electricidad .lc-energy-flow-caption{grid-column:1/-1;grid-row:4;margin:4px 0 0!important;padding-top:6px;border-top:1px solid rgba(100,116,139,.15);font-size:8px!important;letter-spacing:.045em}
+html.lc-native-app #sec-electricidad .lc-energy-flow-node{min-width:0;gap:5px;color:var(--bs-body-color)}
+html.lc-native-app #sec-electricidad .lc-energy-flow-node>i{width:38px;height:38px;border-radius:12px;font-size:16px;box-shadow:0 4px 12px rgba(15,23,42,.08)}
+html.lc-native-app #sec-electricidad .lc-energy-flow-node small{font-size:8px;white-space:nowrap;font-weight:850;letter-spacing:.04em}
+html.lc-native-app #sec-electricidad .lc-energy-flow-node.inverter>i{width:52px;height:52px;border-radius:15px;font-size:22px;color:#16a34a;background:linear-gradient(145deg,rgba(34,197,94,.2),rgba(16,185,129,.08));border:1px solid rgba(34,197,94,.3)}
+html.lc-native-app #sec-electricidad .lc-energy-flow-node.solar>i{color:#ca8a04;background:rgba(250,204,21,.17)}
+html.lc-native-app #sec-electricidad .lc-energy-flow-node.battery>i{color:#0d9488;background:rgba(20,184,166,.14)}
+html.lc-native-app #sec-electricidad .lc-energy-flow-node.house>i{color:#2563eb;background:rgba(37,99,235,.12)}
+html.lc-native-app #sec-electricidad .lc-energy-flow-route>.lc-energy-flow-line i{width:42%;height:100%;left:-45%;top:0;background:linear-gradient(90deg,transparent,#22c55e,#38bdf8);border-radius:8px;animation:lcEnergyForward 1.35s linear infinite}
+html.lc-native-app #sec-electricidad .lc-energy-flow.charge .lc-energy-flow-route>.lc-energy-flow-line:first-of-type i{background:linear-gradient(90deg,transparent,#60a5fa,#2563eb)}
+html.lc-native-app #sec-electricidad .lc-energy-flow.discharge .lc-energy-flow-route>.lc-energy-flow-line i{background:linear-gradient(90deg,transparent,#f59e0b,#ef4444);animation:lcEnergyReverse 1.2s linear infinite}
+html.lc-native-app #sec-electricidad .lc-energy-flow.unknown .lc-energy-flow-route>.lc-energy-flow-line i{display:none}
+@keyframes lcSolarFeedV9{0%{transform:translate(0,28px);opacity:0}38%{transform:translate(0,0);opacity:1}100%{transform:translate(calc(100% - 5px),0);opacity:1}}
+@media(max-width:390px){html.lc-native-app #sec-electricidad .lc-energy-flow{grid-template-columns:minmax(68px,1fr) minmax(76px,1.08fr) minmax(64px,1fr);column-gap:3px;padding-left:6px!important;padding-right:6px!important}html.lc-native-app #sec-electricidad .lc-energy-flow-node>i{width:33px;height:33px}html.lc-native-app #sec-electricidad .lc-energy-flow-node.inverter>i{width:46px;height:46px}html.lc-native-app #sec-electricidad .lc-energy-flow-route>.lc-energy-flow-line:first-of-type{left:calc(26% + 1px);width:calc(24% - 1px)}html.lc-native-app #sec-electricidad .lc-energy-flow-route>.lc-energy-flow-line:nth-of-type(2){left:calc(60% + 1px);width:calc(21% - 1px)}}
+@media(prefers-reduced-motion:reduce){html.lc-native-app #sec-electricidad .lc-energy-flow *{animation:none!important;transition:none!important}}
+</style>
+
+<style id="lc-energy-flow-reference-layout-v11">
+html.lc-native-app #sec-electricidad .lc-energy-flow{
+  position:relative!important;isolation:isolate!important;display:grid!important;
+  grid-template-columns:repeat(3,minmax(0,1fr))!important;
+  grid-template-rows:144px 116px auto!important;column-gap:0!important;row-gap:0!important;
+  width:100%!important;min-height:292px!important;padding:8px 4px 10px!important;
+  margin:12px 0!important;overflow:hidden!important;border:1px solid rgba(100,116,139,.18)!important;
+  border-radius:18px!important;background:linear-gradient(145deg,rgba(248,250,252,.96),rgba(241,245,249,.84))!important;
+  box-sizing:border-box!important;
+}
+html.lc-native-app.dark #sec-electricidad .lc-energy-flow,
+html.lc-native-app[data-bs-theme="dark"] #sec-electricidad .lc-energy-flow{
+  background:linear-gradient(145deg,rgba(15,23,42,.88),rgba(30,41,59,.82))!important;
+}
+html.lc-native-app #sec-electricidad .lc-energy-flow-wiring{
+  position:absolute!important;inset:8px 4px auto!important;width:calc(100% - 8px)!important;height:274px!important;
+  z-index:0!important;overflow:visible!important;pointer-events:none!important;
+}
+html.lc-native-app #sec-electricidad .lc-energy-flow-wiring path{
+  fill:none!important;stroke-linecap:round!important;stroke-linejoin:round!important;vector-effect:non-scaling-stroke!important;
+}
+html.lc-native-app #sec-electricidad .lc-energy-flow-wiring .wire-base{stroke:#94a3b8!important;stroke-width:3.2!important;opacity:.65!important}
+html.lc-native-app #sec-electricidad .lc-energy-flow-wiring .wire-red,
+html.lc-native-app #sec-electricidad .lc-energy-flow-wiring .wire-solar,
+html.lc-native-app #sec-electricidad .lc-energy-flow-wiring .wire-output,
+html.lc-native-app #sec-electricidad .lc-energy-flow-wiring .wire-battery-charge,
+html.lc-native-app #sec-electricidad .lc-energy-flow-wiring .wire-battery-discharge{
+  stroke-width:3.4!important;stroke-dasharray:9 12!important;opacity:0!important;
+}
+html.lc-native-app #sec-electricidad .lc-energy-flow.source-grid .wire-red{stroke:#3b82f6!important;opacity:1!important;animation:lcFlowDashV11 1.25s linear infinite!important}
+html.lc-native-app #sec-electricidad .lc-energy-flow.source-solar .wire-solar{stroke:#eab308!important;opacity:1!important;animation:lcFlowDashV11 1.05s linear infinite!important}
+html.lc-native-app #sec-electricidad .lc-energy-flow:not(.source-grid) .wire-red,
+html.lc-native-app #sec-electricidad .lc-energy-flow:not(.source-solar) .wire-solar{opacity:0!important;animation:none!important}
+html.lc-native-app #sec-electricidad .lc-energy-flow.charge .wire-output,
+html.lc-native-app #sec-electricidad .lc-energy-flow.bypass .wire-output,
+html.lc-native-app #sec-electricidad .lc-energy-flow.discharge .wire-output{stroke:#22c55e!important;opacity:1!important;animation:lcFlowDashV11 1.15s linear infinite!important}
+html.lc-native-app #sec-electricidad .lc-energy-flow.charge .wire-battery-charge{stroke:#14b8a6!important;opacity:1!important;animation:lcFlowDashV11 1.2s linear infinite!important}
+html.lc-native-app #sec-electricidad .lc-energy-flow.discharge .wire-battery-discharge{stroke:#14b8a6!important;opacity:1!important;animation:lcFlowDashV11 1.2s linear infinite!important}
+html.lc-native-app #sec-electricidad .lc-energy-flow.inactive .lc-energy-flow-wiring path{opacity:0!important;animation:none!important}
+html.lc-native-app #sec-electricidad .lc-energy-flow.inactive .lc-energy-flow-wiring .wire-base{opacity:0!important}
+html.lc-native-app #sec-electricidad .lc-energy-flow.inactive .lc-energy-flow-node{filter:grayscale(.72)!important;opacity:.58!important}
+@keyframes lcFlowDashV11{to{stroke-dashoffset:-42}}
+html.lc-native-app #sec-electricidad .lc-energy-flow-node{
+  position:relative!important;z-index:2!important;display:flex!important;flex-direction:column!important;
+  align-items:center!important;justify-content:center!important;gap:7px!important;min-width:0!important;
+  margin:0!important;padding:8px 2px!important;text-align:center!important;background:transparent!important;
+}
+html.lc-native-app #sec-electricidad .lc-energy-flow-node.red{grid-column:1!important;grid-row:1!important}
+html.lc-native-app #sec-electricidad .lc-energy-flow-node.inverter{grid-column:2!important;grid-row:1!important}
+html.lc-native-app #sec-electricidad .lc-energy-flow-node.house{grid-column:3!important;grid-row:1!important}
+html.lc-native-app #sec-electricidad .lc-energy-flow-node.solar{grid-column:1!important;grid-row:2!important}
+html.lc-native-app #sec-electricidad .lc-energy-flow-node.battery{grid-column:2!important;grid-row:2!important}
+html.lc-native-app #sec-electricidad .lc-energy-flow-node>i{
+  display:flex!important;align-items:center!important;justify-content:center!important;width:48px!important;height:48px!important;
+  border-radius:14px!important;font-size:21px!important;background:rgba(100,116,139,.12)!important;
+  box-shadow:0 5px 14px rgba(15,23,42,.09)!important;border:1px solid rgba(100,116,139,.18)!important;
+}
+html.lc-native-app #sec-electricidad .lc-energy-flow-node.red>i{color:#2563eb!important;background:rgba(59,130,246,.13)!important}
+html.lc-native-app #sec-electricidad .lc-energy-flow-node.inverter>i{width:58px!important;height:58px!important;font-size:26px!important;color:#16a34a!important;background:rgba(34,197,94,.15)!important;border-color:rgba(34,197,94,.35)!important}
+html.lc-native-app #sec-electricidad .lc-energy-flow-node.house>i{color:#2563eb!important;background:rgba(37,99,235,.13)!important}
+html.lc-native-app #sec-electricidad .lc-energy-flow-node.solar>i{color:#ca8a04!important;background:rgba(250,204,21,.18)!important}
+html.lc-native-app #sec-electricidad .lc-energy-flow-node.battery>i{color:#0d9488!important;background:rgba(20,184,166,.14)!important}
+html.lc-native-app #sec-electricidad .lc-energy-flow-node small{
+  display:block!important;font-size:9px!important;line-height:1.15!important;font-weight:850!important;
+  letter-spacing:.035em!important;white-space:normal!important;color:var(--bs-body-color)!important;
+}
+html.lc-native-app #sec-electricidad .lc-energy-flow-caption{
+  grid-column:1/-1!important;grid-row:3!important;align-self:center!important;justify-self:stretch!important;
+  margin:2px 5px 0!important;padding:9px 4px 0!important;border-top:1px solid rgba(100,116,139,.2)!important;
+  font-size:8px!important;line-height:1.35!important;text-align:center!important;letter-spacing:.04em!important;
+  font-weight:800!important;color:var(--bs-secondary-color)!important;
+}
+@media(max-width:390px){
+ html.lc-native-app #sec-electricidad .lc-energy-flow{grid-template-rows:144px 116px auto!important;min-height:270px!important}
+ html.lc-native-app #sec-electricidad .lc-energy-flow-wiring{height:274px!important}
+ html.lc-native-app #sec-electricidad .lc-energy-flow-node>i{width:40px!important;height:40px!important;font-size:18px!important}
+ html.lc-native-app #sec-electricidad .lc-energy-flow-node.inverter>i{width:48px!important;height:48px!important;font-size:22px!important}
+ html.lc-native-app #sec-electricidad .lc-energy-flow-node small{font-size:8px!important}
+}
+@media(prefers-reduced-motion:reduce){html.lc-native-app #sec-electricidad .lc-energy-flow-wiring path{animation:none!important}}
+
+
+/* Ajuste compacto y simulación independiente de fuentes de energía */
+html.lc-native-app #sec-electricidad .lc-energy-flow{
+  grid-template-rows:88px 76px auto!important;
+  min-height:0!important;
+  padding:5px 4px 6px!important;
+  margin:7px 0!important;
+  row-gap:0!important;
+  border-radius:14px!important;
+}
+html.lc-native-app #sec-electricidad .lc-energy-flow-wiring{
+  inset:5px 4px auto!important;
+  height:174px!important;
+}
+html.lc-native-app #sec-electricidad .lc-energy-flow-node{
+  gap:3px!important;
+  padding:3px 2px!important;
+}
+html.lc-native-app #sec-electricidad .lc-energy-flow-node>i{
+  width:36px!important;height:36px!important;border-radius:11px!important;font-size:16px!important;
+}
+html.lc-native-app #sec-electricidad .lc-energy-flow-node.inverter>i{
+  width:43px!important;height:43px!important;font-size:20px!important;
+}
+html.lc-native-app #sec-electricidad .lc-energy-flow-node small{
+  font-size:8px!important;line-height:1.1!important;
+}
+html.lc-native-app #sec-electricidad .lc-energy-flow-caption{
+  margin:1px 4px 0!important;padding:5px 3px 0!important;font-size:7.5px!important;
+}
+html.lc-native-app #sec-electricidad .lc-energy-flow:not(.source-solar) .lc-energy-flow-node.solar{
+  opacity:.48!important;filter:saturate(.45)!important;
+}
+html.lc-native-app #sec-electricidad .lc-energy-flow:not(.source-grid) .lc-energy-flow-node.red{
+  opacity:.48!important;filter:saturate(.4)!important;
+}
+html.lc-native-app #sec-electricidad .lc-energy-flow.charge .wire-battery-charge,
+html.lc-native-app #sec-electricidad .lc-energy-flow.bypass .wire-battery-charge{stroke:#14b8a6!important;opacity:1!important;animation:lcFlowDashV11 1.2s linear infinite!important}
+html.lc-native-app #sec-electricidad .lc-energy-flow.discharge .wire-battery-discharge{stroke:#14b8a6!important;opacity:1!important;animation:lcFlowDashV11 1.2s linear infinite!important}
+html.lc-native-app #sec-electricidad .lc-energy-flow.discharge .wire-battery-charge{opacity:0!important;animation:none!important}
+html.lc-native-app #sec-electricidad .lc-energy-flow.charge .wire-battery-discharge,
+html.lc-native-app #sec-electricidad .lc-energy-flow.bypass .wire-battery-discharge{opacity:0!important;animation:none!important}
+@media(max-width:390px){
+ html.lc-native-app #sec-electricidad .lc-energy-flow{grid-template-rows:82px 70px auto!important;min-height:0!important}
+ html.lc-native-app #sec-electricidad .lc-energy-flow-wiring{height:174px!important}
+ html.lc-native-app #sec-electricidad .lc-energy-flow-node>i{width:32px!important;height:32px!important;font-size:15px!important}
+ html.lc-native-app #sec-electricidad .lc-energy-flow-node.inverter>i{width:39px!important;height:39px!important;font-size:18px!important}
+ html.lc-native-app #sec-electricidad .lc-energy-flow-node small{font-size:7px!important}
+}
+</style>
 </body></html>
+
+<style id="lc-pwa-electricity-nodes-fullwidth-v1">
+/* PWA · Alertas: eliminar el panel contenedor y extender las tarjetas de nodos a todo el ancho disponible. */
+@media (max-width:767.98px){
+ html.lc-native-app #sec-electricidad{position:relative!important;padding:0!important;margin:0!important;background:transparent!important;overflow:visible!important}
+ html.lc-native-app #sec-electricidad>.electricity-shell{width:calc(100% + 48px)!important;max-width:none!important;margin:0 0 0 -24px!important;padding:0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;overflow:visible!important}
+ html.lc-native-app #sec-electricidad .electricity-panel,
+ html.lc-native-app #sec-electricidad .electricity-panel:has(.lc-mobile-alert-list){width:100%!important;max-width:none!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
+ html.lc-native-app #sec-electricidad #lc-mobile-alert-list{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:10px!important;width:100%!important;max-width:none!important;margin:0!important;padding:48px 0 12px!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
+ html.lc-native-app #sec-electricidad .lc-mobile-alert-toolbar{position:absolute!important;z-index:8!important;top:0!important;right:0!important;display:flex!important;justify-content:flex-end!important;align-items:center!important;width:auto!important;margin:0!important;padding:0!important;background:transparent!important}
+ html.lc-native-app #sec-electricidad .lc-mobile-alert-add{display:grid!important;place-items:center!important;flex:0 0 38px!important;width:38px!important;height:38px!important;min-height:38px!important;padding:0!important;margin:0!important;border-radius:11px!important;line-height:1!important}
+ html.lc-native-app #sec-electricidad .lc-mobile-alert-add i{display:block!important;margin:0!important;font-size:17px!important;line-height:1!important}
+ html.lc-native-app #sec-electricidad .lc-mobile-alert-card{width:100%!important;max-width:none!important;min-width:0!important;margin:0!important;border-radius:14px!important}
+ html.lc-native-app #sec-electricidad .lc-mobile-alert-toolbar{gap:7px!important}
+ html.lc-native-app #sec-electricidad .lc-mobile-alert-view{display:grid!important;place-items:center!important;width:38px!important;height:38px!important;border:1px solid rgba(148,163,184,.35)!important;border-radius:11px!important;background:var(--bs-body-bg)!important;color:var(--bs-emphasis-color)!important;font-size:16px!important}
+ html.lc-native-app #sec-electricidad .lc-mobile-alert-view-menu{position:absolute!important;right:44px!important;top:44px!important;z-index:20!important;display:flex!important;flex-direction:column!important;gap:4px!important;min-width:145px!important;padding:6px!important;border:1px solid var(--bs-border-color)!important;border-radius:12px!important;background:var(--bs-body-bg)!important;box-shadow:0 8px 24px rgba(0,0,0,.2)!important}
+ html.lc-native-app #sec-electricidad .lc-mobile-alert-view-menu[hidden]{display:none!important}
+ html.lc-native-app #sec-electricidad .lc-mobile-alert-view-menu button{display:flex!important;align-items:center!important;gap:9px!important;padding:9px!important;border:0!important;border-radius:8px!important;background:transparent!important;color:var(--bs-emphasis-color)!important;text-align:left!important;font-size:11px!important}
+ html.lc-native-app #sec-electricidad .lc-mobile-alert-view-menu button.active{background:var(--bs-primary-bg-subtle)!important;color:var(--bs-primary)!important;font-weight:800!important}
+ html.lc-native-app #sec-electricidad .lc-mobile-alert-single-nav{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:6px!important;margin:0 0 8px!important}
+ html.lc-native-app #sec-electricidad .lc-mobile-alert-single-nav button{display:flex!important;align-items:center!important;gap:5px!important;padding:7px 9px!important;border:1px solid var(--bs-border-color)!important;border-radius:9px!important;background:var(--bs-body-bg)!important;color:var(--bs-emphasis-color)!important;font-size:9px!important;font-weight:750!important}
+ html.lc-native-app #sec-electricidad .lc-mobile-alert-single-nav button:disabled{opacity:.35!important}
+ html.lc-native-app #sec-electricidad .lc-mobile-alert-single-nav span{font-size:8px!important;font-weight:850!important;letter-spacing:.04em!important;color:var(--bs-secondary-color)!important}
+ html.lc-native-app #sec-electricidad .lc-mobile-alert-grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;grid-template-rows:repeat(2,minmax(0,1fr))!important;gap:8px!important;min-height:calc(100dvh - 205px)!important;align-content:stretch!important}
+ html.lc-native-app #sec-electricidad .lc-mobile-alert-mini{display:flex!important;flex-direction:column!important;align-items:flex-start!important;justify-content:flex-start!important;gap:5px!important;min-width:0!important;min-height:0!important;padding:9px!important;border:1px solid var(--bs-border-color)!important;border-radius:12px!important;background:var(--bs-body-bg)!important;color:var(--bs-emphasis-color)!important;text-align:left!important;overflow:hidden!important}
+ html.lc-native-app #sec-electricidad .lc-mobile-alert-mini>strong{font-size:10px!important;line-height:1.25!important;overflow-wrap:anywhere!important}
+ html.lc-native-app #sec-electricidad .lc-mobile-alert-mini>small{font-size:8px!important;color:var(--bs-secondary-color)!important;line-height:1.3!important}
+ html.lc-native-app #sec-electricidad .lc-mobile-alert-mini-meta{display:flex!important;align-items:center!important;gap:4px!important;flex-wrap:wrap!important;font-size:7px!important;color:var(--bs-secondary-color)!important;overflow-wrap:anywhere!important}
+ html.lc-native-app #sec-electricidad .lc-mobile-alert-status{font-size:7px!important;padding:3px 5px!important;border-radius:6px!important;white-space:normal!important}
+ html.lc-native-app #sec-electricidad .lc-mobile-alert-list-rows{display:flex!important;flex-direction:column!important;gap:6px!important}
+ html.lc-native-app #sec-electricidad .lc-mobile-alert-list-row{display:flex!important;align-items:center!important;gap:8px!important;width:100%!important;min-width:0!important;padding:10px!important;border:1px solid var(--bs-border-color)!important;border-radius:11px!important;background:var(--bs-body-bg)!important;color:var(--bs-emphasis-color)!important;text-align:left!important}
+ html.lc-native-app #sec-electricidad .lc-mobile-alert-list-icon{display:grid!important;place-items:center!important;flex:0 0 32px!important;width:32px!important;height:32px!important;border-radius:9px!important;background:var(--bs-tertiary-bg)!important;color:var(--bs-primary)!important}
+ html.lc-native-app #sec-electricidad .lc-mobile-alert-list-copy{display:flex!important;flex:1!important;flex-direction:column!important;min-width:0!important;gap:3px!important}
+ html.lc-native-app #sec-electricidad .lc-mobile-alert-list-copy strong{font-size:10px!important;overflow-wrap:anywhere!important}
+ html.lc-native-app #sec-electricidad .lc-mobile-alert-list-copy small{font-size:8px!important;color:var(--bs-secondary-color)!important;overflow-wrap:anywhere!important}
+ html.lc-native-app #sec-electricidad .lc-mobile-equipment-data{display:grid!important;grid-template-columns:1fr 1fr!important;gap:6px!important;margin:8px 0!important}
+ html.lc-native-app #sec-electricidad .lc-mobile-equipment-data>div{display:flex!important;align-items:flex-start!important;gap:6px!important;min-width:0!important;padding:8px!important;border:1px solid var(--bs-border-color)!important;border-radius:9px!important;background:var(--bs-tertiary-bg)!important}
+ html.lc-native-app #sec-electricidad .lc-mobile-equipment-data>div>i{font-size:12px!important;color:var(--bs-primary)!important;margin-top:2px!important}
+ html.lc-native-app #sec-electricidad .lc-mobile-equipment-data span{display:flex!important;flex-direction:column!important;gap:3px!important;min-width:0!important}
+ html.lc-native-app #sec-electricidad .lc-mobile-equipment-data small{font-size:7px!important;font-weight:850!important;color:var(--bs-secondary-color)!important}
+ html.lc-native-app #sec-electricidad .lc-mobile-equipment-data strong{font-size:9px!important;line-height:1.25!important;overflow-wrap:anywhere!important}
+}
+</style>
+
+
+<style id="lc-pwa-alertas-card-safe-gutters-v2">
+/* Alertas PWA: cancelar el ensanchamiento full-bleed heredado y crear márgenes reales a ambos lados. */
+@media (max-width: 767.98px){
+  html.lc-native-app #sec-electricidad{
+    box-sizing:border-box!important;
+    width:100%!important;
+    max-width:100%!important;
+    margin:0!important;
+    padding:0!important;
+    overflow-x:clip!important;
+  }
+  html.lc-native-app #sec-electricidad>.electricity-shell{
+    box-sizing:border-box!important;
+    width:100%!important;
+    max-width:100%!important;
+    min-width:0!important;
+    margin:0!important;
+    padding:0!important;
+    transform:none!important;
+  }
+  html.lc-native-app #sec-electricidad .electricity-panel,
+  html.lc-native-app #sec-electricidad .electricity-panel:has(#lc-mobile-alert-list),
+  html.lc-native-app #sec-electricidad .electricity-panel:has(.lc-mobile-alert-list){
+    box-sizing:border-box!important;
+    width:100%!important;
+    max-width:100%!important;
+    min-width:0!important;
+    margin:0!important;
+    padding:0!important;
+  }
+  html.lc-native-app #sec-electricidad #lc-mobile-alert-list,
+  html.lc-native-app #sec-electricidad .lc-mobile-alert-list{
+    display:grid!important;
+    box-sizing:border-box!important;
+    grid-template-columns:minmax(0,1fr)!important;
+    gap:10px!important;
+    width:calc(100% - 20px)!important;
+    max-width:calc(100% - 20px)!important;
+    min-width:0!important;
+    margin:0 10px!important;
+    padding:48px 0 12px!important;
+    border:0!important;
+    border-radius:0!important;
+    background:transparent!important;
+    box-shadow:none!important;
+  }
+  html.lc-native-app #sec-electricidad .lc-mobile-alert-card{
+    display:block!important;
+    box-sizing:border-box!important;
+    width:100%!important;
+    max-width:100%!important;
+    min-width:0!important;
+    margin:0!important;
+    border:1px solid var(--bs-border-color,#cbd5e1)!important;
+    border-radius:14px!important;
+    overflow:visible!important;
+  }
+}
+</style>
