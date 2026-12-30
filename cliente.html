@@ -1823,7 +1823,7 @@ body.sidebar-collapsed #sidebar.active{ margin-left: calc(var(--sidebar-width) *
 #sec-servicios details.ps-compact-section{ border: 1px solid var(--border-color); border-radius: 12px; background: rgba(100,116,139,.035); margin-bottom: 10px; overflow: hidden; }
 #sec-servicios details.ps-compact-section>summary{ list-style: none; cursor: pointer; padding: 10px 12px; font-weight: 700; font-size: .78rem; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 #sec-servicios details.ps-compact-section>summary::-webkit-details-marker{ display: none; }
-#sec-servicios details.ps-compact-section>summary::after{ content: "\\f078"; font-family: "Font Awesome 7 Free"; font-weight: 900; font-size: .65rem; transition: transform .2s ease; color: var(--text-muted); }
+#sec-servicios details.ps-compact-section>summary::after{ content: " class="mi-list-avatar${r.foto_perfil_url?\' mi-photo-zoom\':\'\'}" ${r.foto_perfil_url?\'role="button" tabindex="0" aria-label="Ampliar fotografía de \'+esc(r.nombre_cliente||\'cliente\')+\'"\':\'\'}\f078"; font-family: "Font Awesome 7 Free"; font-weight: 900; font-size: .65rem; transition: transform .2s ease; color: var(--text-muted); }
 #sec-servicios details.ps-compact-section[open]>summary::after{ transform: rotate(180deg); }
 #sec-servicios .ps-compact-body{ padding: 0 10px 10px; }
 #sec-servicios .ps-client-search-box{ margin-bottom: 8px !important; padding: 8px !important; border-radius: 10px !important; }
@@ -6121,6 +6121,124 @@ html.lc-native-app .lc-nexus-stat.traffic small{font-size:5.5px;line-height:1.05
 
 
 
+
+
+
+<style id="ola-installation-profile-company-layout">
+/* Estructura base del encabezado del formulario: dos columnas en una sola fila. */
+#mi-form-modal #mi-form .mi-profile-company-row{
+  grid-column:1 / -1 !important;
+  display:grid !important;
+  grid-template-columns:minmax(0, 1fr) minmax(0, 1fr) !important;
+  align-items:center !important;
+  gap:14px !important;
+  width:100% !important;
+  min-width:0 !important;
+  padding:2px 0 10px !important;
+}
+#mi-form-modal #mi-form .mi-profile-photo-panel{
+  display:flex !important;
+  align-items:center !important;
+  justify-content:flex-start !important;
+  width:100% !important;
+  min-width:0 !important;
+  min-height:38px !important;
+  margin:0 !important;
+  padding:0 !important;
+  border:0 !important;
+  background:transparent !important;
+}
+#mi-form-modal #mi-form .mi-profile-photo-wrap{
+  position:relative !important; display:flex !important; align-items:center !important;
+  justify-content:flex-start !important; gap:9px !important;
+  width:100% !important; min-width:0 !important;
+}
+/* Vista circular permanente: muestra el encuadre elegido antes de guardar. */
+#mi-form-modal #mi-form .mi-profile-photo-preview{
+  display:grid !important; flex:0 0 44px !important; place-items:center !important;
+  width:44px !important; height:44px !important; overflow:hidden !important;
+  border-radius:50% !important; border:2px solid #168ac0 !important;
+  background:linear-gradient(145deg,rgba(24,145,205,.12),rgba(28,180,133,.12)) !important;
+  box-shadow:0 2px 8px rgba(20,90,130,.13) !important;
+}
+#mi-form-modal #mi-form .mi-profile-photo-preview[hidden]{display:grid !important}
+#mi-form-modal #mi-form .mi-profile-photo-preview img{
+  display:block !important; width:100% !important; height:100% !important;
+  object-fit:cover !important; border-radius:50% !important;
+}
+#mi-form-modal #mi-form .mi-profile-photo-preview svg{width:22px !important;height:22px !important;fill:none !important;stroke:#168ac0 !important;stroke-width:1.7 !important}
+#mi-form-modal #mi-form .mi-profile-photo-add{
+  position:static !important; display:inline-flex !important; align-items:center !important;
+  justify-content:center !important; gap:7px !important; width:auto !important; max-width:100% !important;
+  min-width:0 !important; height:38px !important; padding:0 12px !important;
+  border:1px solid rgba(25,145,205,.32) !important; border-radius:9px !important;
+  background:linear-gradient(135deg,rgba(24,145,205,.13),rgba(28,180,133,.12)) !important;
+  color:var(--bs-body-color,#24435e) !important; font-size:10px !important; font-weight:850 !important;
+  white-space:nowrap !important; box-shadow:0 3px 10px rgba(20,90,130,.08) !important;
+}
+#mi-form-modal #mi-form .mi-profile-photo-add span{display:inline !important;white-space:nowrap !important}
+#mi-form-modal #mi-form .mi-profile-photo-add b{
+  position:static !important; display:inline-grid !important; flex:0 0 20px !important;
+  place-items:center !important; width:20px !important; height:20px !important;
+  border:0 !important; border-radius:7px !important; background:linear-gradient(135deg,#20b879,#0c9660) !important;
+  color:#fff !important; font-size:15px !important; line-height:1 !important;
+}
+#mi-form-modal #mi-form .mi-profile-photo-delete{right:auto !important;left:32px !important;top:-4px !important;width:18px !important;height:18px !important;z-index:2 !important}
+#mi-form-modal #mi-form #mi-ola-company-wrap{
+  display:flex !important; flex-direction:column !important; justify-content:center !important;
+  width:100% !important; min-width:0 !important; margin:0 !important; padding:0 !important;
+}
+#mi-form-modal #mi-form .mi-ola-company-heading{
+  display:flex !important; flex-direction:row !important; align-items:center !important;
+  justify-content:flex-start !important; gap:7px !important; min-width:0 !important;
+  margin:0 0 5px !important; white-space:nowrap !important;
+}
+#mi-form-modal #mi-form .mi-ola-company-heading label{
+  margin:0 !important; font-size:10px !important; font-weight:850 !important;
+  letter-spacing:.02em !important; line-height:1.2 !important; white-space:nowrap !important;
+}
+#mi-form-modal #mi-form .mi-ola-company-add{
+  flex:0 0 23px !important; width:23px !important; height:23px !important; padding:0 !important;
+  border:0 !important; border-radius:8px !important; display:inline-grid !important; place-items:center !important;
+  color:#fff !important; font-size:17px !important; font-weight:800 !important; line-height:1 !important;
+  background:linear-gradient(145deg,#2798e8,#1769c2) !important; cursor:pointer !important;
+}
+#mi-form-modal #mi-form #mi-ola-company{display:block !important;width:100% !important;min-width:0 !important;margin:0 !important}
+#mi-form-modal #mi-form .mi-profile-photo-menu{position:absolute;left:0;top:calc(100% + 7px);z-index:30;display:flex;gap:6px;padding:5px;border:1px solid rgba(75,115,150,.2);border-radius:12px;background:var(--bs-body-bg,#fff);box-shadow:0 8px 24px rgba(15,35,55,.18);white-space:nowrap}
+#mi-form-modal #mi-form .mi-profile-photo-menu[hidden]{display:none !important}
+#mi-form-modal #mi-form .mi-profile-photo-menu button{display:inline-flex;align-items:center;gap:6px;border:0;border-radius:8px;padding:7px 9px;background:rgba(25,132,190,.09);color:var(--bs-body-color,#24435e);font-size:10px;font-weight:800}
+#mi-form-modal #mi-form .mi-profile-photo-menu button i{color:#1685bf}
+@media(max-width:575px){
+  #mi-form-modal #mi-form .mi-profile-company-row{grid-template-columns:minmax(0,1fr) minmax(0,1fr) !important;gap:8px !important}
+  #mi-form-modal #mi-form .mi-profile-photo-preview{flex-basis:38px !important;width:38px !important;height:38px !important}
+  #mi-form-modal #mi-form .mi-profile-photo-wrap{gap:6px !important}
+  #mi-form-modal #mi-form .mi-profile-photo-add{height:34px !important;padding:0 7px !important;gap:4px !important;font-size:8px !important;letter-spacing:0 !important}
+  #mi-form-modal #mi-form .mi-profile-photo-add b{flex-basis:17px !important;width:17px !important;height:17px !important;font-size:13px !important}
+  #mi-form-modal #mi-form .mi-ola-company-heading{gap:4px !important}
+  #mi-form-modal #mi-form .mi-ola-company-heading label{font-size:8px !important;letter-spacing:0 !important}
+  #mi-form-modal #mi-form .mi-ola-company-add{width:21px !important;height:21px !important;flex-basis:21px !important}
+}
+@media(prefers-color-scheme:dark){#mi-form-modal #mi-form .mi-profile-photo-menu{border-color:rgba(120,170,210,.24);background:#172638}#mi-form-modal #mi-form .mi-profile-photo-menu button{color:#e6f2fc;background:rgba(80,150,200,.16)}}
+</style>
+
+<style id="lc-ola-photo-lightbox-detail-profile">
+#sec-instalaciones_fibra .mi-list-avatar{width:48px!important;height:48px!important;flex:0 0 48px!important;border-radius:50%!important;overflow:hidden!important;border:2px solid rgba(22,133,191,.48)!important;background:linear-gradient(145deg,rgba(24,145,205,.14),rgba(28,180,133,.14))!important;box-shadow:0 3px 10px rgba(20,90,130,.13)!important}
+#sec-instalaciones_fibra .mi-list-avatar img{display:block!important;width:100%!important;height:100%!important;object-fit:cover!important;border-radius:50%!important}
+#sec-instalaciones_fibra .mi-photo-zoom{cursor:zoom-in!important;transition:transform .18s ease,box-shadow .18s ease!important}
+#sec-instalaciones_fibra .mi-photo-zoom:hover{transform:scale(1.06);box-shadow:0 5px 15px rgba(20,90,130,.24)!important}
+#mi-detail-modal .mi-detail-hero{display:flex!important;align-items:center!important;gap:13px!important}
+#mi-detail-modal .mi-detail-profile{width:62px!important;height:62px!important;flex:0 0 62px!important;border-radius:50%!important;overflow:hidden!important;border:2px solid rgba(255,255,255,.82)!important;background:rgba(255,255,255,.16)!important;display:grid!important;place-items:center!important;box-shadow:0 4px 14px rgba(0,0,0,.18)!important}
+#mi-detail-modal .mi-detail-profile img{width:100%!important;height:100%!important;display:block!important;object-fit:cover!important;border-radius:50%!important}
+#mi-detail-modal .mi-detail-profile svg{width:30px!important;height:30px!important;fill:none!important;stroke:#fff!important;stroke-width:1.5!important}
+#mi-detail-modal .mi-detail-hero-copy{min-width:0!important;flex:1!important}
+#mi-detail-modal .mi-detail-hero h3{overflow-wrap:anywhere!important;line-height:1.2!important}
+.mi-photo-lightbox{position:fixed;inset:0;z-index:30050;display:flex;align-items:center;justify-content:center;padding:28px;background:rgba(4,12,22,.91);opacity:0;visibility:hidden;pointer-events:none;transition:opacity .2s ease,visibility .2s ease}
+.mi-photo-lightbox.is-open{opacity:1;visibility:visible;pointer-events:auto}
+.mi-photo-lightbox-image{display:block;max-width:min(92vw,1100px);max-height:88vh;width:auto;height:auto;object-fit:contain;border-radius:14px;box-shadow:0 20px 70px rgba(0,0,0,.5)}
+.mi-photo-lightbox-close{position:absolute;top:18px;right:18px;width:42px;height:42px;border:1px solid rgba(255,255,255,.3);border-radius:13px;background:linear-gradient(135deg,#ef5361,#bd2639);color:#fff;font-size:20px;display:grid;place-items:center;box-shadow:0 5px 18px rgba(0,0,0,.25);cursor:pointer}
+body.mi-photo-lightbox-open{overflow:hidden!important}
+@media(max-width:575px){#sec-instalaciones_fibra .mi-list-avatar{width:44px!important;height:44px!important;flex-basis:44px!important}#mi-detail-modal .mi-detail-profile{width:54px!important;height:54px!important;flex-basis:54px!important}.mi-photo-lightbox{padding:16px}.mi-photo-lightbox-image{max-width:96vw;max-height:84vh}}
+</style>
 </head>
 <!-- VERSION Servidor 2026.1.2 — V39.8 filtros OPERACIONES TÉCNICAS unificados -->
 <body>
@@ -6570,19 +6688,19 @@ html[data-bs-theme="dark"] .dashboard-welcome-note .text-primary, body.dark-mode
 <div class="dashboard-kpi-head"><div><div class="dashboard-kpi-label" id="lbl-kpi-5">Créditos</div><div class="dashboard-kpi-value" id="kpi-5-valor">0</div></div><div class="dashboard-kpi-icon"><i class="fa-solid fa-credit-card"></i></div></div>
 <div class="dashboard-kpi-meta"><span id="desc-kpi-5">Cuotas activas</span><span class="kpi-trend"><i class="fa-solid fa-chart-simple"></i></span></div>
 </div>
-<div class="dashboard-kpi-card agenda-kpi kpi-clickable" onclick="abrirKpiAgendaDashboard('hoy')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();abrirKpiAgendaDashboard('hoy')}" role="button" style="--kpi-color:#7c3aed;--kpi-soft:rgba(124,58,237,.10)" tabindex="0" title="Ver citas programadas para hoy">
+<div class="dashboard-kpi-card agenda-kpi kpi-clickable" onclick="abrirKpiAgendaDashboard('hoy')" onkeydown="if(event.key===\"Enter\"||event.key===\" \"){event.preventDefault();abrirKpiAgendaDashboard('hoy')}" role="button" style="--kpi-color:#7c3aed;--kpi-soft:rgba(124,58,237,.10)" tabindex="0" title="Ver citas programadas para hoy">
 <div class="dashboard-kpi-head"><div><div class="dashboard-kpi-label">Citas Hoy</div><div class="dashboard-kpi-value" id="dash-kpi-citas-hoy">0</div></div><div class="dashboard-kpi-icon"><i class="fa-solid fa-calendar-day"></i></div></div>
 <div class="dashboard-kpi-meta"><span id="dash-kpi-citas-hoy-note">Programadas</span><span class="kpi-trend"><i class="fa-solid fa-arrow-up-right"></i></span></div>
 </div>
-<div class="dashboard-kpi-card agenda-kpi kpi-clickable" onclick="abrirKpiAgendaDashboard('proximas7')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();abrirKpiAgendaDashboard('proximas7')}" role="button" style="--kpi-color:#0891b2;--kpi-soft:rgba(8,145,178,.10)" tabindex="0" title="Ver próximas citas">
+<div class="dashboard-kpi-card agenda-kpi kpi-clickable" onclick="abrirKpiAgendaDashboard('proximas7')" onkeydown="if(event.key===\"Enter\"||event.key===\" \"){event.preventDefault();abrirKpiAgendaDashboard('proximas7')}" role="button" style="--kpi-color:#0891b2;--kpi-soft:rgba(8,145,178,.10)" tabindex="0" title="Ver próximas citas">
 <div class="dashboard-kpi-head"><div><div class="dashboard-kpi-label">Próximas 7 Días</div><div class="dashboard-kpi-value" id="dash-kpi-citas-7">0</div></div><div class="dashboard-kpi-icon"><i class="fa-solid fa-calendar-week"></i></div></div>
 <div class="dashboard-kpi-meta"><span>Agenda próxima</span><span class="kpi-trend"><i class="fa-solid fa-arrow-up-right"></i></span></div>
 </div>
-<div class="dashboard-kpi-card agenda-kpi kpi-clickable" onclick="abrirKpiAgendaDashboard('pendientes')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();abrirKpiAgendaDashboard('pendientes')}" role="button" style="--kpi-color:#f59e0b;--kpi-soft:rgba(245,158,11,.10)" tabindex="0" title="Ver citas pendientes">
+<div class="dashboard-kpi-card agenda-kpi kpi-clickable" onclick="abrirKpiAgendaDashboard('pendientes')" onkeydown="if(event.key===\"Enter\"||event.key===\" \"){event.preventDefault();abrirKpiAgendaDashboard('pendientes')}" role="button" style="--kpi-color:#f59e0b;--kpi-soft:rgba(245,158,11,.10)" tabindex="0" title="Ver citas pendientes">
 <div class="dashboard-kpi-head"><div><div class="dashboard-kpi-label">Citas Pendientes</div><div class="dashboard-kpi-value" id="dash-kpi-citas-pendientes">0</div></div><div class="dashboard-kpi-icon"><i class="fa-solid fa-hourglass-half"></i></div></div>
 <div class="dashboard-kpi-meta"><span>Por gestionar</span><span class="kpi-trend"><i class="fa-solid fa-arrow-up-right"></i></span></div>
 </div>
-<div class="dashboard-kpi-card agenda-kpi kpi-clickable" onclick="abrirKpiAgendaDashboard('atendidas')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();abrirKpiAgendaDashboard('atendidas')}" role="button" style="--kpi-color:#16a34a;--kpi-soft:rgba(34,197,94,.10)" tabindex="0" title="Ver citas atendidas">
+<div class="dashboard-kpi-card agenda-kpi kpi-clickable" onclick="abrirKpiAgendaDashboard('atendidas')" onkeydown="if(event.key===\"Enter\"||event.key===\" \"){event.preventDefault();abrirKpiAgendaDashboard('atendidas')}" role="button" style="--kpi-color:#16a34a;--kpi-soft:rgba(34,197,94,.10)" tabindex="0" title="Ver citas atendidas">
 <div class="dashboard-kpi-head"><div><div class="dashboard-kpi-label">Citas Atendidas</div><div class="dashboard-kpi-value" id="dash-kpi-citas-atendidas">0</div></div><div class="dashboard-kpi-icon"><i class="fa-solid fa-calendar-check"></i></div></div>
 <div class="dashboard-kpi-meta"><span>Trabajo completado</span><span class="kpi-trend"><i class="fa-solid fa-arrow-up-right"></i></span></div>
 </div>
@@ -6943,10 +7061,10 @@ html[data-bs-theme="dark"] .dashboard-welcome-note .text-primary, body.dark-mode
 </button>
 </div>
 <div class="row g-2 mb-3 agenda-kpis-compact" id="agenda-kpis">
-<div class="col-6 col-lg-3"><div class="task-kpi-card agenda-kpi-clickable" onclick="mostrarKpiAgenda('Solicitada')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();mostrarKpiAgenda('Solicitada');}" role="button" tabindex="0"><div class="task-kpi-icon"><i class="fa-solid fa-inbox"></i></div><div><div class="task-kpi-label">Solicitadas</div><div class="task-kpi-value" id="agenda-kpi-solicitadas">0</div></div></div></div>
-<div class="col-6 col-lg-3"><div class="task-kpi-card agenda-kpi-clickable" onclick="mostrarKpiAgenda('Pendiente')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();mostrarKpiAgenda('Pendiente');}" role="button" tabindex="0"><div class="task-kpi-icon"><i class="fa-solid fa-calendar-day"></i></div><div><div class="task-kpi-label">Pendientes</div><div class="task-kpi-value" id="agenda-kpi-pendientes">0</div></div></div></div>
-<div class="col-6 col-lg-3"><div class="task-kpi-card agenda-kpi-clickable" onclick="mostrarKpiAgenda('Reprogramada')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();mostrarKpiAgenda('Reprogramada');}" role="button" tabindex="0"><div class="task-kpi-icon"><i class="fa-solid fa-calendar-days"></i></div><div><div class="task-kpi-label">Reprogramadas</div><div class="task-kpi-value" id="agenda-kpi-reprogramadas">0</div></div></div></div>
-<div class="col-6 col-lg-3"><div class="task-kpi-card agenda-kpi-clickable" onclick="mostrarKpiAgenda('Atendida')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();mostrarKpiAgenda('Atendida');}" role="button" tabindex="0"><div class="task-kpi-icon"><i class="fa-solid fa-circle-check"></i></div><div><div class="task-kpi-label">Atendidas</div><div class="task-kpi-value" id="agenda-kpi-atendidas">0</div></div></div></div>
+<div class="col-6 col-lg-3"><div class="task-kpi-card agenda-kpi-clickable" onclick="mostrarKpiAgenda('Solicitada')" onkeydown="if(event.key===\"Enter\"||event.key===\" \"){event.preventDefault();mostrarKpiAgenda('Solicitada');}" role="button" tabindex="0"><div class="task-kpi-icon"><i class="fa-solid fa-inbox"></i></div><div><div class="task-kpi-label">Solicitadas</div><div class="task-kpi-value" id="agenda-kpi-solicitadas">0</div></div></div></div>
+<div class="col-6 col-lg-3"><div class="task-kpi-card agenda-kpi-clickable" onclick="mostrarKpiAgenda('Pendiente')" onkeydown="if(event.key===\"Enter\"||event.key===\" \"){event.preventDefault();mostrarKpiAgenda('Pendiente');}" role="button" tabindex="0"><div class="task-kpi-icon"><i class="fa-solid fa-calendar-day"></i></div><div><div class="task-kpi-label">Pendientes</div><div class="task-kpi-value" id="agenda-kpi-pendientes">0</div></div></div></div>
+<div class="col-6 col-lg-3"><div class="task-kpi-card agenda-kpi-clickable" onclick="mostrarKpiAgenda('Reprogramada')" onkeydown="if(event.key===\"Enter\"||event.key===\" \"){event.preventDefault();mostrarKpiAgenda('Reprogramada');}" role="button" tabindex="0"><div class="task-kpi-icon"><i class="fa-solid fa-calendar-days"></i></div><div><div class="task-kpi-label">Reprogramadas</div><div class="task-kpi-value" id="agenda-kpi-reprogramadas">0</div></div></div></div>
+<div class="col-6 col-lg-3"><div class="task-kpi-card agenda-kpi-clickable" onclick="mostrarKpiAgenda('Atendida')" onkeydown="if(event.key===\"Enter\"||event.key===\" \"){event.preventDefault();mostrarKpiAgenda('Atendida');}" role="button" tabindex="0"><div class="task-kpi-icon"><i class="fa-solid fa-circle-check"></i></div><div><div class="task-kpi-label">Atendidas</div><div class="task-kpi-value" id="agenda-kpi-atendidas">0</div></div></div></div>
 </div>
 <div class="family-reg-section mb-3" id="agenda-master-search">
 <div class="family-reg-head">
@@ -8036,13 +8154,36 @@ body:has(#mi-ola-company-modal.show){overflow:hidden!important}
     <div class="modal-header"><div><div class="small opacity-75 fw-bold">LC SOLUCIONES TECNOLÓGICAS · FIBRA ÓPTICA</div><h5 class="modal-title" id="mi-form-title">Nueva instalación</h5></div><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
     <form id="mi-form" onsubmit="miSave(event)"><div class="modal-body"><input type="hidden" id="mi-row-id">
       <div class="mi-form-grid">
-        <div class="mi-field mi-span-4" id="mi-ola-company-wrap"><div class="d-flex align-items-center gap-2 mb-1"><label for="mi-ola-company" class="mb-0">EMPRESA PROPIETARIA (OPCIONAL)</label><button class="btn btn-sm btn-outline-primary rounded-circle d-inline-flex align-items-center justify-content-center" style="width:25px;height:25px;padding:0" type="button" onclick="miOpenOlaCompanyAdd()" title="Agregar empresa" aria-label="Agregar empresa"><i class="fa-solid fa-plus"></i></button></div><select class="form-select" id="mi-ola-company"><option value="">Seleccione una empresa</option></select></div>
+        <div class="mi-profile-company-row mi-span-4">
+          <section class="mi-profile-photo-panel" aria-label="Imagen del cliente">
+            <div class="mi-profile-photo-wrap">
+              <div class="mi-profile-photo-preview" id="mi-photo-preview" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.4"></circle><path d="M4.8 20c.5-3.5 3.3-5.5 7.2-5.5s6.7 2 7.2 5.5"></path></svg></div>
+              <button type="button" class="mi-profile-photo-add" id="mi-photo-add" aria-label="Agregar imagen de perfil" title="Agregar imagen de perfil" onclick="miTogglePhotoMenu(event)"><i class="fa-solid fa-camera" aria-hidden="true"></i><span class="mi-photo-add-plus" aria-hidden="true">+</span></button>
+              <button type="button" class="mi-profile-photo-delete" id="mi-photo-delete" aria-label="Eliminar imagen" title="Eliminar imagen de perfil" onclick="miDeleteProfilePhoto()" hidden><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+              <div class="mi-profile-photo-menu" id="mi-photo-menu" hidden>
+                <button type="button" onclick="miChooseProfilePhoto('camera')"><span class="mi-photo-menu-symbol">◉</span><span>Cámara</span></button>
+                <button type="button" onclick="miChooseProfilePhoto('file')"><span class="mi-photo-menu-symbol">▧</span><span>Galería</span></button>
+              </div>
+            </div>
+            <input id="mi-photo-camera" type="file" accept="image/*" capture="environment" hidden>
+            <input id="mi-photo-file" type="file" accept="image/jpeg,image/png,image/webp,image/heic,image/heif" hidden>
+            <input id="mi-photo-x" type="range" min="-100" max="100" value="0" hidden>
+            <input id="mi-photo-y" type="range" min="-100" max="100" value="0" hidden>
+            <input id="mi-photo-zoom" type="range" min="100" max="300" value="100" hidden>
+            <div id="mi-photo-crop-controls" hidden></div>
+            <div id="mi-photo-status" hidden></div>
+          </section>
+          <div class="mi-field" id="mi-ola-company-wrap">
+            <div class="mi-ola-company-heading"><label for="mi-ola-company">EMPRESA PROPIETARIA (OPCIONAL)</label><button class="mi-ola-company-add" type="button" onclick="miOpenOlaCompanyAdd()" title="Agregar empresa" aria-label="Agregar empresa">+</button></div>
+            <select class="form-select" id="mi-ola-company"><option value="">Seleccione una empresa</option></select>
+          </div>
+        </div>
         <div class="mi-section-label">01 · DATOS DEL CLIENTE Y TIPO DE RED</div>
         <div class="mi-installation-top-row">
           <div class="mi-field"><label>Tipo de red *</label><select class="form-select" id="mi-red" required><option value="fibra">Fibra óptica</option><option value="inalambrico">Inalámbrico</option></select></div>
           <div class="mi-field"><label>Tipo de instalación *</label><select class="form-select" id="mi-tipo" required><option value="">Seleccione…</option><option>Cambio de proveedor</option><option>Migración</option><option>Cliente nuevo</option></select></div>
           <div class="mi-field mi-zone-field"><div class="mi-zone-heading"><label for="mi-zona">Zona</label><button type="button" class="mi-zone-add" onclick="miAddZone()" title="Agregar zona" aria-label="Agregar zona"><i class="fa-solid fa-plus"></i></button></div><select class="form-select" id="mi-zona"><option value="">Seleccione una zona</option></select></div>
-          <div class="mi-field mi-coordinate-picker-field"><label class="mi-coordinate-title">Coordenadas casa cliente <button class="mi-map-pick-btn lc-coordinate-client-btn" type="button" onclick="miOpenMapPicker('mi-coord-cliente')" title="Elegir ubicación de la casa del cliente" aria-label="Elegir ubicación de la casa del cliente"><i class="fa-solid fa-map-location-dot"></i></button></label><div class="mi-coordinate-picker-control"><input class="form-control" id="mi-coord-cliente" type="text" placeholder="Latitud, longitud" autocomplete="off" spellcheck="false"></div></div>
+          <div class="mi-field mi-coordinate-picker-field"><label class="mi-coordinate-title">Coordenadas casa cliente <button class="mi-map-pick-btn lc-coordinate-client-btn" type="button" onclick="miOpenMapPicker('mi-coord-cliente')" title="Elegir ubicación de la casa del cliente" aria-label="Elegir ubicación de la casa del cliente"><i class="fa-solid fa-location-crosshairs"></i></button></label><div class="mi-coordinate-picker-control"><input class="form-control" id="mi-coord-cliente" type="text" placeholder="Latitud, longitud" autocomplete="off" spellcheck="false"></div></div>
         </div>
         <div class="mi-client-data-row">
           <div class="mi-field"><label>Nombre del cliente *</label><input class="form-control" id="mi-cliente" maxlength="180" required placeholder="Nombre y apellido"></div>
@@ -8071,10 +8212,11 @@ body:has(#mi-ola-company-modal.show){overflow:hidden!important}
         <div class="mi-network-fields" data-mi-network="fibra">
           <div class="mi-section-label">03 · IDENTIFICACIÓN Y UBICACIÓN DE FIBRA</div>
           <div class="mi-fiber-id-row">
-            <div class="mi-field mi-coordinate-picker-field"><label class="mi-coordinate-title">Coordenadas de la caja (NAP) <button class="mi-map-pick-btn lc-coordinate-nap-btn" type="button" onclick="miOpenMapPicker('mi-nap')" title="Elegir ubicación de la caja NAP" aria-label="Elegir ubicación de la caja NAP"><i class="fa-solid fa-satellite-dish"></i></button></label><div class="mi-coordinate-picker-control"><input class="form-control" id="mi-nap" type="text" placeholder="Latitud, longitud" autocomplete="off" spellcheck="false"></div></div>
+            <div class="mi-field mi-coordinate-picker-field"><label class="mi-coordinate-title">Coordenadas de la caja (NAP) <button class="mi-map-pick-btn lc-coordinate-nap-btn" type="button" onclick="miOpenMapPicker('mi-nap')" title="Elegir ubicación de la caja NAP" aria-label="Elegir ubicación de la caja NAP"><i class="fa-solid fa-tower-broadcast"></i></button></label><div class="mi-coordinate-picker-control"><input class="form-control" id="mi-nap" type="text" placeholder="Latitud, longitud" autocomplete="off" spellcheck="false"></div></div>
             <div class="mi-field"><label>Nro. de caja NAP</label><input class="form-control" id="mi-nro-caja-nap" type="text" maxlength="80" placeholder="Ej. NAP-001" autocomplete="off"></div>
             <div class="mi-field"><label>MAC del dispositivo</label><input class="form-control" id="mi-mac" maxlength="40" placeholder="AA:BB:CC:DD:EE:FF" autocapitalize="characters"></div>
             <div class="mi-field"><label>Serial PON</label><input class="form-control" id="mi-serial-pon" maxlength="100" placeholder="Número de serie PON"></div>
+            <div class="mi-field"><label>Propiedad de los equipos instalados</label><select class="form-select" id="mi-tipo-propiedad-equipos"><option value="">Seleccione…</option><option value="propios">Propios</option><option value="alquilados">Alquilados</option><option value="comodato">Comodato</option></select></div>
           </div>
           <div class="mi-section-label">04 · MEDICIONES Y MATERIALES DE FIBRA</div>
           <div class="mi-field"><label>Potencia NAP (dBm)</label><input class="form-control" id="mi-pot-nap" type="number" step="0.01" placeholder="-XX.XX"></div>
@@ -8105,7 +8247,7 @@ body:has(#mi-ola-company-modal.show){overflow:hidden!important}
         <div class="mi-section-label">05 · EQUIPOS ADICIONALES</div>
         <div class="mi-extra-equipment-section mi-span-4">
           <div class="mi-extra-equipment-heading">
-            <button type="button" class="mi-extra-add-btn" onclick="miAddExtraEquipment()"><i class="fa-solid fa-plus"></i><span>Agregar equipo</span></button>
+            <button type="button" class="mi-extra-add-btn" onclick="miAddExtraEquipment()" title="Agregar equipo adicional"><span class="mi-extra-add-icon"><i class="fa-solid fa-plus" aria-hidden="true"></i></span><span>Agregar equipo</span></button>
           </div>
           <div id="mi-extra-equipment-list" class="mi-extra-equipment-list" aria-live="polite">
             <div class="mi-extra-empty">Todavía no se han agregado equipos adicionales.</div>
@@ -13413,6 +13555,7 @@ body.erp-authenticated #server-connection-status:not(.is-error){
   pointer-events:none!important;
 }
 </style>
+
 </body></html>`;
         const w=window.open('','_blank','width=420,height=760'); if(!w){showToast('Ventana bloqueada','Permita ventanas emergentes para imprimir el comprobante.','warning');return;} w.document.open();w.document.write(html);w.document.close();
     }
@@ -25887,6 +26030,73 @@ html[data-bs-theme="dark"] #sec-mikrotik_monitor .mm-btn-ghost,body.dark-mode #s
  const fiberUsed=r=>{const before=Number(r?.metros_cable_antes),after=Number(r?.metros_cable_despues);if(r?.metros_cable_antes==null||r?.metros_cable_antes===''||r?.metros_cable_despues==null||r?.metros_cable_despues==='')return null;const n=before-after;return Number.isFinite(n)&&n>=0?n:null};
  const metersText=n=>n==null?'No calculable':n.toLocaleString('es-VE',{minimumFractionDigits:0,maximumFractionDigits:2})+' m';
  const dateValue=r=>{const n=Date.parse(r?.creado_en||r?.fecha_registro||r?.created_at||'');return Number.isFinite(n)?n:0};
+ let miPhotoBitmap=null,miPhotoBlob=null,miPhotoBlobPromise=null,miPhotoDirty=false,miPhotoIsNewPending=false,miPhotoExistingUrl='',miPhotoBaseCrop=null;
+ const miPhotoCanvas=document.createElement('canvas');miPhotoCanvas.width=320;miPhotoCanvas.height=320;
+ function miPhotoStatus(message){const el=$('mi-photo-status');if(el)el.textContent=String(message||'').toLocaleUpperCase('es-VE');}
+ function miPhotoSetPreview(url){const host=$('mi-photo-preview');if(host)host.innerHTML=url?'<img alt="" src="'+esc(url)+'">':'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.4"></circle><path d="M4.8 20c.5-3.5 3.3-5.5 7.2-5.5s6.7 2 7.2 5.5"></path></svg>';const del=$('mi-photo-delete');if(del)del.hidden=!miPhotoExistingUrl;}
+ function miPhotoCropRender(){
+  if(!miPhotoBitmap||!miPhotoBaseCrop)return;
+  const w=miPhotoBitmap.width,h=miPhotoBitmap.height,base=miPhotoBaseCrop;
+  const zoom=Math.max(1,Math.min(3,Number($('mi-photo-zoom')?.value||100)/100));
+  const side=Math.max(32,base.side/zoom);
+  const maxX=Math.max(0,w-side),maxY=Math.max(0,h-side);
+  const offX=(Number($('mi-photo-x')?.value||0)/100)*(maxX/2);
+  const offY=(Number($('mi-photo-y')?.value||0)/100)*(maxY/2);
+  const cx=Math.max(side/2,Math.min(w-side/2,base.cx+offX));
+  const cy=Math.max(side/2,Math.min(h-side/2,base.cy+offY));
+  const x=Math.max(0,Math.min(w-side,cx-side/2)),y=Math.max(0,Math.min(h-side,cy-side/2));
+  const ctx=miPhotoCanvas.getContext('2d',{alpha:false});ctx.fillStyle='#fff';ctx.fillRect(0,0,320,320);ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';ctx.drawImage(miPhotoBitmap,x,y,side,side,0,0,320,320);
+  miPhotoDirty=true;miPhotoBlobPromise=new Promise(resolve=>miPhotoCanvas.toBlob(blob=>{if(blob){miPhotoBlob=blob;miPhotoSetPreview(miPhotoCanvas.toDataURL('image/webp',.82));const reset=$('mi-photo-reset');if(reset)reset.hidden=false;}resolve(blob||null);},'image/webp',.80));
+ }
+ async function miProcessProfileImage(file){
+  if(!file||!String(file.type||'').startsWith('image/')){miPhotoStatus('Seleccione un archivo de imagen válido.');return;}
+  if(file.size>15*1024*1024){miPhotoStatus('La imagen original supera 15 MB. Seleccione una imagen más pequeña.');return;}
+  try{
+   miPhotoStatus('Preparando fotografía…');
+   const bitmap=await createImageBitmap(file);miPhotoBitmap=bitmap;
+   const w=bitmap.width,h=bitmap.height,side=Math.min(w,h);
+   miPhotoBaseCrop={cx:w/2,cy:h/2,side};
+   ['mi-photo-x','mi-photo-y'].forEach(id=>{if($(id))$(id).value='0'});
+   if($('mi-photo-zoom'))$('mi-photo-zoom').value='100';
+   $('mi-photo-crop-controls')?.removeAttribute('hidden');
+   miPhotoCropRender();
+   miPhotoStatus('Ajuste el encuadre y confirme al guardar la instalación.');
+  }catch(error){console.error('[Foto OLA] No se pudo procesar la imagen:',error);miPhotoStatus('No se pudo abrir la imagen. Pruebe con otra fotografía.');}
+ }
+ function miResetProfilePhoto(){
+  miPhotoBitmap=null;miPhotoBlob=null;miPhotoBlobPromise=null;miPhotoDirty=false;miPhotoBaseCrop=null;
+  if($('mi-photo-camera'))$('mi-photo-camera').value='';if($('mi-photo-file'))$('mi-photo-file').value='';
+  $('mi-photo-crop-controls')?.setAttribute('hidden','');if($('mi-photo-reset'))$('mi-photo-reset').hidden=true;
+  miPhotoSetPreview(miPhotoExistingUrl);miPhotoStatus(miPhotoExistingUrl?'FOTO DE PERFIL GUARDADA':'SIN FOTO DE PERFIL');
+ }
+ function miLoadProfilePhoto(record={}){
+  miPhotoExistingUrl=String(record?.foto_perfil_url||'');miPhotoIsNewPending=!!record?.row_id&&!record?.foto_perfil_path&&String(record?.creado_por||'')===String(currentUser?.row_id||'');
+  miResetProfilePhoto();
+ }
+ function miProfilePhotoBlobBase64(blob){return new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>{const data=String(reader.result||'');const comma=data.indexOf(',');resolve(comma>=0?data.slice(comma+1):data)};reader.onerror=()=>reject(new Error('No se pudo preparar la fotografía.'));reader.readAsDataURL(blob);});}
+ function miTogglePhotoMenu(event){event?.stopPropagation?.();const menu=$('mi-photo-menu');if(menu)menu.hidden=!menu.hidden;}
+ function miChooseProfilePhoto(source){const menu=$('mi-photo-menu');if(menu)menu.hidden=true;const input=$(source==='camera'?'mi-photo-camera':'mi-photo-file');if(input){input.value='';input.click();}}
+ async function miDeleteProfilePhoto(){
+  if(!editing||!miPhotoExistingUrl)return;
+  const confirmed=typeof confirmarAccionModal==='function'
+   ? await confirmarAccionModal('Eliminar imagen de perfil','Se eliminará definitivamente la fotografía de este cliente del almacenamiento y se quitará su referencia de los registros. Esta acción no se puede deshacer.')
+   : window.confirm('¿Eliminar definitivamente la imagen de perfil de este cliente?');
+  if(!confirmed)return;
+  const btn=$('mi-photo-delete');if(btn)btn.disabled=true;
+  try{
+   await api({action:'install_photo_delete',row_id:editing});
+   miPhotoExistingUrl='';miPhotoIsNewPending=false;miResetProfilePhoto();
+   const row=rows.find(x=>String(x.row_id)===String(editing));if(row){row.foto_perfil_path=null;row.foto_perfil_url=null;}
+   render();toast('Imagen eliminada','La fotografía se eliminó del almacenamiento y se limpió su referencia.');
+  }catch(error){toast('No se pudo eliminar',error?.message||'Intente nuevamente.','danger');}
+  finally{if(btn)btn.disabled=false;}
+ }
+ function miBindProfilePhotoInputs(){
+  $('mi-photo-camera')?.addEventListener('change',e=>miProcessProfileImage(e.target.files?.[0]));
+  $('mi-photo-file')?.addEventListener('change',e=>miProcessProfileImage(e.target.files?.[0]));
+  ['mi-photo-x','mi-photo-y','mi-photo-zoom'].forEach(id=>$(id)?.addEventListener('input',miPhotoCropRender));
+ }
+ miBindProfilePhotoInputs();
  async function setupCompany(){
   const wrap=$('mi-company-wrap'),sel=$('mi-company-select'),formWrap=$('mi-form-company-wrap'),formSel=$('mi-form-company');if(!wrap||!sel)return;
   if(!isSuperUser()){if(formWrap)formWrap.style.display='none';return}
@@ -25956,7 +26166,7 @@ html[data-bs-theme="dark"] #sec-mikrotik_monitor .mm-btn-ghost,body.dark-mode #s
   const groups=new Map();displayRows.forEach(r=>{const raw=r.creado_en||r.fecha_registro||r.created_at||'',d=raw?new Date(raw):null,key=d&&!Number.isNaN(d.getTime())?d.toLocaleDateString('es-VE',{day:'2-digit',month:'long',year:'numeric'}):'Fecha no disponible';if(!groups.has(key))groups.set(key,[]);groups.get(key).push(r)});
   host.innerHTML=Array.from(groups.entries()).map(([date,items])=>`<div class="mi-date-group">${esc(date)}</div>`+items.map(r=>{
    const commissionState=String(r.estado_comision||'Pendiente').trim().toLowerCase(),paymentState=String(r.estado_pago_cliente||'Pendiente').trim().toLowerCase(),paymentFree=paymentState==='cortesia',commissionFree=commissionState==='cortesia',free=paymentFree||commissionFree,commissionPaid=!free&&commissionState==='pagado',commissionLabel=commissionFree?'Comisión de cortesía':commissionPaid?'Comisión pagada':'Comisión pendiente',paymentPaidTech=paymentState==='pagado al técnico',officePaid=['paga por oficina','pagado por oficina'].includes(paymentState),paymentLabel=paymentFree?'FREE · Instalación de cortesía':paymentPaidTech?'Pagado al técnico':officePaid?'Pagado por oficina': 'Pago pendiente',paymentIcon=paymentFree?'fa-gift':paymentPaidTech?'fa-user-check':officePaid?'fa-building-circle-check':'fa-clock',paymentClass=paymentFree?'is-free':paymentPaidTech?'is-paid-tech':officePaid?'is-office-paid':'is-pending',used=r.tipo_red==='inalambrico'?null:fiberUsed(r),officeStatus=String(r.estado_entrega_oficina||'Pendiente por entregar').trim().toLowerCase(),officeConfirmed=officeStatus==='confirmado',delivered=officeStatus==='entregado a oficina',officeDone=officePaid?officeConfirmed:delivered,officeLabel=officePaid?(officeConfirmed?'Pago confirmado por oficina':'Pago por confirmar'):(delivered?'Dinero entregado a oficina':'Pendiente de entregar a oficina');
-   return `<article class="mi-list-row" data-install-row="${esc(r.row_id)}"><div class="mi-list-main"><div class="mi-list-avatar"><i class="fa-solid fa-user"></i></div><div><div class="mi-list-name-line"><div class="mi-list-name">${esc(r.nombre_cliente||'Cliente sin nombre')}</div></div><div class="mi-list-meta">${esc(networkName(r))} · ${esc(r.tipo_instalacion||'Instalación')}${(r.zona||r.servicio_config?.zona)?' · '+esc(r.zona||r.servicio_config?.zona):''} · ${esc(r.telefono||'Sin teléfono')}${used!==null?' · Fibra utilizada: '+esc(metersText(used)):''}</div><div class="mi-list-status-line"><span class="mi-payment-status ${paymentClass}" title="${paymentLabel}"><i class="fa-solid ${paymentIcon}"></i> ${paymentFree?'FREE':paymentPaidTech?'Pagado al técnico':officePaid?'Pagado por oficina':'Pendiente'}</span><span class="mi-commission-status ${commissionPaid?'is-paid':commissionFree?'is-free':'is-pending'}" title="${commissionLabel}"><i class="fa-solid ${commissionPaid?'fa-circle-check':commissionFree?'fa-gift':'fa-clock'}"></i> ${commissionFree?'Comisión FREE':commissionPaid?'Comisión pagada':'Comisión pendiente'}</span>${!free?`<button type="button" class="mi-office-status ${officePaid?(officeConfirmed?'is-office-confirmed':'is-office-confirming'):(officeDone?'is-delivered':'is-not-delivered')}" title="${officeLabel}. Haz clic para editar este estado." onclick="miEdit('${r.row_id}')"><i class="fa-solid ${officeDone?'fa-circle-check':'fa-clock'}"></i> ${officeLabel}</button>`:''}</div></div></div><div class="mi-list-actions"><button type="button" class="mi-btn lc-ola-install-report-link" data-ola-install="${esc(r.row_id)}" title="Ver reportes de este cliente" aria-label="Ver reportes de este cliente" hidden><i class="fa-solid fa-clipboard-list"></i><span class="lc-ola-report-count">0</span></button><button class="mi-btn" title="Ver ficha" aria-label="Ver ficha" onclick="miView('${r.row_id}')"><i class="fa-solid fa-eye"></i> Ver</button><button class="mi-btn" title="Editar" onclick="miEdit('${r.row_id}')"><i class="fa-solid fa-pen"></i> Editar</button><button class="mi-btn" title="Reporte" onclick="miReport('${r.row_id}')"><i class="fa-brands fa-telegram"></i> Reporte</button><button class="mi-btn mi-btn-danger" title="Eliminar" onclick="miDelete('${r.row_id}')"><i class="fa-solid fa-trash"></i></button></div></article>`
+   return `<article class="mi-list-row" data-install-row="${esc(r.row_id)}"><div class="mi-list-main"><div class="mi-list-avatar${r.foto_perfil_url?' mi-photo-zoom':''}" ${r.foto_perfil_url?'role="button" tabindex="0" aria-label="Ampliar fotografía de '+esc(r.nombre_cliente||'cliente')+'"':''}>${r.foto_perfil_url?`<img src="${esc(r.foto_perfil_url)}" alt="Foto de ${esc(r.nombre_cliente||'cliente')}" loading="lazy">`:'<i class="fa-solid fa-user"></i>'}</div><div><div class="mi-list-name-line"><div class="mi-list-name">${esc(r.nombre_cliente||'Cliente sin nombre')}</div></div><div class="mi-list-meta">${esc(networkName(r))} · ${esc(r.tipo_instalacion||'Instalación')}${(r.zona||r.servicio_config?.zona)?' · '+esc(r.zona||r.servicio_config?.zona):''} · ${esc(r.telefono||'Sin teléfono')}${used!==null?' · Fibra utilizada: '+esc(metersText(used)):''}</div><div class="mi-list-status-line"><span class="mi-payment-status ${paymentClass}" title="${paymentLabel}"><i class="fa-solid ${paymentIcon}"></i> ${paymentFree?'FREE':paymentPaidTech?'Pagado al técnico':officePaid?'Pagado por oficina':'Pendiente'}</span><span class="mi-commission-status ${commissionPaid?'is-paid':commissionFree?'is-free':'is-pending'}" title="${commissionLabel}"><i class="fa-solid ${commissionPaid?'fa-circle-check':commissionFree?'fa-gift':'fa-clock'}"></i> ${commissionFree?'Comisión FREE':commissionPaid?'Comisión pagada':'Comisión pendiente'}</span>${!free?`<button type="button" class="mi-office-status ${officePaid?(officeConfirmed?'is-office-confirmed':'is-office-confirming'):(officeDone?'is-delivered':'is-not-delivered')}" title="${officeLabel}. Haz clic para editar este estado." onclick="miEdit('${r.row_id}')"><i class="fa-solid ${officeDone?'fa-circle-check':'fa-clock'}"></i> ${officeLabel}</button>`:''}</div></div></div><div class="mi-list-actions"><button type="button" class="mi-btn lc-ola-install-report-link" data-ola-install="${esc(r.row_id)}" title="Ver reportes de este cliente" aria-label="Ver reportes de este cliente" hidden><i class="fa-solid fa-clipboard-list"></i><span class="lc-ola-report-count">0</span></button><button class="mi-btn" title="Ver ficha" aria-label="Ver ficha" onclick="miView('${r.row_id}')"><i class="fa-solid fa-eye"></i> Ver</button><button class="mi-btn" title="Editar" onclick="miEdit('${r.row_id}')"><i class="fa-solid fa-pen"></i> Editar</button><button class="mi-btn" title="Reporte" onclick="miReport('${r.row_id}')"><i class="fa-brands fa-telegram"></i> Reporte</button><button class="mi-btn mi-btn-danger" title="Eliminar" onclick="miDelete('${r.row_id}')"><i class="fa-solid fa-trash"></i></button></div></article>`
   }).join('')).join('')+(found.length>displayRows.length?'<div class="mi-load-more-wrap"><button type="button" class="btn btn-outline-primary btn-sm" onclick="miLoadMoreInstallations()"><i class="fa-solid fa-angles-down me-1"></i>Mostrar más instalaciones ('+(found.length-displayRows.length)+' restantes)</button></div>':'');
  }
  function updateFiberUsed(){const out=$('mi-metros-gastados');if(!out)return;const before=val('mi-metros-antes'),after=val('mi-metros-despues');if(before===''||after===''){out.value='Ingrese ambas lecturas';return}const n=Number(before)-Number(after);out.value=!Number.isFinite(n)||n<0?'Revisar lecturas':metersText(n)}
@@ -26092,10 +26302,10 @@ html[data-bs-theme="dark"] #sec-mikrotik_monitor .mm-btn-ghost,body.dark-mode #s
  extraHost?.addEventListener('click',e=>{const button=e.target.closest('[data-extra-remove]');if(!button)return;button.closest('[data-extra-item]')?.remove();if(!extraHost.querySelector('[data-extra-item]'))extraHost.innerHTML='<div class="mi-extra-empty">Todavía no se han agregado equipos adicionales.</div>';});
  extraHost?.querySelectorAll('[data-extra-item]').forEach(miExtraFinanceCalc);
  function setForm(r={}){
-  const map={'mi-red':'tipo_red','mi-tipo':'tipo_instalacion','mi-zona':'zona','mi-cliente':'nombre_cliente','mi-cliente-estado':'estado','mi-cliente-municipio':'municipio','mi-cliente-ciudad':'ciudad','mi-cliente-parroquia':'parroquia','mi-telefono':'telefono','mi-correo':'correo_electronico','mi-direccion':'direccion','mi-coord-cliente':'coordenadas_cliente','mi-mac':'mac_dispositivo','mi-serial-pon':'serial_pon','mi-nap':'coordenadas_nap','mi-nro-caja-nap':'nro_caja_nap','mi-pot-nap':'potencia_nap','mi-pot-cliente':'potencia_cliente','mi-metros-antes':'metros_cable_antes','mi-metros-despues':'metros_cable_despues','mi-precinto':'nro_precinto','mi-ssid-sectorial':'ssid_sectorial','mi-cap-carga':'capacidad_carga','mi-cap-descarga':'capacidad_descarga','mi-distancia':'distancia_km','mi-ccq':'ccq','mi-senal':'intensidad_senal','mi-antena':'tipo_antena','mi-router':'tipo_router','mi-pass-admin':'contrasena_administrativa','mi-pass-wifi':'contrasena_wifi_inicial','mi-ssid-wifi':'nombre_ssid_wifi','mi-monto':'monto_pagado','mi-moneda':'moneda','mi-estado-pago':'estado_pago_cliente','mi-comision':'monto_comision','mi-estado-comision':'estado_comision','mi-office-status':'estado_entrega_oficina','mi-fecha-entrega-oficina':'fecha_entrega_oficina','mi-observacion-pago':'observacion_pago'};
+  const map={'mi-red':'tipo_red','mi-tipo':'tipo_instalacion','mi-zona':'zona','mi-cliente':'nombre_cliente','mi-cliente-estado':'estado','mi-cliente-municipio':'municipio','mi-cliente-ciudad':'ciudad','mi-cliente-parroquia':'parroquia','mi-telefono':'telefono','mi-correo':'correo_electronico','mi-direccion':'direccion','mi-coord-cliente':'coordenadas_cliente','mi-mac':'mac_dispositivo','mi-serial-pon':'serial_pon','mi-tipo-propiedad-equipos':'tipo_propiedad_equipos','mi-nap':'coordenadas_nap','mi-nro-caja-nap':'nro_caja_nap','mi-pot-nap':'potencia_nap','mi-pot-cliente':'potencia_cliente','mi-metros-antes':'metros_cable_antes','mi-metros-despues':'metros_cable_despues','mi-precinto':'nro_precinto','mi-ssid-sectorial':'ssid_sectorial','mi-cap-carga':'capacidad_carga','mi-cap-descarga':'capacidad_descarga','mi-distancia':'distancia_km','mi-ccq':'ccq','mi-senal':'intensidad_senal','mi-antena':'tipo_antena','mi-router':'tipo_router','mi-pass-admin':'contrasena_administrativa','mi-pass-wifi':'contrasena_wifi_inicial','mi-ssid-wifi':'nombre_ssid_wifi','mi-monto':'monto_pagado','mi-moneda':'moneda','mi-estado-pago':'estado_pago_cliente','mi-comision':'monto_comision','mi-estado-comision':'estado_comision','mi-office-status':'estado_entrega_oficina','mi-fecha-entrega-oficina':'fecha_entrega_oficina','mi-observacion-pago':'observacion_pago'};
   Object.entries(map).forEach(([id,k])=>{const el=$(id);if(el)el.value=r[k]??({'mi-red':'fibra','mi-moneda':'USD','mi-estado-pago':'Pendiente','mi-estado-comision':'Pendiente'}[id]||'')});if(r.zona&&!installZones.includes(String(r.zona).trim().toLocaleUpperCase('es-VE'))){installZones.push(String(r.zona).trim().toLocaleUpperCase('es-VE'));persistZones()}$('mi-zona').value=String(r.zona||r.servicio_config?.zona||'').trim().toLocaleUpperCase('es-VE');renderZoneOptions($('mi-zona').value);if(String(r.estado_pago_cliente||'').trim().toLowerCase()==='cortesia')$('mi-estado-comision').value='Cortesia';setCedula(r.cedula||'');$('mi-telefono').value=r.telefono||'';$('mi-fecha-registro').value=localDateTimeValue(r.creado_en||r.fecha_registro||r.created_at||'');$('mi-tecnicos').value=Array.isArray(r.tecnicos)?r.tecnicos.join('\n'):'';$('mi-row-id').value=r.row_id||'';syncNetworkFields();updateFiberUsed();updateOfficeAmount();syncPaymentObservation();setServiceConfig(r.servicio_config||{},r.tipo_red||'fibra');if($('mi-ola-company'))$('mi-ola-company').value=String(r.servicio_config?.ola_empresa_propietaria||'');renderOlaCompanyOptions();miSetExtraEquipment(Array.isArray(r.equipos_adicionales)?r.equipos_adicionales:[]);
  }
- async function openForm(r){await loadServicePlanCatalog();editing=r?.row_id||null;viewing=false;renderOlaCompanyOptions();loadOlaCompanyCatalog().catch(e=>console.warn('[Instalaciones] Catálogo OLA:',e?.message||e));if($('mi-office-status'))$('mi-office-status').dataset.mode='';setForm(r||{});syncOfficeTracking();if($('mi-ola-company'))$('mi-ola-company').value=String(r?.empresa_propietaria||r?.servicio_config?.ola_empresa_propietaria||'');const fs=$('mi-form-company');if(isSuperUser()&&fs)fs.value=r?.empresa_row_id||($('mi-company-select')?.value==='__unassigned__'?'':$('mi-company-select')?.value)||'';$('mi-form-title').textContent=editing?'Editar instalación':'Nueva instalación';$('mi-save-btn').querySelector('span').textContent='Guardar';$('mi-save-btn').classList.remove('d-none');$('mi-form').querySelectorAll('input,select,textarea').forEach(el=>{if(el.id!=='mi-row-id')el.disabled=false});syncCourtesyCommission();formModal=modal('mi-form-modal');formModal.show()}
+ async function openForm(r){await loadServicePlanCatalog();editing=r?.row_id||null;viewing=false;miLoadProfilePhoto(r||{});renderOlaCompanyOptions();try{await loadOlaCompanyCatalog()}catch(e){console.warn('[Instalaciones] Catálogo OLA:',e?.message||e)}if($('mi-office-status'))$('mi-office-status').dataset.mode='';setForm(r||{});syncOfficeTracking();if($('mi-ola-company'))$('mi-ola-company').value=String(r?.empresa_propietaria||r?.servicio_config?.ola_empresa_propietaria||'');const fs=$('mi-form-company');if(isSuperUser()&&fs)fs.value=r?.empresa_row_id||($('mi-company-select')?.value==='__unassigned__'?'':$('mi-company-select')?.value)||'';$('mi-form-title').textContent=editing?'Editar instalación':'Nueva instalación';$('mi-save-btn').querySelector('span').textContent='Guardar';$('mi-save-btn').classList.remove('d-none');$('mi-form').querySelectorAll('input,select,textarea').forEach(el=>{if(el.id!=='mi-row-id')el.disabled=false});syncCourtesyCommission();formModal=modal('mi-form-modal');formModal.show()}
  window.miOpenForm=async()=>{await setupCompany();await openForm(null)};
  function detailItem(label,value){
   if(value===null||value===undefined||String(value).trim()==='')return'';
@@ -26121,14 +26331,45 @@ html[data-bs-theme="dark"] #sec-mikrotik_monitor .mm-btn-ghost,body.dark-mode #s
   }catch(error){if(typeof toast==='function')toast('No se pudo copiar','El navegador no permitió copiar las coordenadas.','warning');}
  };
  function detailGroup(title,items){const body=items.map(x=>detailItem(x[0],x[1])).join('');return body?`<section class="mi-detail-group"><div class="mi-detail-section">${esc(title)}</div><div class="mi-detail-grid">${body}</div></section>`:''}
- function showDetails(r){
-  const company=r.empresa_row_id?(companies.find(c=>String(c.row_id)===String(r.empresa_row_id))?.nombre_empresa||'Empresa'):'Por asignar';const date=(r.creado_en||r.fecha_registro)?new Date(r.creado_en||r.fecha_registro).toLocaleString('es-VE'):'—';const moneyText=money(r.monto_pagado,r.moneda),commissionText=money(r.monto_comision,r.moneda),tech=Array.isArray(r.tecnicos)?r.tecnicos.join(', '):'';
+ function miAbrirFotoGrande(src){
+  const url=String(src||'').trim();if(!url)return;
+  let overlay=document.getElementById('mi-photo-lightbox');
+  if(!overlay){
+    overlay=document.createElement('div');overlay.id='mi-photo-lightbox';overlay.className='mi-photo-lightbox';overlay.innerHTML='<button type="button" class="mi-photo-lightbox-close" aria-label="Cerrar fotografía"><i class="fa-solid fa-xmark"></i></button><img class="mi-photo-lightbox-image" alt="Fotografía del cliente">';
+    overlay.addEventListener('click',e=>{if(e.target===overlay||e.target.closest('.mi-photo-lightbox-close'))miCerrarFotoGrande();});
+    document.addEventListener('keydown',e=>{if(e.key==='Escape')miCerrarFotoGrande();});document.body.appendChild(overlay);
+  }
+  const img=overlay.querySelector('img');img.src=url;overlay.classList.add('is-open');document.body.classList.add('mi-photo-lightbox-open');
+}
+function miCerrarFotoGrande(){const overlay=document.getElementById('mi-photo-lightbox');if(overlay){overlay.classList.remove('is-open');document.body.classList.remove('mi-photo-lightbox-open');}}
+// Delegación global: cubre las fotos de las tarjetas y la ficha, incluso al regenerar el listado.
+if(!window.__miPhotoZoomDelegation){
+ window.__miPhotoZoomDelegation=true;
+ document.addEventListener('click',function(event){
+  const target=event.target.closest?.('.mi-photo-zoom');
+  if(!target)return;
+  const photo=target.querySelector('img');
+  const url=photo?.currentSrc||photo?.src||'';
+  if(url){event.preventDefault();event.stopPropagation();miAbrirFotoGrande(url);}
+ });
+ document.addEventListener('keydown',function(event){
+  if(event.key!=='Enter'&&event.key!==' ')return;
+  const target=event.target.closest?.('.mi-photo-zoom');
+  if(!target)return;
+  const photo=target.querySelector('img');
+  const url=photo?.currentSrc||photo?.src||'';
+  if(url){event.preventDefault();event.stopPropagation();miAbrirFotoGrande(url);}
+ });
+}
+
+function showDetails(r){
+  const company=String(r.empresa_propietaria||r.servicio_config?.ola_empresa_propietaria||'No indicada').trim();const date=(r.creado_en||r.fecha_registro)?new Date(r.creado_en||r.fecha_registro).toLocaleString('es-VE'):'—';const moneyText=money(r.monto_pagado,r.moneda),commissionText=money(r.monto_comision,r.moneda),tech=Array.isArray(r.tecnicos)?r.tecnicos.join(', '):'';
   const common=[['Tipo de instalación',r.tipo_instalacion],['Zona',String(r.zona||r.servicio_config?.zona||'').trim()||'—'],['Cédula',r.cedula],['Teléfono',r.telefono],['Correo electrónico',r.correo_electronico],['Dirección',r.direccion],['Estado',r.estado],['Municipio',r.municipio],['Ciudad',r.ciudad],['Parroquia',r.parroquia],['Coordenadas de la casa',r.coordenadas_cliente],['Empresa',company],['Fecha de registro',date]];
   const service=r.servicio_config&&typeof r.servicio_config==='object'?r.servicio_config:{};
   const serviceType=String(service.tipo_servicio||r.tipo_red||'fibra').toLowerCase()==='inalambrico'?'Inalámbrico':'Fibra óptica';
   const servicePlans=Array.isArray(service.planes)?service.planes.filter(x=>String(x??'').trim()).join(' · '):String(service.plan||'');
-  const serviceItems=[['Empresa propietaria (grupo OLA TELECOM)',service.ola_empresa_propietaria],['Tipo de servicio',serviceType],['Plan contratado',servicePlans],['Usuario PPPoE',service.pppoe],['Contraseña del servicio',service.contrasena],['VLAN',service.vlan]];
-  const fiber=[['MAC del dispositivo',r.mac_dispositivo],['Serial PON',r.serial_pon],['Nro. de caja NAP',r.nro_caja_nap],['Coordenadas NAP',r.coordenadas_nap],['Potencia NAP',r.potencia_nap==null?'':r.potencia_nap+' dBm'],['Potencia cliente',r.potencia_cliente==null?'':r.potencia_cliente+' dBm'],['Metros de cable antes',r.metros_cable_antes==null?'':r.metros_cable_antes+' m'],['Metros de cable después',r.metros_cable_despues==null?'':r.metros_cable_despues+' m'],['Metraje de fibra utilizado',metersText(fiberUsed(r))],['Número de precinto',r.nro_precinto]];
+  const serviceItems=[['Tipo de servicio',serviceType],['Plan contratado',servicePlans],['Usuario PPPoE',service.pppoe],['Contraseña del servicio',service.contrasena],['VLAN',service.vlan]];
+  const fiber=[['MAC del dispositivo',r.mac_dispositivo],['Serial PON',r.serial_pon],['Propiedad de los equipos instalados',({propios:'Propios',alquilados:'Alquilados',comodato:'Comodato'})[r.tipo_propiedad_equipos]||''],['Nro. de caja NAP',r.nro_caja_nap],['Coordenadas NAP',r.coordenadas_nap],['Potencia NAP',r.potencia_nap==null?'':r.potencia_nap+' dBm'],['Potencia cliente',r.potencia_cliente==null?'':r.potencia_cliente+' dBm'],['Metros de cable antes',r.metros_cable_antes==null?'':r.metros_cable_antes+' m'],['Metros de cable después',r.metros_cable_despues==null?'':r.metros_cable_despues+' m'],['Metraje de fibra utilizado',metersText(fiberUsed(r))],['Número de precinto',r.nro_precinto]];
   const wireless=[['SSID sectorial',r.ssid_sectorial],['Capacidad de carga',r.capacidad_carga],['Capacidad de descarga',r.capacidad_descarga],['Distancia',r.distancia_km==null?'':r.distancia_km+' km'],['CCQ',r.ccq==null?'':r.ccq+' %'],['Intensidad de señal',r.intensidad_senal],['Tipo de antena',r.tipo_antena],['Tipo de router',r.tipo_router],['Contraseña administrativa',r.contrasena_administrativa],['Contraseña inicial WiFi',r.contrasena_wifi_inicial],['Nombre del SSID WiFi',r.nombre_ssid_wifi]];
   const officeAmount=r.monto_entregar_oficina??(r.monto_pagado==null?null:Math.max(0,Number(r.monto_pagado)-(String(r.estado_comision||'').toLowerCase()==='cortesia'||String(r.estado_pago_cliente||'').toLowerCase()==='cortesia'?0:Number(r.monto_comision||0)))),isFree=String(r.estado_pago_cliente||'').toLowerCase()==='cortesia'||String(r.estado_comision||'').toLowerCase()==='cortesia',officePaid=['paga por oficina','pagado por oficina'].includes(String(r.estado_pago_cliente||'').trim().toLowerCase()),officeDone=officePaid?r.estado_entrega_oficina==='Confirmado':r.estado_entrega_oficina==='Entregado a oficina',officeStateLabel=officePaid?(officeDone?'Confirmado':'Por confirmar'):(officeDone?'Entregado':'No entregado');const payments=[['Monto del cliente',moneyText],['Estado del pago del cliente',r.estado_pago_cliente||'Pendiente'],...(String(r.estado_pago_cliente||'').trim().toLowerCase()==='pendiente'&&r.observacion_pago?[['Observación del pago pendiente',r.observacion_pago]]:[]),['Comisión por instalación',commissionText],['Estado de la comisión',r.estado_comision||'Pendiente'],...(isFree?[]:[['Monto a entregar a oficina',officeAmount==null?'':money(officeAmount,r.moneda)],[officePaid?'Confirmación del pago por oficina':'Estado de entrega a oficina',officeStateLabel],...(officeDone&&r.fecha_entrega_oficina?[[officePaid?'Fecha de confirmación del pago por oficina':'Fecha de entrega a oficina',String(r.fecha_entrega_oficina).slice(0,10).split('-').reverse().join('/')]]:[])]),['Técnicos participantes',tech]];
   const extras=Array.isArray(r.equipos_adicionales)?r.equipos_adicionales.filter(x=>x&&String(x.equipo||'').trim()):[];
@@ -26144,19 +26385,19 @@ html[data-bs-theme="dark"] #sec-mikrotik_monitor .mm-btn-ghost,body.dark-mode #s
    return items;
   });
   const extraSection=extraItems.length?detailGroup('EQUIPOS ADICIONALES',extraItems):'';
-  $('mi-detail-content').innerHTML=`<div class="mi-detail-hero"><div class="mi-detail-chip">${esc(networkName(r))}</div><h3>${esc(r.nombre_cliente||'Cliente')}</h3><p>${esc(r.tipo_instalacion||'Instalación')} · ${esc(company)}</p></div>${detailGroup('DATOS DEL CLIENTE',common)}${detailGroup('SERVICIO CONTRATADO',serviceItems)}${r.tipo_red==='inalambrico'?detailGroup('DATOS DE LA RED INALÁMBRICA',wireless):detailGroup('DATOS TÉCNICOS DE FIBRA ÓPTICA',fiber)}${extraSection}${detailGroup('PAGOS Y PERSONAL TÉCNICO',payments)}`;
+  $('mi-detail-content').innerHTML=`<div class="mi-detail-hero"><div class="mi-detail-profile${r.foto_perfil_url?' mi-photo-zoom':''}" ${r.foto_perfil_url?'role="button" tabindex="0" aria-label="Ampliar fotografía de '+esc(r.nombre_cliente||'cliente')+'"':''}>${r.foto_perfil_url?`<img src="${esc(r.foto_perfil_url)}" alt="Foto de ${esc(r.nombre_cliente||'cliente')}">`:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.4"></circle><path d="M4.8 20c.5-3.5 3.3-5.5 7.2-5.5s6.7 2 7.2 5.5"></path></svg>'}</div><div class="mi-detail-hero-copy"><div class="mi-detail-chip">${esc(networkName(r))}</div><h3>${esc(r.nombre_cliente||'Cliente')}</h3><p>${esc(r.tipo_instalacion||'Instalación')} · ${esc(company)}</p></div></div>${detailGroup('DATOS DEL CLIENTE',common)}${detailGroup('SERVICIO CONTRATADO',serviceItems)}${r.tipo_red==='inalambrico'?detailGroup('DATOS DE LA RED INALÁMBRICA',wireless):detailGroup('DATOS TÉCNICOS DE FIBRA ÓPTICA',fiber)}${extraSection}${detailGroup('PAGOS Y PERSONAL TÉCNICO',payments)}`;
   $('mi-detail-edit').onclick=()=>{modal('mi-detail-modal')?.hide();window.miEdit(r.row_id)};modal('mi-detail-modal').show();
  }
  window.miView=async id=>{const r=rows.find(x=>x.row_id===id);if(r){await setupCompany();showDetails(r)}};window.miEdit=async id=>{const r=rows.find(x=>x.row_id===id);if(r){await setupCompany();await openForm(r)}};
  function syncPaymentObservation(){const wrap=$('mi-payment-observation-wrap'),field=$('mi-observacion-pago'),pending=String(val('mi-estado-pago')).trim().toLowerCase()==='pendiente';if(wrap)wrap.style.display=pending?'':'none';if(field)field.disabled=!pending;}
  function syncCourtesyCommission(){const payment=$('mi-estado-pago'),commission=$('mi-estado-comision');if(!payment||!commission)return;const courtesy=String(payment.value).trim().toLowerCase()==='cortesia';if(courtesy)commission.value='Cortesia';commission.disabled=courtesy;}
  $('mi-estado-pago')?.addEventListener('change',()=>{syncPaymentObservation();syncCourtesyCommission();updateOfficeAmount();syncOfficeTracking()});$('mi-estado-comision')?.addEventListener('change',()=>{updateOfficeAmount();syncOfficeTracking()});$('mi-office-status')?.addEventListener('change',()=>{const date=$('mi-fecha-entrega-oficina');if(['Entregado a oficina','Confirmado'].includes(val('mi-office-status'))&&date&&!date.value)(()=>{const n=new Date();date.value=[n.getFullYear(),String(n.getMonth()+1).padStart(2,'0'),String(n.getDate()).padStart(2,'0')].join('-')})();syncOfficeTracking()});$('mi-monto')?.addEventListener('input',updateOfficeAmount);$('mi-comision')?.addEventListener('input',updateOfficeAmount);$('mi-moneda')?.addEventListener('change',updateOfficeAmount);syncPaymentObservation();syncCourtesyCommission();updateOfficeAmount();syncOfficeTracking();$('mi-telefono')?.addEventListener('blur',e=>{e.target.value=phoneVenezuela(e.target.value)});$('mi-cedula')?.addEventListener('input',e=>{e.target.value=e.target.value.replace(/\D/g,'')});['mi-metros-antes','mi-metros-despues'].forEach(id=>$(id)?.addEventListener('input',updateFiberUsed));
- window.miSave=async e=>{e.preventDefault();if(viewing)return;if(editing&&!val('mi-row-id')){toast('No se pudo actualizar','El registro no tiene un identificador válido. Cierre y vuelva a abrir la edición desde el historial.','danger');return}const b=$('mi-save-btn');b.disabled=true;const phone=phoneVenezuela(val('mi-telefono'));$('mi-telefono').value=phone;const cedula=val('mi-cedula').trim()?(val('mi-cedula-tipo')+val('mi-cedula').replace(/\D/g,'')):'';const selectedDate=new Date(val('mi-fecha-registro'));if(!val('mi-fecha-registro')||Number.isNaN(selectedDate.getTime())){toast('Fecha y hora inválidas','Seleccione una fecha y hora válidas.','warning');b.disabled=false;return}const isFreeInstall=String(val('mi-estado-pago')).toLowerCase()==='cortesia'||String(val('mi-estado-comision')).toLowerCase()==='cortesia';const isOfficePaid=['paga por oficina','pagado por oficina'].includes(String(val('mi-estado-pago')).trim().toLowerCase());const officeCompleted=isOfficePaid?val('mi-office-status')==='Confirmado':val('mi-office-status')==='Entregado a oficina';if(!isFreeInstall&&officeCompleted&&!val('mi-fecha-entrega-oficina')){toast('Fecha requerida',isOfficePaid?'Indique la fecha en que la oficina confirmó el pago.':'Indique la fecha en que entregó el dinero a la oficina.','warning');b.disabled=false;return}const selectedZone=String(val('mi-zona')||'').trim().replace(/\s+/g,' ').toLocaleUpperCase('es-VE');const serviceConfig=readServiceConfig();serviceConfig.zona=selectedZone;serviceConfig.ola_empresa_propietaria=String(val('mi-ola-company')||'').trim().replace(/\s+/g,' ');const payload={action:editing?'install_update':'install_create',row_id:editing||undefined,...companyPayload(),creado_en:selectedDate.toISOString(),empresa_propietaria:serviceConfig.ola_empresa_propietaria||null,servicio_config:serviceConfig,tipo_red:val('mi-red'),tipo_instalacion:val('mi-tipo'),zona:selectedZone,nombre_cliente:val('mi-cliente'),cedula,telefono:phone,correo_electronico:val('mi-correo'),direccion:val('mi-direccion'),estado:val('mi-cliente-estado').trim(),municipio:val('mi-cliente-municipio').trim(),ciudad:val('mi-cliente-ciudad').trim(),parroquia:val('mi-cliente-parroquia').trim(),coordenadas_cliente:val('mi-coord-cliente'),mac_dispositivo:val('mi-mac').toUpperCase(),serial_pon:val('mi-serial-pon'),coordenadas_nap:val('mi-nap'),nro_caja_nap:val('mi-nro-caja-nap'),potencia_nap:val('mi-pot-nap'),potencia_cliente:val('mi-pot-cliente'),metros_cable_antes:val('mi-metros-antes'),metros_cable_despues:val('mi-metros-despues'),nro_precinto:val('mi-precinto'),ssid_sectorial:val('mi-ssid-sectorial'),capacidad_carga:val('mi-cap-carga'),capacidad_descarga:val('mi-cap-descarga'),distancia_km:val('mi-distancia'),ccq:val('mi-ccq'),intensidad_senal:val('mi-senal'),tipo_antena:val('mi-antena'),tipo_router:val('mi-router'),contrasena_administrativa:val('mi-pass-admin'),contrasena_wifi_inicial:val('mi-pass-wifi'),nombre_ssid_wifi:val('mi-ssid-wifi'),monto_pagado:val('mi-monto'),moneda:val('mi-moneda'),estado_pago_cliente:val('mi-estado-pago'),observacion_pago:String(val('mi-estado-pago')).trim().toLowerCase()==='pendiente'?val('mi-observacion-pago').trim():null,monto_comision:val('mi-comision'),estado_comision:String(val('mi-estado-pago')).trim().toLowerCase()==='cortesia'?'Cortesia':val('mi-estado-comision'),monto_entregar_oficina:officeAmountValue(),estado_entrega_oficina:isFreeInstall?'Pendiente por entregar':(val('mi-office-status')||(isOfficePaid?'Por confirmar':'Pendiente por entregar')),fecha_entrega_oficina:(isFreeInstall||!officeCompleted)?null:val('mi-fecha-entrega-oficina'),tecnicos:val('mi-tecnicos').split(/[\n,;]/).map(x=>x.trim()).filter(Boolean),equipos_adicionales:miReadExtraEquipment()};
+ window.miSave=async e=>{e.preventDefault();if(viewing)return;if(editing&&!val('mi-row-id')){toast('No se pudo actualizar','El registro no tiene un identificador válido. Cierre y vuelva a abrir la edición desde el historial.','danger');return}const b=$('mi-save-btn');b.disabled=true;const phone=phoneVenezuela(val('mi-telefono'));$('mi-telefono').value=phone;const cedula=val('mi-cedula').trim()?(val('mi-cedula-tipo')+val('mi-cedula').replace(/\D/g,'')):'';const selectedDate=new Date(val('mi-fecha-registro'));if(!val('mi-fecha-registro')||Number.isNaN(selectedDate.getTime())){toast('Fecha y hora inválidas','Seleccione una fecha y hora válidas.','warning');b.disabled=false;return}const isFreeInstall=String(val('mi-estado-pago')).toLowerCase()==='cortesia'||String(val('mi-estado-comision')).toLowerCase()==='cortesia';const isOfficePaid=['paga por oficina','pagado por oficina'].includes(String(val('mi-estado-pago')).trim().toLowerCase());const officeCompleted=isOfficePaid?val('mi-office-status')==='Confirmado':val('mi-office-status')==='Entregado a oficina';if(!isFreeInstall&&officeCompleted&&!val('mi-fecha-entrega-oficina')){toast('Fecha requerida',isOfficePaid?'Indique la fecha en que la oficina confirmó el pago.':'Indique la fecha en que entregó el dinero a la oficina.','warning');b.disabled=false;return}const selectedZone=String(val('mi-zona')||'').trim().replace(/\s+/g,' ').toLocaleUpperCase('es-VE');const serviceConfig=readServiceConfig();serviceConfig.zona=selectedZone;serviceConfig.ola_empresa_propietaria=String(val('mi-ola-company')||'').trim().replace(/\s+/g,' ');const payload={action:editing?'install_update':'install_create',row_id:editing||undefined,...companyPayload(),creado_en:selectedDate.toISOString(),empresa_propietaria:serviceConfig.ola_empresa_propietaria||null,servicio_config:serviceConfig,tipo_red:val('mi-red'),tipo_instalacion:val('mi-tipo'),zona:selectedZone,nombre_cliente:val('mi-cliente'),cedula,telefono:phone,correo_electronico:val('mi-correo'),direccion:val('mi-direccion'),estado:val('mi-cliente-estado').trim(),municipio:val('mi-cliente-municipio').trim(),ciudad:val('mi-cliente-ciudad').trim(),parroquia:val('mi-cliente-parroquia').trim(),coordenadas_cliente:val('mi-coord-cliente'),mac_dispositivo:val('mi-mac').toUpperCase(),serial_pon:val('mi-serial-pon'),coordenadas_nap:val('mi-nap'),nro_caja_nap:val('mi-nro-caja-nap'),tipo_propiedad_equipos:val('mi-tipo-propiedad-equipos'),potencia_nap:val('mi-pot-nap'),potencia_cliente:val('mi-pot-cliente'),metros_cable_antes:val('mi-metros-antes'),metros_cable_despues:val('mi-metros-despues'),nro_precinto:val('mi-precinto'),ssid_sectorial:val('mi-ssid-sectorial'),capacidad_carga:val('mi-cap-carga'),capacidad_descarga:val('mi-cap-descarga'),distancia_km:val('mi-distancia'),ccq:val('mi-ccq'),intensidad_senal:val('mi-senal'),tipo_antena:val('mi-antena'),tipo_router:val('mi-router'),contrasena_administrativa:val('mi-pass-admin'),contrasena_wifi_inicial:val('mi-pass-wifi'),nombre_ssid_wifi:val('mi-ssid-wifi'),monto_pagado:val('mi-monto'),moneda:val('mi-moneda'),estado_pago_cliente:val('mi-estado-pago'),observacion_pago:String(val('mi-estado-pago')).trim().toLowerCase()==='pendiente'?val('mi-observacion-pago').trim():null,monto_comision:val('mi-comision'),estado_comision:String(val('mi-estado-pago')).trim().toLowerCase()==='cortesia'?'Cortesia':val('mi-estado-comision'),monto_entregar_oficina:officeAmountValue(),estado_entrega_oficina:isFreeInstall?'Pendiente por entregar':(val('mi-office-status')||(isOfficePaid?'Por confirmar':'Pendiente por entregar')),fecha_entrega_oficina:(isFreeInstall||!officeCompleted)?null:val('mi-fecha-entrega-oficina'),tecnicos:val('mi-tecnicos').split(/[\n,;]/).map(x=>x.trim()).filter(Boolean),equipos_adicionales:miReadExtraEquipment()};
   const locationFields=['estado','municipio','ciudad','parroquia'];const locationMatches=record=>locationFields.every(key=>String(record?.[key]??'').trim()===String(payload[key]??'').trim());
   const invalidExtra=payload.equipos_adicionales.find(x=>!x.equipo||x.monto===null||(x.modalidad==='Financiado'&&(x.monto_inicial===null||x.monto_inicial>x.monto||x.monto_total_financiado===null||x.monto_total_financiado<0||x.monto_cuota===null||x.monto_cuota<=0||!x.intervalo_cuota||!x.numero_cuotas||x.numero_cuotas<1||x.numero_cuotas>600)));
   if(invalidExtra){toast('Equipo adicional incompleto','Complete el nombre, monto y, si es financiado, todos los datos de financiamiento.','warning');b.disabled=false;return;}
   const extrasMatch=record=>JSON.stringify((record?.equipos_adicionales||[]).map(x=>({equipo:String(x.equipo||''),monto:Number(x.monto),moneda:String(x.moneda||'USD'),modalidad:String(x.modalidad||'Contado'),monto_inicial:x.monto_inicial==null?null:Number(x.monto_inicial),monto_total_financiado:x.monto_total_financiado==null?null:Number(x.monto_total_financiado),monto_cuota:x.monto_cuota==null?null:Number(x.monto_cuota),intervalo_cuota:x.intervalo_cuota||null,numero_cuotas:x.numero_cuotas==null?null:Number(x.numero_cuotas)})))===JSON.stringify(payload.equipos_adicionales);
-  try{const response=await api(payload);const saved=response?.instalacion;if(!saved?.row_id)throw new Error('El servidor no devolvió el registro actualizado. No se confirmó el guardado.');if(!locationMatches(saved))throw new Error('El servidor no confirmó correctamente el estado, municipio, ciudad y parroquia. No se cerró el formulario.');if(!extrasMatch(saved))throw new Error('El servidor no confirmó correctamente los equipos adicionales y sus condiciones de pago. No se cerró el formulario.');const savedService=saved.servicio_config||{};if(String(savedService.tipo_servicio||'')!==String(payload.servicio_config.tipo_servicio)||JSON.stringify(savedService.planes||[])!==JSON.stringify(payload.servicio_config.planes)||String(savedService.pppoe||'')!==String(payload.servicio_config.pppoe)||String(savedService.contrasena||'')!==String(payload.servicio_config.contrasena)||String(savedService.vlan||'')!==String(payload.servicio_config.vlan)||savedService.mostrar_en_reporte!==payload.servicio_config.mostrar_en_reporte||String(savedService.ola_empresa_propietaria||'')!==String(payload.servicio_config.ola_empresa_propietaria||''))throw new Error('El servidor no confirmó los datos del servicio contratado y la empresa del grupo OLA. No se cerró el formulario.');const expectedPayment=String(payload.estado_pago_cliente||'Pendiente'),expectedCommission=expectedPayment.trim().toLowerCase()==='cortesia'?'Cortesia':String(payload.estado_comision||'Pendiente');const savedTime=Date.parse(saved.creado_en||'');if(!Number.isFinite(savedTime)||savedTime!==selectedDate.getTime())throw new Error('El servidor no confirmó la fecha y hora seleccionadas. No se cerró el formulario para evitar informar un guardado incorrecto.');if(String(saved.estado_pago_cliente||'').trim().toLowerCase()!==expectedPayment.toLowerCase()||String(saved.estado_comision||'').trim().toLowerCase()!==expectedCommission.toLowerCase())throw new Error('El servidor no confirmó los estados de pago y comisión seleccionados. No se cerró el formulario.');if(String(saved.estado_entrega_oficina||'Pendiente por entregar')!==String(payload.estado_entrega_oficina)||((payload.monto_entregar_oficina===null)?saved.monto_entregar_oficina!==null:Number(saved.monto_entregar_oficina)!==Number(payload.monto_entregar_oficina))||(String(saved.fecha_entrega_oficina||'').slice(0,10)!==String(payload.fecha_entrega_oficina||'')))throw new Error('El servidor no confirmó el monto, estado o fecha de entrega a oficina. No se cerró el formulario.');persistOlaCompanyName(payload.servicio_config.ola_empresa_propietaria);await load();const refreshed=rows.find(r=>String(r.row_id)===String(saved.row_id));const refreshedTime=Date.parse(refreshed?.creado_en||'');if(!refreshed||!Number.isFinite(refreshedTime)||refreshedTime!==selectedDate.getTime())throw new Error('La fecha no aparece actualizada al volver a consultar el historial. Verifique la conexión e intente nuevamente.');if(!locationMatches(refreshed))throw new Error('El estado, municipio, ciudad o parroquia no aparecen actualizados al consultar el historial. Verifique la conexión e intente nuevamente.');if(!extrasMatch(refreshed))throw new Error('Los equipos adicionales no aparecen actualizados al consultar el historial. Verifique la conexión e intente nuevamente.');const refreshedService=refreshed.servicio_config||{};if(String(refreshedService.tipo_servicio||'')!==String(payload.servicio_config.tipo_servicio)||JSON.stringify(refreshedService.planes||[])!==JSON.stringify(payload.servicio_config.planes)||String(refreshedService.pppoe||'')!==String(payload.servicio_config.pppoe)||String(refreshedService.contrasena||'')!==String(payload.servicio_config.contrasena)||String(refreshedService.vlan||'')!==String(payload.servicio_config.vlan)||refreshedService.mostrar_en_reporte!==payload.servicio_config.mostrar_en_reporte||String(refreshedService.ola_empresa_propietaria||'')!==String(payload.servicio_config.ola_empresa_propietaria||''))throw new Error('Los datos del servicio contratado y la empresa del grupo OLA no aparecen actualizados al consultar el historial.');if(String(refreshed.estado_pago_cliente||'').trim().toLowerCase()!==expectedPayment.toLowerCase()||String(refreshed.estado_comision||'').trim().toLowerCase()!==expectedCommission.toLowerCase())throw new Error('Los estados de pago y comisión no aparecen actualizados en el historial. Verifique la conexión e intente nuevamente.');if(String(refreshed.estado_entrega_oficina||'Pendiente por entregar')!==String(payload.estado_entrega_oficina)||((payload.monto_entregar_oficina===null)?refreshed.monto_entregar_oficina!==null:Number(refreshed.monto_entregar_oficina)!==Number(payload.monto_entregar_oficina))||(String(refreshed.fecha_entrega_oficina||'').slice(0,10)!==String(payload.fecha_entrega_oficina||'')))throw new Error('El monto, estado o fecha de entrega a oficina no aparece actualizado en el historial.');formModal.hide();toast('Instalación actualizada','Se verificó en el servidor la fecha, hora y los datos del registro.')}catch(err){toast('No se pudo confirmar el guardado',err.message,'danger')}finally{b.disabled=false}
+  try{const response=await api(payload);if(miPhotoDirty&&miPhotoBlobPromise)await miPhotoBlobPromise;if(miPhotoDirty&&!miPhotoBlob)throw new Error('No se pudo generar la imagen WebP. Vuelva a seleccionar la fotografía.');const saved=response?.instalacion;if(!saved?.row_id)throw new Error('El servidor no devolvió el registro actualizado. No se confirmó el guardado.');if(!editing){editing=saved.row_id;$('mi-row-id').value=saved.row_id;miPhotoIsNewPending=true;}if(miPhotoDirty&&miPhotoBlob){const fotoBase64=await miProfilePhotoBlobBase64(miPhotoBlob);try{await api({action:'install_photo_upload',row_id:saved.row_id,is_new:miPhotoIsNewPending,foto_base64:fotoBase64});miPhotoDirty=false;miPhotoBlob=null;miPhotoBlobPromise=null;miPhotoIsNewPending=false;}catch(photoError){await load();$('mi-form-title').textContent='Editar instalación';toast('Instalación guardada; falta la foto',photoError?.message||'No se pudo guardar la foto de perfil. Puede volver a intentarlo sin duplicar la instalación.','warning');return;}}if(!locationMatches(saved))throw new Error('El servidor no confirmó correctamente el estado, municipio, ciudad y parroquia. No se cerró el formulario.');if(!extrasMatch(saved))throw new Error('El servidor no confirmó correctamente los equipos adicionales y sus condiciones de pago. No se cerró el formulario.');if(String(saved.tipo_propiedad_equipos||'')!==String(payload.tipo_propiedad_equipos||''))throw new Error('El servidor no confirmó la propiedad de los equipos instalados. No se cerró el formulario.');const savedService=saved.servicio_config||{};if(String(savedService.tipo_servicio||'')!==String(payload.servicio_config.tipo_servicio)||JSON.stringify(savedService.planes||[])!==JSON.stringify(payload.servicio_config.planes)||String(savedService.pppoe||'')!==String(payload.servicio_config.pppoe)||String(savedService.contrasena||'')!==String(payload.servicio_config.contrasena)||String(savedService.vlan||'')!==String(payload.servicio_config.vlan)||savedService.mostrar_en_reporte!==payload.servicio_config.mostrar_en_reporte||String(savedService.ola_empresa_propietaria||'')!==String(payload.servicio_config.ola_empresa_propietaria||''))throw new Error('El servidor no confirmó los datos del servicio contratado y la empresa del grupo OLA. No se cerró el formulario.');const expectedPayment=String(payload.estado_pago_cliente||'Pendiente'),expectedCommission=expectedPayment.trim().toLowerCase()==='cortesia'?'Cortesia':String(payload.estado_comision||'Pendiente');const savedTime=Date.parse(saved.creado_en||'');if(!Number.isFinite(savedTime)||savedTime!==selectedDate.getTime())throw new Error('El servidor no confirmó la fecha y hora seleccionadas. No se cerró el formulario para evitar informar un guardado incorrecto.');if(String(saved.estado_pago_cliente||'').trim().toLowerCase()!==expectedPayment.toLowerCase()||String(saved.estado_comision||'').trim().toLowerCase()!==expectedCommission.toLowerCase())throw new Error('El servidor no confirmó los estados de pago y comisión seleccionados. No se cerró el formulario.');if(String(saved.estado_entrega_oficina||'Pendiente por entregar')!==String(payload.estado_entrega_oficina)||((payload.monto_entregar_oficina===null)?saved.monto_entregar_oficina!==null:Number(saved.monto_entregar_oficina)!==Number(payload.monto_entregar_oficina))||(String(saved.fecha_entrega_oficina||'').slice(0,10)!==String(payload.fecha_entrega_oficina||'')))throw new Error('El servidor no confirmó el monto, estado o fecha de entrega a oficina. No se cerró el formulario.');persistOlaCompanyName(payload.servicio_config.ola_empresa_propietaria);await load();const refreshed=rows.find(r=>String(r.row_id)===String(saved.row_id));const refreshedTime=Date.parse(refreshed?.creado_en||'');if(!refreshed||!Number.isFinite(refreshedTime)||refreshedTime!==selectedDate.getTime())throw new Error('La fecha no aparece actualizada al volver a consultar el historial. Verifique la conexión e intente nuevamente.');if(!locationMatches(refreshed))throw new Error('El estado, municipio, ciudad o parroquia no aparecen actualizados al consultar el historial. Verifique la conexión e intente nuevamente.');if(!extrasMatch(refreshed))throw new Error('Los equipos adicionales no aparecen actualizados al consultar el historial. Verifique la conexión e intente nuevamente.');const refreshedService=refreshed.servicio_config||{};if(String(refreshedService.tipo_servicio||'')!==String(payload.servicio_config.tipo_servicio)||JSON.stringify(refreshedService.planes||[])!==JSON.stringify(payload.servicio_config.planes)||String(refreshedService.pppoe||'')!==String(payload.servicio_config.pppoe)||String(refreshedService.contrasena||'')!==String(payload.servicio_config.contrasena)||String(refreshedService.vlan||'')!==String(payload.servicio_config.vlan)||refreshedService.mostrar_en_reporte!==payload.servicio_config.mostrar_en_reporte||String(refreshedService.ola_empresa_propietaria||'')!==String(payload.servicio_config.ola_empresa_propietaria||''))throw new Error('Los datos del servicio contratado y la empresa del grupo OLA no aparecen actualizados al consultar el historial.');if(String(refreshed.estado_pago_cliente||'').trim().toLowerCase()!==expectedPayment.toLowerCase()||String(refreshed.estado_comision||'').trim().toLowerCase()!==expectedCommission.toLowerCase())throw new Error('Los estados de pago y comisión no aparecen actualizados en el historial. Verifique la conexión e intente nuevamente.');if(String(refreshed.estado_entrega_oficina||'Pendiente por entregar')!==String(payload.estado_entrega_oficina)||((payload.monto_entregar_oficina===null)?refreshed.monto_entregar_oficina!==null:Number(refreshed.monto_entregar_oficina)!==Number(payload.monto_entregar_oficina))||(String(refreshed.fecha_entrega_oficina||'').slice(0,10)!==String(payload.fecha_entrega_oficina||'')))throw new Error('El monto, estado o fecha de entrega a oficina no aparece actualizado en el historial.');formModal.hide();toast('Instalación actualizada','Se verificó en el servidor la fecha, hora y los datos del registro.')}catch(err){toast('No se pudo confirmar el guardado',err.message,'danger')}finally{b.disabled=false}
  };
  window.miDelete=async id=>{const r=rows.find(x=>x.row_id===id);if(!r)return;const ok=typeof confirmarAccionModal==='function'?await confirmarAccionModal('Eliminar instalación','¿Desea eliminar el registro de '+r.nombre_cliente+'? Esta acción no se puede deshacer.'):confirm('¿Eliminar instalación de '+r.nombre_cliente+'?');if(!ok)return;try{await api({action:'install_delete',row_id:id,...companyPayload()});toast('Registro eliminado','La instalación fue eliminada.');await load()}catch(e){toast('No se pudo eliminar',e.message,'danger')}};
  function report(r){
@@ -26248,7 +26489,7 @@ html[data-bs-theme="dark"] #sec-mikrotik_monitor .mm-btn-ghost,body.dark-mode #s
  };
  window.miReport=id=>{const r=rows.find(x=>x.row_id===id);if(!r)return;$('mi-report-text').textContent=report(r);reportModal=modal('mi-report-modal');reportModal.show()};
  window.miCopyReport=async()=>{const t=$('mi-report-text').textContent;try{await navigator.clipboard.writeText(t)}catch(_){const x=document.createElement('textarea');x.value=t;document.body.appendChild(x);x.select();document.execCommand('copy');x.remove()}toast('Reporte copiado','El mensaje está listo para pegarlo en Telegram.')};
- $('mi-red')?.addEventListener('change',syncNetworkFields);window.miRender=render;window.miLoad=load;window.miLoadMoreInstallations=()=>{visibleInstallLimit+=100;render();};window.__lcSupportInstallRows=()=>rows.slice();window.__lcSupportReloadInstallRows=load;window.__lcSupportInstallList=async()=>{setupCompany().catch(e=>console.warn('[Instalaciones] Selector de empresas:',e?.message||e));return fetchInstallRows();};
+ $('mi-red')?.addEventListener('change',syncNetworkFields);window.miTogglePhotoMenu=miTogglePhotoMenu;window.miChooseProfilePhoto=miChooseProfilePhoto;window.miDeleteProfilePhoto=miDeleteProfilePhoto;window.miRender=render;window.miLoad=load;window.miLoadMoreInstallations=()=>{visibleInstallLimit+=100;render();};window.__lcSupportInstallRows=()=>rows.slice();window.__lcSupportReloadInstallRows=load;window.__lcSupportInstallList=async()=>{setupCompany().catch(e=>console.warn('[Instalaciones] Selector de empresas:',e?.message||e));return fetchInstallRows();};
  const originalSwitch=window.switchTab;if(typeof originalSwitch==='function'&&!window.__miInstallSwitchHook){window.__miInstallSwitchHook=true;window.switchTab=function(id){const out=originalSwitch.apply(this,arguments);if(String(id)==='instalaciones_fibra')load();return out}}
  document.addEventListener('DOMContentLoaded',()=>{if($('sec-instalaciones_fibra')&&!$('sec-instalaciones_fibra').classList.contains('d-none'))load()});
 })();
@@ -26626,7 +26867,7 @@ html.lc-native-app .lc-app-bottom button.active i{filter:drop-shadow(0 0 7px cur
   explainInstall();
  });
  const dismissControl=btn?.querySelector('.lc-pwa-dismiss');
- if(dismissControl)dismissControl.addEventListener('keydown',event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();event.stopPropagation();dismiss();}});
+ if(dismissControl)dismissControl.addEventListener('keydown',event=>{if(event.key===\"Enter\"||event.key===\" \"){event.preventDefault();event.stopPropagation();dismiss();}});
  if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js',{scope:'./'}).then(()=>{document.documentElement.dataset.lcSw='ready';}).catch(e=>{console.warn('PWA: no se pudo registrar el service worker',e);document.documentElement.dataset.lcSw='error';}));}
  show();
 })();
@@ -28961,6 +29202,8 @@ html.lc-native-app #main-content #sec-notificaciones .lc-pwa-notif-card{display:
 }
 </style>
 
+
+
 </body></html>
 <style id="lc-pwa-electricity-nodes-fullwidth-v1">
 /* PWA · Alertas: eliminar el panel contenedor y extender las tarjetas de nodos a todo el ancho disponible. */
@@ -29224,3 +29467,129 @@ html.lc-native-app #lc-app-home .lc-nexus-stats > .lc-nexus-stat.traffic .lc-nex
 }
 </style>
 
+
+<style id="lc-ola-photo-equipment-modern-actions">
+#mi-form-modal #mi-form .mi-profile-photo-delete{
+  position:absolute!important;left:30px!important;top:-5px!important;right:auto!important;
+  display:inline-grid!important;place-items:center!important;width:23px!important;height:23px!important;
+  padding:0!important;border:2px solid var(--bs-body-bg,#fff)!important;border-radius:50%!important;
+  background:linear-gradient(145deg,#ff6b78,#dc3545)!important;color:#fff!important;
+  font-size:14px!important;line-height:1!important;box-shadow:0 3px 9px rgba(220,53,69,.3)!important;
+  transition:transform .18s ease,filter .18s ease,box-shadow .18s ease!important;
+}
+#mi-form-modal #mi-form .mi-profile-photo-delete i{font-size:12px!important;line-height:1!important}
+#mi-form-modal #mi-form .mi-profile-photo-delete:hover{transform:scale(1.09)!important;filter:brightness(1.06)!important;box-shadow:0 5px 12px rgba(220,53,69,.36)!important}
+#mi-form-modal #mi-form .mi-extra-add-btn{
+  display:inline-flex!important;align-items:center!important;gap:8px!important;min-height:32px!important;
+  padding:3px 10px 3px 5px!important;border:1px solid rgba(22,133,191,.22)!important;
+  border-radius:10px!important;background:linear-gradient(135deg,rgba(22,133,191,.09),rgba(28,180,133,.09))!important;
+  color:var(--bs-body-color)!important;font-size:11px!important;font-weight:750!important;
+  box-shadow:0 2px 7px rgba(22,100,150,.07)!important;transition:transform .18s ease,box-shadow .18s ease!important;
+}
+#mi-form-modal #mi-form .mi-extra-add-icon{
+  display:inline-grid!important;place-items:center!important;flex:0 0 24px!important;width:24px!important;height:24px!important;
+  border-radius:8px!important;background:linear-gradient(135deg,#1685bf,#1766a5)!important;color:#fff!important;
+  font-size:11px!important;box-shadow:0 2px 6px rgba(22,133,191,.22)!important;
+}
+#mi-form-modal #mi-form .mi-extra-add-btn:hover{transform:translateY(-1px)!important;box-shadow:0 4px 11px rgba(22,100,150,.13)!important}
+</style>
+
+
+<style id="lc-ola-equipment-delete-and-circular-client-photo-v1">
+/* Accion moderna para retirar un equipo adicional */
+#mi-form-modal #mi-form .mi-extra-remove-btn{width:34px!important;height:34px!important;min-width:34px!important;display:inline-grid!important;place-items:center!important;padding:0!important;border:1px solid rgba(239,68,68,.22)!important;border-radius:11px!important;background:linear-gradient(145deg,#fff1f2,#ffe4e6)!important;color:#e11d48!important;box-shadow:0 3px 9px rgba(225,29,72,.10)!important;transition:transform .18s ease,box-shadow .18s ease,background .18s ease!important}
+#mi-form-modal #mi-form .mi-extra-remove-btn i{font-size:13px!important;margin:0!important}
+#mi-form-modal #mi-form .mi-extra-remove-btn:hover{transform:translateY(-1px) scale(1.04)!important;background:linear-gradient(145deg,#ffe4e6,#fecdd3)!important;box-shadow:0 5px 13px rgba(225,29,72,.2)!important}
+#sec-instalaciones_fibra .mi-list-avatar{width:46px!important;height:46px!important;flex:0 0 46px!important;border-radius:50%!important;overflow:hidden!important;display:grid!important;place-items:center!important;border:2px solid rgba(22,133,191,.22)!important;background:linear-gradient(145deg,rgba(22,133,191,.14),rgba(59,130,246,.08))!important;box-shadow:0 2px 9px rgba(15,23,42,.10)!important}
+#sec-instalaciones_fibra .mi-list-avatar img{display:block!important;width:100%!important;height:100%!important;object-fit:cover!important;border-radius:50%!important}
+html.lc-native-app #sec-instalaciones_fibra .mi-list-avatar{width:42px!important;height:42px!important;flex-basis:42px!important;border-radius:50%!important}
+
+/* FIX PWA: el visor ampliado de la foto del cliente debe quedar por encima
+   de la ficha de instalación y de cualquier modal/capa de la aplicación. */
+html body #mi-photo-lightbox,
+html body .mi-photo-lightbox {
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 2147483647 !important;
+  isolation: isolate !important;
+}
+html body #mi-photo-lightbox.is-open,
+html body .mi-photo-lightbox.is-open {
+  display: flex !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  pointer-events: auto !important;
+}
+
+
+/* FIX PWA: confirmación para eliminar foto siempre por encima de la ficha. */
+html body #modalConfirmAccionSistema.modal {
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 2147483646 !important;
+  width: 100% !important;
+  height: 100% !important;
+  overflow-x: hidden !important;
+  overflow-y: auto !important;
+  isolation: isolate !important;
+}
+html body .modal-backdrop {
+  z-index: 2147483645 !important;
+}
+html body #modalConfirmAccionSistema .modal-dialog {
+  position: relative !important;
+  z-index: 1 !important;
+}
+
+
+/* AJUSTE VISUAL: botón de foto solo con el icono + */
+#mi-form-modal #mi-form .mi-profile-photo-add {
+  min-width: 38px !important;
+  width: 38px !important;
+  height: 38px !important;
+  padding: 0 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 0 !important;
+}
+#mi-form-modal #mi-form .mi-profile-photo-add > b {
+  display: block !important;
+  margin: 0 !important;
+  font-size: 25px !important;
+  line-height: 1 !important;
+}
+
+</style>
+
+
+<style id="ola-iconos-color-premium-v2">
+/* Iconografía OLA: botones de acción con color y acabado moderno. */
+#mi-form-modal #mi-form .mi-profile-photo-add{
+  position:relative!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;
+  width:40px!important;height:40px!important;min-width:40px!important;padding:0!important;
+  border:0!important;border-radius:13px!important;color:#fff!important;
+  background:linear-gradient(145deg,#8b5cf6 0%,#536dfe 52%,#06b6d4 100%)!important;
+  box-shadow:0 5px 14px rgba(79,70,229,.30),inset 0 1px 0 rgba(255,255,255,.35)!important;
+  transition:transform .18s ease,filter .18s ease,box-shadow .18s ease!important;
+}
+#mi-form-modal #mi-form .mi-profile-photo-add i{font-size:18px!important;line-height:1!important;color:#fff!important}
+#mi-form-modal #mi-form .mi-profile-photo-add .mi-photo-add-plus{
+  position:absolute;right:3px;bottom:2px;display:grid;place-items:center;width:15px;height:15px;
+  border:2px solid #fff;border-radius:50%;background:#10b981;color:#fff;font-size:12px;
+  font-weight:900;line-height:1;box-shadow:0 2px 5px rgba(0,0,0,.2)
+}
+#mi-form-modal #mi-form .mi-profile-photo-add:hover{transform:translateY(-2px) scale(1.04)!important;filter:brightness(1.08)!important;box-shadow:0 8px 18px rgba(79,70,229,.36)!important}
+#sec-instalaciones_fibra .mi-map-pick-btn.lc-coordinate-client-btn{
+ background:linear-gradient(135deg,#10b981,#0e9f9a)!important;color:#fff!important;
+ border:0!important;box-shadow:0 4px 12px rgba(16,185,129,.28)!important
+}
+#sec-instalaciones_fibra .mi-map-pick-btn.lc-coordinate-nap-btn{
+ background:linear-gradient(135deg,#f59e0b,#ea580c 58%,#db2777)!important;color:#fff!important;
+ border:0!important;box-shadow:0 4px 12px rgba(234,88,12,.27)!important
+}
+#sec-instalaciones_fibra .mi-map-pick-btn.lc-coordinate-client-btn i,
+#sec-instalaciones_fibra .mi-map-pick-btn.lc-coordinate-nap-btn i{color:#fff!important;font-size:17px!important}
+#sec-instalaciones_fibra .mi-map-pick-btn.lc-coordinate-client-btn:hover,
+#sec-instalaciones_fibra .mi-map-pick-btn.lc-coordinate-nap-btn:hover{filter:brightness(1.1)!important;transform:translateY(-2px)!important}
+</style>
